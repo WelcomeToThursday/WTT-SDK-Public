@@ -13,7 +13,6 @@ namespace EFT.UI.DragAndDrop
 	// Token: 0x020023B8 RID: 9144
 	public class GridView : MonoBehaviour
 	{
-		[global::UnityEngine.HideInInspector]
 		[global::UnityEngine.SerializeField]
 		private global::Sirenix.Serialization.SerializationData serializationData;
 

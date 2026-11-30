@@ -9,7 +9,6 @@ namespace EFT.StreamingAnimatorSystem
 	[RequireComponent(typeof(Animator))]
 	public class StreamingAnimator : MonoBehaviour
 	{				
-		[global::UnityEngine.HideInInspector]
 		public List<string> StreamingParameters;
 
 		// Token: 0x0400B5A5 RID: 46501

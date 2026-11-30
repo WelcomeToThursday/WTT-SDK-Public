@@ -50,7 +50,6 @@ public class PlayerBones : global::UnityEngine.MonoBehaviour
 	public global::UnityEngine.Vector3 Offset;
 	public global::UnityEngine.Quaternion DeltaRotation;
 	public global::BodyPartCollider LeftHandCollider;
-	[global::UnityEngine.HideInInspector]
 	public global::EFT.BifacialTransform Fireport;
 	public global::EFT.BifacialTransform LeftMultiBarrelFireport;
 	public global::EFT.BifacialTransform RightMultiBarrelFireport;

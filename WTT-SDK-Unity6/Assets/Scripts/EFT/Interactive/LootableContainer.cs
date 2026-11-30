@@ -21,11 +21,8 @@ namespace EFT.Interactive
 		public Vector3 OpenPosition;
 
 		public string LootableContainersGroupId;
-		[global::UnityEngine.HideInInspector]
 		public bool IsAlwaysLootable;
-		[global::UnityEngine.HideInInspector]
 		public bool IsAlwaysSpawn;
-		[global::UnityEngine.HideInInspector]
 		[global::UnityEngine.SerializeField]
 		private bool _isConverted;
 		public global::EFT.Interactive.ELootableContainerSpawnType SpawnType;

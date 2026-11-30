@@ -20,11 +20,8 @@ namespace EFT.Animations
 		public float BipodReturnHandSpeedMultiplier;
 		public bool ResetAfterShot;
 		public global::UnityEngine.AnimationCurve ReturnSpeedCurve;
-		[global::UnityEngine.HideInInspector]
 		public bool AutoFireOn;
-		[global::UnityEngine.HideInInspector]
 		public float MultiplayerByShotIndex;
-		[global::UnityEngine.HideInInspector]
 		public float CurrentAngleAdd;
 	}
 }

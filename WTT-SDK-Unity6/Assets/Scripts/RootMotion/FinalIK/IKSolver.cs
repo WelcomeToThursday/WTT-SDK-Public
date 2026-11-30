@@ -4,10 +4,8 @@ namespace RootMotion.FinalIK
 	public abstract class IKSolver
 	{
 		public bool Quick;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector3 IKPosition;
 		public float IKPositionWeight;
-		[global::UnityEngine.HideInInspector]
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.Transform root;
 

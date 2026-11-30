@@ -5,11 +5,8 @@ namespace Diz.Skinning
 {
     public class Skin : AbstractSkin
     {
-    	[global::UnityEngine.HideInInspector]
         [SerializeField] private SkinnedMeshRenderer _skinnedMeshRenderer;
-    	[global::UnityEngine.HideInInspector]
         [SerializeField] private string[] _bonePaths;
-    	[global::UnityEngine.HideInInspector]
         [SerializeField] private string _rootBonePath;
 
 #if UNITY_EDITOR

@@ -7,7 +7,6 @@ namespace EFT.SynchronizableObjects
 	// Token: 0x02001B35 RID: 6965
 	public class SynchronizableObject : MonoBehaviour
 	{
-		[global::UnityEngine.HideInInspector]
 		[global::UnityEngine.SerializeField]
 		private global::Sirenix.Serialization.SerializationData serializationData;
 

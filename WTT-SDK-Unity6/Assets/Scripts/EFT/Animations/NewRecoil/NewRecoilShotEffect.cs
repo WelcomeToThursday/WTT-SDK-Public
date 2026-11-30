@@ -17,21 +17,13 @@ namespace EFT.Animations.NewRecoil
 		public global::EFT.Animations.RecoilProcessBase HandPositionRecoil;
 		public global::EFT.Animations.RecoilProcessBase CameraRotationRecoil;
 		public global::WeaponRecoil WeaponRecoil;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector2 BasicPlayerRecoilRotationStrength;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector2 BasicPlayerRecoilPositionStrength;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector2 BasicPlayerRecoilDegreeRange;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector3 RecoilDirection;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector2 BasicRecoilRadian;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector3 IntensitySeparateFactors;
-		[global::UnityEngine.HideInInspector]
 		public global::UnityEngine.Vector2 OverheatBarrelMove;
-		[global::UnityEngine.HideInInspector]
 		public float BarrelMoveMult;
 	}
 }
