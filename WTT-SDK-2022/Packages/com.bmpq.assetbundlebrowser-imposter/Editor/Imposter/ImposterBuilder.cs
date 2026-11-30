@@ -69,6 +69,14 @@ namespace AssetBundleBrowser.Imposter
 
             IBundleBuildResults results;
             var taskList = DefaultBuildTasks.Create(DefaultBuildTasks.Preset.AssetBundleCompatible);
+            for (int i = 0; i < taskList.Count; i++)
+            {
+                if (taskList[i] is UnityEditor.Build.Pipeline.Tasks.CalculateAssetDependencyData)
+                {
+                    taskList.Insert(i + 1, new StripImposterReferences());
+                    break;
+                }
+            }
 
             ReturnCode exitCode = ContentPipeline.BuildAssetBundles(
                 buildParams,
