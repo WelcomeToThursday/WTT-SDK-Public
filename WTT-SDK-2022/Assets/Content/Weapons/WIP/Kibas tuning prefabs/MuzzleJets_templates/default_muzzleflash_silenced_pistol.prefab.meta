@@ -2,6 +2,7 @@ fileFormatVersion: 2
 guid: b6b6a538ca5ab0d4885f8ff73e48dff2
 PrefabImporter:
   externalObjects: {}
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
+  userData: "{\r\n  \"imposter.canonicalCabID\": \"CAB-94ccb8b72c3ea23ac9c12072d12e3f0d\",\r\n 
+    \"imposter.canonicalPathID\": 7763448804407663340\r\n}"
+  assetBundleName: assets/content/weapons/wip/kibas tuning prefabs/muzzlejets_templates/default_assets
+  assetBundleVariant: bundle

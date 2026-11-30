@@ -2,6 +2,7 @@ fileFormatVersion: 2
 guid: cf3bb4a19595d174087fc66bf7c95093
 PrefabImporter:
   externalObjects: {}
-  userData: '{}'
-  assetBundleName: 
-  assetBundleVariant: 
+  userData: "{\r\n  \"imposter.canonicalCabID\": \"CAB-bbdf1229f51d0e71a6f7e94f4824893e\",\r\n 
+    \"imposter.canonicalPathID\": -4820294979912040113\r\n}"
+  assetBundleName: assets/systems/effects/heathaze/defaultheathaze
+  assetBundleVariant: bundle

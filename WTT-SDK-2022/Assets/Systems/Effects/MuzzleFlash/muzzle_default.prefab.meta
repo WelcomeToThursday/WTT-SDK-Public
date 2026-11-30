@@ -2,6 +2,7 @@ fileFormatVersion: 2
 guid: 7b3998224c8f1294999de2517528881a
 PrefabImporter:
   externalObjects: {}
-  userData: '{}'
+  userData: "{\r\n  \"imposter.canonicalCabID\": \"CAB-5199705506ff9493d3527ced9ad022ec\",\r\n 
+    \"imposter.canonicalPathID\": 3539427636961031047\r\n}"
   assetBundleName: assets/systems/effects/muzzleflash/muzzleflash
   assetBundleVariant: bundle
