@@ -131,7 +131,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 437782962}
-  - component: {fileID: 437782961}
   m_Layer: 0
   m_Name: Bundle Loader
   m_TagString: Untagged
@@ -139,19 +138,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &437782961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 437782960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6dcd4e24db07a03478a35918c72b0ab2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  UseSmapDecal: 0
 --- !u!4 &437782962
 Transform:
   m_ObjectHideFlags: 0

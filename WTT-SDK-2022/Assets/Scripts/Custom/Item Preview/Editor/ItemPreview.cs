@@ -1,15 +1,30 @@
 ﻿using System.Linq;
 using UnityEngine;
 
-public class ItemPreview : MonoBehaviour
+public class ItemPreview
 {
-    public Camera previewCamera;
-    public Transform previewPivot;
-    [SerializeField] private Transform rotator;
-    [SerializeField] private GameObject itemPreviewLights;
-    [SerializeField] private GameObject iconGeneratorLights;
-    private float float_0;
-    private float float_1;
+    public readonly GameObject gameObject;
+    public readonly Camera previewCamera;
+    public readonly Transform previewPivot;
+    private readonly Transform rotator;
+    private readonly GameObject itemPreviewLights;
+    private readonly GameObject iconGeneratorLights;
+    private float _yaw;
+    private float _pitch;
+
+    /// <summary>
+    ///     Find the preview rig's parts by their names in iconPreviewPrefab
+    /// </summary>
+    /// <param name="root">Instance of iconPreviewPrefab</param>
+    public ItemPreview(GameObject root)
+    {
+        gameObject = root;
+        previewCamera = root.transform.Find("Camera").GetComponent<Camera>();
+        rotator = root.transform.Find("Rotator");
+        previewPivot = rotator.Find("Positioned Object/Preview Pivot");
+        itemPreviewLights = root.transform.Find("Preview Lights").gameObject;
+        iconGeneratorLights = root.transform.Find("Render Lights").gameObject;
+    }
     
     public static Bounds GetBounds(GameObject item)
     {
@@ -46,8 +61,8 @@ public class ItemPreview : MonoBehaviour
         Vector3 localPosition = transform.localPosition;
         localPosition.z = defaultZ;
         transform.localPosition = localPosition;
-        float_0 = 0f;
-        float_1 = 0f;
+        _yaw = 0f;
+        _pitch = 0f;
     }
 
     public void Rotate(float angle, float tilt = 0f, float minTilt = -30f, float maxTilt = 30f)
@@ -56,22 +71,22 @@ public class ItemPreview : MonoBehaviour
         {
             return;
         }
-        float_0 -= angle * 0.3f;
-        if (float_0 >= 360f)
+        _yaw -= angle * 0.3f;
+        if (_yaw >= 360f)
         {
-            float_0 -= 360f;
+            _yaw -= 360f;
         }
-        else if (float_0 < -360f)
+        else if (_yaw < -360f)
         {
-            float_0 += 360f;
+            _yaw += 360f;
         }
-        int num = Mathf.Cos(0.0174532924f * this.float_0) >= 0f ? 1 : -1;
-        float_1 += tilt * 0.3f * num;
+        int num = Mathf.Cos(0.0174532924f * this._yaw) >= 0f ? 1 : -1;
+        _pitch += tilt * 0.3f * num;
         if (Mathf.Abs(minTilt) > Mathf.Epsilon && Mathf.Abs(maxTilt) > Mathf.Epsilon)
         {
-            float_1 = Mathf.Clamp(float_1, minTilt, maxTilt);
+            _pitch = Mathf.Clamp(_pitch, minTilt, maxTilt);
         }
-        rotator.localRotation = Quaternion.Euler(float_1, float_0, 0f);
+        rotator.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
     }
 
     public void Zoom(float zoom)

@@ -515,7 +515,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2485582406152175697}
-  - component: {fileID: 6649675594440918059}
   m_Layer: 0
   m_Name: iconPreviewPrefab
   m_TagString: Untagged
@@ -541,23 +540,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6649675594440918059
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4692220537749410115}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00568010c8d2be543b02f61acf6f6e95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  previewCamera: {fileID: 8460008639344413795}
-  previewPivot: {fileID: 971250359893468544}
-  rotator: {fileID: 9023406099645635226}
-  itemPreviewLights: {fileID: 6184919405007125256}
-  iconGeneratorLights: {fileID: 4356122724545131764}
 --- !u!1 &4963634993866424272
 GameObject:
   m_ObjectHideFlags: 0

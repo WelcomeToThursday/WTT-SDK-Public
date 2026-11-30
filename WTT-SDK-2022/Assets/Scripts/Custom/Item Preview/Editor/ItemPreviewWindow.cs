@@ -11,7 +11,7 @@ public class ItemPreviewWindow : EditorWindow
     private Quaternion _iconRotation;
     private float _editIconBoundsScale = 1f;
     private Vector3 _editScale = Vector3.one;
-    private ItemPreview _itemPreview;
+    private GameObject _itemPreview;
     private GameObject _itemToRender;
     private static ItemPreviewWindow _window;
     private bool _showPreview;
@@ -53,9 +53,7 @@ public class ItemPreviewWindow : EditorWindow
         wantsMouseMove = true;  
         wantsMouseEnterLeaveWindow = true; 
         _window = this;
-        _itemPreview = AssetDatabase
-            .LoadAssetAtPath<GameObject>("Assets/Scripts/Custom/Item Preview/iconPreviewPrefab.prefab")
-            .GetComponent<ItemPreview>();
+        _itemPreview = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Scripts/Custom/Item Preview/iconPreviewPrefab.prefab");
 
         _previewRT = new RenderTexture((int)PreviewWidth, (int)PreviewHeight, 24, RenderTextureFormat.ARGB32);
         _previewRT.Create();
@@ -649,7 +647,7 @@ public class ItemPreviewWindow : EditorWindow
         }
 
         _previewScene = EditorSceneManager.NewPreviewScene();
-        _itemPreviewInstance = Instantiate(_itemPreview);
+        _itemPreviewInstance = new ItemPreview(Instantiate(_itemPreview));
         SceneManager.MoveGameObjectToScene(_itemPreviewInstance.gameObject, _previewScene);
         _itemPreviewInstance.previewCamera.scene = _previewScene;
 
@@ -705,7 +703,11 @@ public class ItemPreviewWindow : EditorWindow
     private void ClosePreviewWindow()
     {
         if (_pivotMarker != null) DestroyImmediate(_pivotMarker);
-        DestroyImmediate(_itemPreviewInstance);
+        if (_itemPreviewInstance != null)
+        {
+            DestroyImmediate(_itemPreviewInstance.gameObject);
+            _itemPreviewInstance = null;
+        }
         DestroyImmediate(_itemToRenderInstance);
         EditorSceneManager.ClosePreviewScene(_previewScene);
     }
