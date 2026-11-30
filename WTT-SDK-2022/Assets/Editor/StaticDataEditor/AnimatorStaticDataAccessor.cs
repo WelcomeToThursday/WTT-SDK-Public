@@ -24,9 +24,6 @@ internal sealed class AnimatorStaticDataAccessor
     private static readonly FieldInfo EventTimeField =
         typeof(AnimationEvent).GetField("_time", BindingFlags.NonPublic | BindingFlags.Instance);
 
-    private static readonly MethodInfo OnValidateMethod =
-        typeof(AnimatorControllerStaticData).GetMethod("OnValidate", BindingFlags.NonPublic | BindingFlags.Instance);
-
     static AnimatorStaticDataAccessor()
     {
         WarnIfMissing(StateHashToEventsCollectionField, nameof(StateHashToEventsCollectionField));
@@ -54,7 +51,10 @@ internal sealed class AnimatorStaticDataAccessor
         => AnimationEventsField?.SetValue(collection, events);
 
     public void SetFunctionName(AnimationEvent evt, string functionName)
-        => FunctionNameField?.SetValue(evt, functionName);
+    {
+        FunctionNameField?.SetValue(evt, functionName);
+        AnimationEventHashes.Refresh(evt);
+    }
 
     public string GetFunctionName(AnimationEvent evt)
         => FunctionNameField?.GetValue(evt) as string;
@@ -66,5 +66,5 @@ internal sealed class AnimatorStaticDataAccessor
         => EventTimeField != null ? (float)EventTimeField.GetValue(evt) : 0f;
 
     public void RunOnValidate(AnimatorControllerStaticData data)
-        => OnValidateMethod?.Invoke(data, null);
+        => AnimationEventHashes.Refresh(data);
 }

@@ -969,9 +969,7 @@ public class StaticDataEditor : EditorWindow
 
     private EventsCollection CreateEmptyEventsCollection()
     {
-        var collection = new EventsCollection();
-        _accessor.SetAnimationEvents(collection, new List<AnimationEventSystem.AnimationEvent>());
-        return collection;
+        return new EventsCollection(new List<AnimationEventSystem.AnimationEvent>());
     }
 
     private static void EnsureListSize<T>(List<T> list, int size, Func<T> factory)
