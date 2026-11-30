@@ -114,5 +114,5 @@ TextureImporter:
   pSDRemoveMatte: 0
   userData: "{\r\n  \"imposter.canonicalPathID\": -7852834878438269506,\r\n  \"imposter.canonicalCabID\":
     \"CAB-80021900528fda2cf360f80bee1f9b0b\"\r\n}"
-  assetBundleName: assets/systems/nightvision
+  assetBundleName: assets/systems/effects/nightvision
   assetBundleVariant: bundle
