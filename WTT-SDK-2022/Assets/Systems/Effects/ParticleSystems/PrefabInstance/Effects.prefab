@@ -25614,8 +25614,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4760b0ea99b5beec4cfd8c32940d01ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  MultiFlareObject: {fileID: 114371389030112870}
+  m_EditorClassIdentifier:
 --- !u!1 &1032087882288124
 GameObject:
   m_ObjectHideFlags: 0
@@ -382280,10 +382279,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1275679843846946}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cad31bd55c5c45189e9fa172a20be6d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Parent: {fileID: 114371389030112870}
+  m_Script: {fileID: 11500000, guid: 3f9ccfa8c41ff6d49bf9997c17d60a20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
   TrackPosition: 0
   LightObject: {fileID: 0}
   Scale: 1.2
@@ -496697,7 +496695,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4015043501414117}
-  - component: {fileID: 114371389030112870}
   m_Layer: 0
   m_Name: MultiFlare
   m_TagString: Untagged
@@ -496725,26 +496722,6 @@ Transform:
   m_Father: {fileID: 4908840183763151}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
---- !u!114 &114371389030112870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1343381165353839}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02bb2adde22549879f61b37d5622c6b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Atlas: {fileID: 0, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-  NormalMat: {fileID: 0, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-  ShitMat: {fileID: 0, guid: 0000000deadbeef15deadf00d0000000, type: 2}
-  LayerMask:
-    serializedVersion: 2
-    m_Bits: 0
-  Space: 0
-  StartCapacity: 4
 --- !u!1 &1343629975304734
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090407,10 +1090384,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1804779132481934}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cad31bd55c5c45189e9fa172a20be6d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Parent: {fileID: 114371389030112870}
+  m_Script: {fileID: 11500000, guid: 3f9ccfa8c41ff6d49bf9997c17d60a20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
   TrackPosition: 0
   LightObject: {fileID: 0}
   Scale: 0.5
