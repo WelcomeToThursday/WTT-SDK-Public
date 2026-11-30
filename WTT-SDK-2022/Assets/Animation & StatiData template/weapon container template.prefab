@@ -25,12 +25,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4156673367388061831}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4156673368034028728}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1150337824244657296
 MeshFilter:
@@ -51,10 +52,17 @@ MeshRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -76,9 +84,12 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4156673368034028734
 GameObject:
   m_ObjectHideFlags: 0
@@ -107,13 +118,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4156673368034028734}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4156673367388061830}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4156673368034028733
 MonoBehaviour:
@@ -135,11 +147,11 @@ MonoBehaviour:
     position: {x: 0, y: 0, z: 0}
     hasOffset: 0
     rotation: {x: 0, y: 0, z: 0, w: 1}
-    rotationEuler: {x: -0, y: 0, z: 0}
     boundsScale: 1
     perspective: 15
     orthographic: 0
     orthographicSize: 10
+    overrideIcon: {fileID: 0}
 --- !u!114 &4156673368034028729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -388,12 +400,63 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 4ba524d702f6f5e47b1f586942b0cfb5, type: 3}
   MainSounds: []
   Body: {fileID: 0}
-  Tail: {fileID: 0}
   Doublet: {fileID: 0}
   BodySilenced: {fileID: 0}
-  TailSilenced: {fileID: 0}
   DoubletSilenced: {fileID: 0}
   Non_auto: 0
+  _pitchByAmmoCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0.049999952
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1.05
+      inSlope: 0.049999952
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _playbackSettings:
+    FireLoopBreakMultiplier: 4
+    BurstFireFadeMultiplier: 4
+    MinRandomPitch: -0.015
+    MaxRandomPitch: 0.015
+    MinClampPitch: 0.98
+    MaxClampPitch: 1.03
+    OcclusionThreshold: 0.5
+    AdaptiveFadeEnabled: 1
+    AdaptiveFadeLeadBeatsThreshold: 1.5
+    AdaptiveFadeMaxMultiplier: 2
+    AdaptiveFadeMaxSeconds: 0.25
+  _poolSettings:
+    DefaultPoolSize: 5
+    MinPoolSize: 2
+    MaxPoolSize: 15
+  _templateSettings:
+    IndoorConfig:
+      MaxDistance: 200
+      Volume: 1
+    OutdoorConfig:
+      MaxDistance: 600
+      Volume: 1
+    IndoorSilencedConfig:
+      MaxDistance: 120
+      Volume: 1
+    OutdoorSilencedConfig:
+      MaxDistance: 300
+      Volume: 1
 --- !u!114 &4156673368034028731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,6 +515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PoolHistory: []
   Colliders: []
+  Renderers: []
   _originallyEnabledComponents: []
   RegisteredComponentsToClean: []
   _weaponObject: {fileID: 0}
@@ -462,9 +526,9 @@ MonoBehaviour:
   _fastAnimatorControllerBinaryData: {fileID: 0}
   _avatar: {fileID: 0}
   RestSettings: {fileID: 0}
-  DefaultMuzzlePrefab: {fileID: 0}
-  DefaultSmokeport: {fileID: 0}
-  DefaultHeatHazeEffect: {fileID: 0}
+  DefaultMuzzlePrefab: {fileID: 1560898136778502, guid: 3482ebbd40fb7e042b767e6a1252e50c, type: 3}
+  DefaultSmokeport: {fileID: 1462445189384643, guid: 7b3998224c8f1294999de2517528881a, type: 3}
+  DefaultHeatHazeEffect: {fileID: 1341923331765822, guid: cf3bb4a19595d174087fc66bf7c95093, type: 3}
   RecoilCenter: {x: 0, y: 0, z: 0}
   RotationCenter: {x: 0, y: 0, z: 0}
   RotationCenterNoStock: {x: 0, y: 0, z: 0}
@@ -482,6 +546,6 @@ MonoBehaviour:
   RemoveChildrenOf: []
   AnimatedBones: []
   Hierarchy: {fileID: 0}
-  LayersDefaultStates: 
+  LayersDefaultStates: 570d5a671e8d782f570d5a67a158b1ea
   MaterialsConfig: []
   LodsConfig: []
