@@ -2,6 +2,7 @@ namespace EFT.SynchronizableObjects
 {
 	public class TripwireSynchronizableObject : global::EFT.SynchronizableObjects.SynchronizableObject
 	{
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.GameObject _firstStake;
 		[global::UnityEngine.SerializeField]

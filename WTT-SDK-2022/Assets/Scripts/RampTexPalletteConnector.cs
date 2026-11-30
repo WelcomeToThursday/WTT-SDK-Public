@@ -7,7 +7,7 @@ using UnityEngine;
 public class RampTexPalletteConnector
 {
 	// Token: 0x04003E94 RID: 16020
-	public ThermalVisionComponent.SelectablePalette SelectablePalette;
+	public global::EFT.InventoryLogic.ThermalVisionComponent.SelectablePalette SelectablePalette;
 
 	// Token: 0x04003E95 RID: 16021
 	public Texture Texture;

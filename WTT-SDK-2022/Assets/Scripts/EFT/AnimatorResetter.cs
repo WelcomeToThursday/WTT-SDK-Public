@@ -5,9 +5,9 @@ namespace EFT
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.Animator _animator;
 		[global::UnityEngine.SerializeField]
-		private global::System.Collections.Generic.List<global::EFT.AnimatorResetter.LayerState> _entryStates;
+		private global::System.Collections.Generic.List<global::EFT.AnimatorResetter.LayerState> _entryStates = new global::System.Collections.Generic.List<global::EFT.AnimatorResetter.LayerState>();
 		[global::UnityEngine.SerializeField]
-		private global::System.Collections.Generic.List<global::EFT.AnimatorResetter.ParameterDefault> _defaultParameters;
+		private global::System.Collections.Generic.List<global::EFT.AnimatorResetter.ParameterDefault> _defaultParameters = new global::System.Collections.Generic.List<global::EFT.AnimatorResetter.ParameterDefault>();
 
 		[global::System.Serializable]
 		public class LayerState

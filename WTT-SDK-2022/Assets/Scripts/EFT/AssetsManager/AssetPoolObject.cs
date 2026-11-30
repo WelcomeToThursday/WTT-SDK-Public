@@ -20,7 +20,7 @@ namespace EFT.AssetsManager
 		// Token: 0x04009713 RID: 38675
 		public List<Collider> Colliders = new List<Collider>();
 
-		public global::System.Collections.Generic.List<global::UnityEngine.Renderer> Renderers;
+		public global::System.Collections.Generic.List<global::UnityEngine.Renderer> Renderers = new global::System.Collections.Generic.List<global::UnityEngine.Renderer>();
 
 		// Token: 0x04009715 RID: 38677
 		[SerializeField]

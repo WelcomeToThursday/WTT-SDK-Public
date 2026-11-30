@@ -46,6 +46,9 @@ public class GrenadeEmission : MonoBehaviour
 
 	private bool bool_0;
 
+	[global::UnityEngine.SpaceAttribute]
+	[global::UnityEngine.HeaderAttribute("Sound Settings")]
+	[global::UnityEngine.RangeAttribute(0f, 1f)]
 	[global::UnityEngine.SerializeField]
 	private float _emissionSoundVolume;
 	[global::UnityEngine.SerializeField]
@@ -62,10 +65,13 @@ public class GrenadeEmission : MonoBehaviour
 	[SerializeField]
 	private AudioClip _endAudioClip;
 
+	[global::UnityEngine.SpaceAttribute]
 	[SerializeField]
 	private float _removalDelay = 90f;
 
 	private Vector3 vector3_1;
+
+	private BetterSource betterSource_0;
 
 	private List<Material> list_0 = new List<Material>();
 

@@ -14,8 +14,10 @@ public class CharacterControllerSpawner : global::UnityEngine.MonoBehaviour
 	private float _radius;
 	[global::UnityEngine.SerializeField]
 	private float _height;
+	[global::UnityEngine.RangeAttribute(-5f, 5f)]
 	[global::UnityEngine.SerializeField]
 	private float _tilt;
+	[global::UnityEngine.RangeAttribute(-1f, 1f)]
 	[global::UnityEngine.SerializeField]
 	private float _step;
 	[global::UnityEngine.SerializeField]

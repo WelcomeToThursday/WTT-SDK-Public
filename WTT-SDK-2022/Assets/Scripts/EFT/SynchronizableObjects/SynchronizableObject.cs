@@ -5,9 +5,9 @@ using UnityEngine.Networking;
 namespace EFT.SynchronizableObjects
 {
 	// Token: 0x02001B35 RID: 6965
-	public class SynchronizableObject : MonoBehaviour
+	public class SynchronizableObject : global::Sirenix.OdinInspector.SerializedMonoBehaviour
 	{
-		[global::UnityEngine.SerializeField]
+		[global::System.NonSerialized]
 		private global::Sirenix.Serialization.SerializationData serializationData;
 
 		// Token: 0x0400951A RID: 38170

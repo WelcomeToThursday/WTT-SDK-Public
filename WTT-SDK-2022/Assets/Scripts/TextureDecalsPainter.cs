@@ -45,6 +45,7 @@ public class TextureDecalsPainter : MonoBehaviour
 
 	// Token: 0x040039AC RID: 14764
 	[SerializeField]
+	[GAttribute6(0f, 0.5f, -1f)]
 	private Vector2 _decalSize;
 
 	// Token: 0x040039AD RID: 14765

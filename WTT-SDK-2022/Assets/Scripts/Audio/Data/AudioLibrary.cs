@@ -12,7 +12,7 @@ namespace Audio.Data
 		{
 			public string key;
 			public global::UnityEngine.AudioClip clip;
-			public float volume;
+			public float volume = 1f;
 		}
 	}
 }

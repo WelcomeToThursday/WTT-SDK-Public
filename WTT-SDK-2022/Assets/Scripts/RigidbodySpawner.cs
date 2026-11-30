@@ -1,3 +1,4 @@
+[global::UnityEngine.DisallowMultipleComponent]
 public class RigidbodySpawner : global::UnityEngine.MonoBehaviour
 {
 	public float mass;

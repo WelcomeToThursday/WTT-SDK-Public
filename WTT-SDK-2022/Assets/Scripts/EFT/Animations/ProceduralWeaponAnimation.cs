@@ -35,7 +35,9 @@ namespace EFT.Animations
 		public global::UnityEngine.Vector3 _shotDirection;
 		public global::UnityEngine.Vector3 TacticalReloadStiffnes;
 		public float TacticalReloadPosition;
+		[global::UnityEngine.TooltipAttribute("Диапазон возможной скорости, с которой камера будет доворачиваться до угла задирания оружия, активизируется при автоматическом огне")]
 		public global::UnityEngine.Vector2 CameraToWeaponAngleSpeedRange;
+		[global::UnityEngine.TooltipAttribute("Шаг роста скорости, с которой камера будет доворачиваться до угла задирания оружия, активизируется при автоматическом огне")]
 		public float CameraToWeaponAngleStep;
 		public float CameraSmoothSteady;
 		public float CameraSmoothRecoil;

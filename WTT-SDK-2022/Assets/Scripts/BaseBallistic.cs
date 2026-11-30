@@ -102,33 +102,25 @@ public class BaseBallistic : MonoBehaviour
 	// Token: 0x02000487 RID: 1159
 	public enum ESurfaceSound
 	{
-		// Token: 0x04001BAC RID: 7084
-		Concrete,
-		// Token: 0x04001BAD RID: 7085
-		Metal,
-		// Token: 0x04001BAE RID: 7086
-		Wood,
-		// Token: 0x04001BAF RID: 7087
-		Soil,
-		// Token: 0x04001BB0 RID: 7088
-		Grass,
-		// Token: 0x04001BB1 RID: 7089
-		Asphalt,
-		// Token: 0x04001BB2 RID: 7090
-		Glass,
-		// Token: 0x04001BB3 RID: 7091
-		Gravel,
-		// Token: 0x04001BB4 RID: 7092
-		MetalThin,
-		// Token: 0x04001BB5 RID: 7093
-		Puddle,
-		// Token: 0x04001BB6 RID: 7094
-		Slate,
-		// Token: 0x04001BB7 RID: 7095
-		Tile,
-		// Token: 0x04001BB8 RID: 7096
-		WoodThick,
-		// Token: 0x04001BB9 RID: 7097
-		Swamp
+		Concrete = 0,
+		Metal = 1,
+		Wood = 2,
+		Soil = 3,
+		Grass = 4,
+		Asphalt = 5,
+		Glass = 6,
+		Gravel = 7,
+		MetalThin = 8,
+		Puddle = 9,
+		Slate = 10,
+		Tile = 11,
+		WoodThick = 12,
+		Swamp = 13,
+		Garbage = 14,
+		GarbageMetal = 15,
+		Plastic = 16,
+		WholeGlass = 17,
+		WoodThin = 18,
+		Snow = 19,
 	}
 }

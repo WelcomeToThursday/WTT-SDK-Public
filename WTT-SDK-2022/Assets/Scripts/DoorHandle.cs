@@ -38,6 +38,54 @@ public class DoorHandle : MonoBehaviour
 		}
 	}
 
+	// Token: 0x06002462 RID: 9314 RVA: 0x000ABA33 File Offset: 0x000A9C33
+	public void Open()
+	{
+		base.StartCoroutine(this.OpenCoroutine());
+	}
+
+	// Token: 0x06002463 RID: 9315 RVA: 0x000ABA42 File Offset: 0x000A9C42
+	public IEnumerator OpenCoroutine()
+	{
+		if (this.DownSound != null && this.DownSound.Length != 0)
+		{
+			AudioClip audioClip = this.DownSound[UnityEngine.Random.Range(0, this.DownSound.Length)];
+			if (audioClip == null)
+			{
+				Debug.LogError(string.Format("DoorHandle {0} has empty array of sounds", base.transform.parent));
+			}
+		}
+		bool flag = false;
+		if (this.OpenAnimation != null && this.OpenAnimation.length != 0)
+		{
+			float num = 0f;
+			do
+			{
+				num += Time.deltaTime;
+				float t = this.OpenAnimation.Evaluate(num);
+				base.transform.localRotation = Quaternion.Slerp(this.DefaultRotation, this.OpenRotation, t);
+				if (this.pos)
+				{
+					base.transform.localPosition = Vector3.Lerp(this.DefaultPosition, this.OpenPosition, t);
+				}
+				if (this.UpSound.Length != 0 && !flag && num > this.OpenAnimation[this.OpenAnimation.length - 1].time / 2f)
+				{
+					AudioClip audioClip2 = this.UpSound[UnityEngine.Random.Range(0, this.UpSound.Length)];
+					if (audioClip2 == null)
+					{
+						Debug.LogError(string.Format("DoorHandle {0} has empty array of sounds", base.transform.parent));
+					}
+					flag = true;
+				}
+				yield return null;
+			}
+			while (num < this.OpenAnimation[this.OpenAnimation.length - 1].time);
+			yield break;
+		}
+		Debug.LogErrorFormat(this, "Door handle doesn't have any open animation:" + base.transform.GetFullPath(true), Array.Empty<object>());
+		yield break;
+	}
+
 	// Token: 0x04001FF9 RID: 8185
 	private const int int_0 = 14;
 

@@ -4,6 +4,7 @@ namespace RootMotion.FinalIK
 	public class IKMappingBone : global::RootMotion.FinalIK.IKMapping
 	{
 		public global::UnityEngine.Transform bone;
-		public float maintainRotationWeight;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
+		public float maintainRotationWeight = 1f;
 	}
 }

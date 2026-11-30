@@ -11,6 +11,6 @@ namespace Systems.Effects
 		[global::UnityEngine.SerializeField]
 		private global::CullingLightObject _cullingLightObject;
 		[global::UnityEngine.SerializeField]
-		private float _lightIntensity;
+		private float _lightIntensity = 1f;
 	}
 }

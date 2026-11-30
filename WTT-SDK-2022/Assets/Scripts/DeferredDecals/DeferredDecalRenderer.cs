@@ -37,23 +37,23 @@ namespace DeferredDecals
 
 		// Token: 0x04004894 RID: 18580
 		[SerializeField]
-		private DeferredDecalRenderer.SingleDecal[] _decals;
+		private global::DeferredDecals.DeferredDecalRenderer.SingleDecal[] _decals;
 
 		// Token: 0x04004895 RID: 18581
 		[SerializeField]
-		private DeferredDecalRenderer.SingleDecal _environmentBlood;
+		private global::DeferredDecals.DeferredDecalRenderer.SingleDecal _environmentBlood;
 
 		// Token: 0x04004896 RID: 18582
 		[SerializeField]
-		private DeferredDecalRenderer.SingleDecal _bleedingDecal;
+		private global::DeferredDecals.DeferredDecalRenderer.SingleDecal _bleedingDecal;
 
 		// Token: 0x04004897 RID: 18583
 		[SerializeField]
-		private DeferredDecalRenderer.SingleDecal _grenadeDecal;
+		private global::DeferredDecals.DeferredDecalRenderer.SingleDecal _grenadeDecal;
 
 		// Token: 0x04004898 RID: 18584
 		[SerializeField]
-		private DeferredDecalRenderer.SingleDecal _genericDecal;
+		private global::DeferredDecals.DeferredDecalRenderer.SingleDecal _genericDecal;
 
 		// Token: 0x04004899 RID: 18585
 		[SerializeField]
@@ -76,6 +76,9 @@ namespace DeferredDecals
 
 		// Token: 0x040048A2 RID: 18594
 		private int int_3;
+
+		// Token: 0x040048A3 RID: 18595
+		private List<DynamicDeferredDecalRenderer> list_0;
 
 		// Token: 0x040048A4 RID: 18596
 		private Vector4[] vector4_0;
@@ -118,15 +121,16 @@ namespace DeferredDecals
 			public bool RandomizeRotation;
 
 			// Token: 0x040048BB RID: 18619
-			public Vector2 DecalSize;
+			[GAttribute6(0f, 2f, -1f)]
+			public Vector2 DecalSize = new global::UnityEngine.Vector2(0.1f, 0.15f);
 
 			// Token: 0x040048BC RID: 18620
-			[Range(1f, 10f)]
-			public int TileSheetRows;
+			[global::UnityEngine.RangeAttribute(1f, 10f)]
+			public int TileSheetRows = 1;
 
 			// Token: 0x040048BD RID: 18621
-			[Range(1f, 10f)]
-			public int TileSheetColumns;
+			[global::UnityEngine.RangeAttribute(1f, 10f)]
+			public int TileSheetColumns = 1;
 
 			// Token: 0x040048BE RID: 18622
 			public MaterialType[] DecalMaterialType;

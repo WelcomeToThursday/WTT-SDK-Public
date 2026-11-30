@@ -5,6 +5,6 @@ namespace EFT.Animations
 	{
 		public global::EFT.Animations.Target To;
 		public global::EFT.Animations.ComponentType Component;
-		public float Intensity;
+		public float Intensity = 1f;
 	}
 }

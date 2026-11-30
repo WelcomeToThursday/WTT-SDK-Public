@@ -4,6 +4,7 @@ namespace RootMotion.FinalIK
 	public class IKSolverTrigonometric : global::RootMotion.FinalIK.IKSolver
 	{
 		public global::UnityEngine.Transform target;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float IKRotationWeight;
 		public global::UnityEngine.Quaternion IKRotation;
 		public global::UnityEngine.Vector3 bendNormal;

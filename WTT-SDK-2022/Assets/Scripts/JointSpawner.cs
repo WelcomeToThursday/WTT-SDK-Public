@@ -1,3 +1,4 @@
+[global::UnityEngine.DisallowMultipleComponent]
 public abstract class JointSpawner : global::UnityEngine.MonoBehaviour
 {
 	public global::RigidbodySpawner connectedBody;

@@ -9,27 +9,35 @@ public class SimpleSparksAdapter : Emitter
 	public SimpleSparksRenderer SimpleSparksObject;
 
 	// Token: 0x04003EC7 RID: 16071
+	[GAttribute7("Curve 240;Value 60", true)]
 	public SimpleSparksAdapter.CurveValue LifetimeCurve;
 
 	// Token: 0x04003EC8 RID: 16072
+	[GAttribute7("Curve 240;Value 60", true)]
 	public SimpleSparksAdapter.CurveValue SpeedCurve;
 
 	// Token: 0x04003EC9 RID: 16073
+	[GAttribute7("Curve 240;Value 60", true)]
 	public SimpleSparksAdapter.CurveValue GravityCurve;
 
 	// Token: 0x04003ECA RID: 16074
+	[GAttribute7("Curve 240;Value 60", true)]
 	public SimpleSparksAdapter.CurveValue DragCurve;
 
 	// Token: 0x04003ECB RID: 16075
+	[GAttribute7("Curve 240;Value 120 S 0 255", true)]
 	public SimpleSparksAdapter.ByteCurveValue EmissionCurve;
 
 	// Token: 0x04003ECC RID: 16076
+	[GAttribute7("Curve 240;Value 120 S 0 255", true)]
 	public SimpleSparksAdapter.ByteCurveValue SizeCurve;
 
 	// Token: 0x04003ECD RID: 16077
+	[GAttribute7("Curve 240;Value 120 S 0 255", true)]
 	public SimpleSparksAdapter.ByteCurveValue TurbulenceAmplitudeCurve;
 
 	// Token: 0x04003ECE RID: 16078
+	[GAttribute7("Curve 240;Value 120 S 0 255", true)]
 	public SimpleSparksAdapter.ByteCurveValue TurbulenceFrequencyCurve;
 
 	// Token: 0x04003ECF RID: 16079

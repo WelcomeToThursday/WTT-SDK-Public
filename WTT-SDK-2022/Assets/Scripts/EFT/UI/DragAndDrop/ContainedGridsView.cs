@@ -7,9 +7,9 @@ using UnityEngine;
 namespace EFT.UI.DragAndDrop
 {
 	// Token: 0x020023B4 RID: 9140
-	public abstract class ContainedGridsView : MonoBehaviour
+	public abstract class ContainedGridsView : global::EFT.UI.UIElement
 	{
-		[global::UnityEngine.SerializeField]
+		[global::System.NonSerialized]
 		private global::Sirenix.Serialization.SerializationData serializationData;
 
 	}

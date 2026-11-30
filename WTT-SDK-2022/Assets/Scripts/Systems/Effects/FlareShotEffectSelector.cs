@@ -14,6 +14,7 @@ namespace Systems.Effects
 		private global::Systems.Effects.FlareShotEffectSelector.FlareParameters _acidGreenFlareParameters;
 		[global::UnityEngine.SerializeField]
 		private global::Systems.Effects.FlareShotEffectSelector.FlareParameters _blueFlareParameters;
+		[global::UnityEngine.SpaceAttribute(10f)]
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.ParticleSystem _flareParticleSystem;
 		[global::UnityEngine.SerializeField]
@@ -22,6 +23,7 @@ namespace Systems.Effects
 		private global::UnityEngine.Light _flareLight;
 		[global::UnityEngine.SerializeField]
 		private global::Systems.Effects.FlareShotEffectAnimator _flareAnimator;
+		[global::UnityEngine.SpaceAttribute(10f)]
 		[global::UnityEngine.SerializeField]
 		private global::EFT.Airdrop.FlarePatronSound _flarePatronSound;
 

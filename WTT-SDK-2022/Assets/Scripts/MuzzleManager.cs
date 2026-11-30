@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 
 // Token: 0x020009A0 RID: 2464
-public class MuzzleManager : MonoBehaviour
+public class MuzzleManager : global::BaseSystemComponent<global::MuzzleManager>
 {
 	// Token: 0x17000869 RID: 2153
 	// (get) Token: 0x06003CF3 RID: 15603 RVA: 0x00122EF3 File Offset: 0x001210F3
@@ -65,6 +65,9 @@ public class MuzzleManager : MonoBehaviour
 
 	// Token: 0x04003BD4 RID: 15316
 	private MuzzleSmoke[] muzzleSmoke_0;
+
+	// Token: 0x04003BD5 RID: 15317
+	private HeatEmitter[] heatEmitter_0;
 
 	// Token: 0x04003BD6 RID: 15318
 	private HeatHazeEmitter[] heatHazeEmitter_0;

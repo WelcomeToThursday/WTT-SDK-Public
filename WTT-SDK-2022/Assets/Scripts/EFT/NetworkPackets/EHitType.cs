@@ -5,11 +5,12 @@ namespace EFT.NetworkPackets
 	// Token: 0x02001730 RID: 5936
 	public enum EHitType
 	{
-		// Token: 0x040082FC RID: 33532
-		Default,
-		// Token: 0x040082FD RID: 33533
-		Lamp,
-		// Token: 0x040082FE RID: 33534
-		Window
+		Default = 0,
+		Lamp = 1,
+		Window = 2,
+		Btr = 3,
+		Tripwire = 4,
+		Event = 5,
+		QuestObject = 6,
 	}
 }

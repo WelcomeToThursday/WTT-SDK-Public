@@ -3,7 +3,7 @@
 [Serializable]
 public class Chain
 {
-	public EPhraseTrigger Event;
+	public EPhraseTrigger Event = global::EPhraseTrigger.PhraseNone;
 
 	public int Probability;
 

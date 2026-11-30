@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EFT.Interactive
 {
 	// Token: 0x0200220B RID: 8715
-	public abstract class InteractableObject : MonoBehaviour
+	public abstract class InteractableObject : global::EFT.AssetsManager.PoolSafeMonoBehaviour
 	{
 		// Token: 0x17001BBF RID: 7103
 		// (get) Token: 0x0600C399 RID: 50073 RVA: 0x0034017F File Offset: 0x0033E37F

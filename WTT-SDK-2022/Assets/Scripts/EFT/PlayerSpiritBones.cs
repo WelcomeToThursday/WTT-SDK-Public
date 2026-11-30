@@ -2,7 +2,7 @@ namespace EFT
 {
 	public class PlayerSpiritBones : global::UnityEngine.MonoBehaviour
 	{
-		public global::System.Collections.Generic.List<global::PlayerBoneType> SimpleBones;
+		public global::System.Collections.Generic.List<global::PlayerBoneType> SimpleBones = new global::System.Collections.Generic.List<global::PlayerBoneType>();
 		[global::UnityEngine.SerializeField]
 		private global::EFT.PlayerSpiritBones.PoseType _currentPose;
 		[global::UnityEngine.SerializeField]

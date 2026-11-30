@@ -22,7 +22,7 @@ public class SpotLightFakeGI : MonoBehaviour
 
 	public LayerMask CheckLayerMask;
 
-	public Circle[] CheckCircles;
+	public global::SpotLightFakeGI.Circle[] CheckCircles;
 
 	public AnimationCurve GIIntensityByDistanceMultyplier;
 }

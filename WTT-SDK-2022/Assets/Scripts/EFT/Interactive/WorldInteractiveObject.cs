@@ -101,14 +101,19 @@ namespace EFT.Interactive
         public EDoorState Snap = EDoorState.Locked | EDoorState.Shut | EDoorState.Open | EDoorState.Interacting;
 
         // Token: 0x0400AE19 RID: 44569
-        public string KeyId;
+    	[global::UnityEngine.SpaceAttribute]
+    	[global::UnityEngine.HeaderAttribute("KeyRequirement")]
+    	public string KeyId;
 
+    	[global::UnityEngine.SpaceAttribute]
+    	[global::UnityEngine.HeaderAttribute("SkillLevelRequirement")]
     	public bool HasSkillRequirement;
     	public global::EFT.ESkillId SkillRequirement;
     	public int SkillMinLevelRequirement;
 
         // Token: 0x0400AE1A RID: 44570
-        public string Id;
+    	[global::UnityEngine.SpaceAttribute]
+    	public string Id;
 
         // Token: 0x0400AE1B RID: 44571
         [SerializeField] protected float _currentAngle;
@@ -165,7 +170,9 @@ namespace EFT.Interactive
     	public global::EInteraction DoorKeyOpenInteraction;
         // Token: 0x0400AE32 RID: 44594
         [Space(10f)] [Header("Actions")] public bool Operatable = true;
-        public AudioClip[] ShutSound;
+    	[global::UnityEngine.HeaderAttribute("Sound")]
+    	[global::UnityEngine.SpaceAttribute]
+    	public AudioClip[] ShutSound;
         public AudioClip[] SqueakSound;
 
         public AudioClip[] OpenSound;

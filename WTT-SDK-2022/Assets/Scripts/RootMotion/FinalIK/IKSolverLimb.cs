@@ -5,7 +5,9 @@ namespace RootMotion.FinalIK
 	{
 		public global::UnityEngine.AvatarIKGoal goal;
 		public global::RootMotion.FinalIK.IKSolverLimb.BendModifier bendModifier;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float maintainRotationWeight;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float bendModifierWeight;
 		public global::UnityEngine.Transform bendGoal;
 

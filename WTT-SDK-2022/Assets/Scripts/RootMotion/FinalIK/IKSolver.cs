@@ -5,7 +5,8 @@ namespace RootMotion.FinalIK
 	{
 		public bool Quick;
 		public global::UnityEngine.Vector3 IKPosition;
-		public float IKPositionWeight;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
+		public float IKPositionWeight = 1f;
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.Transform root;
 
@@ -30,9 +31,10 @@ namespace RootMotion.FinalIK
 		public class Point
 		{
 			public global::UnityEngine.Transform transform;
-			public float weight;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
+			public float weight = 1f;
 			public global::UnityEngine.Vector3 solverPosition;
-			public global::UnityEngine.Quaternion solverRotation;
+			public global::UnityEngine.Quaternion solverRotation = global::UnityEngine.Quaternion.identity;
 			public global::UnityEngine.Vector3 defaultLocalPosition;
 			public global::UnityEngine.Quaternion defaultLocalRotation;
 		}

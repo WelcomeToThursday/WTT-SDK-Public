@@ -1,5 +1,6 @@
 public class BodyPartCollider : global::EFT.Ballistics.BallisticCollider
 {
+	[global::UnityEngine.RangeAttribute(0f, 1f)]
 	public float penetrationDamageMod;
 	public global::EBodyPart BodyPartType;
 	public global::EBodyPartColliderType BodyPartColliderType;

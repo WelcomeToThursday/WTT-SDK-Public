@@ -13,6 +13,8 @@ using UnityEngine;
 public class ScopeZoomHandler : MonoBehaviour
 {
 	[CompilerGenerated]
+	private Action<ESmoothScopeState> action_0;
+	[CompilerGenerated]
 	private Action<float> action_1;
 	private const float float_0 = 0.0001f;
 	public Transform ScopeSwitcher;
@@ -22,6 +24,8 @@ public class ScopeZoomHandler : MonoBehaviour
 	public bool InverseRotation;
 	[CompilerGenerated]
 	private ScopePrefabCache scopePrefabCache_0;
+	[CompilerGenerated]
+	private ScopeSmoothCameraData scopeSmoothCameraData_0;
 	private float float_1;
 	private float float_2;
 	private float float_3;
@@ -31,5 +35,9 @@ public class ScopeZoomHandler : MonoBehaviour
 	private float float_7;
 	private bool bool_0;
 	private bool bool_1;
+	private ESmoothScopeState esmoothScopeState_0;
+	private ESmoothScopeState esmoothScopeState_1;
+	private IAdjustableOpticData iadjustableOpticData_0;
 	private float float_8;
+	private SightComponent sightComponent_0;
 }

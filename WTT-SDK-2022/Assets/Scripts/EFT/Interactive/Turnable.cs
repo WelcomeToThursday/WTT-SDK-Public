@@ -15,7 +15,7 @@ namespace EFT.Interactive
 		public int NetId;
 
 		// Token: 0x0400AE05 RID: 44549
-		public Turnable.EState LampState;
+		public global::EFT.Interactive.Turnable.EState LampState;
 
 		// Token: 0x0400AE06 RID: 44550
 		public BallisticCollider BallisticCollider;

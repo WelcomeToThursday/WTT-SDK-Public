@@ -11,6 +11,7 @@ public class FlyingBulletSoundPlayer : BulletSoundPlayer
 	[SerializeField]
 	private AudioClip[] _sources;
 
+	[GAttribute6(0f, 10f, -1f)]
 	[SerializeField]
 	private Vector2 _minMaxRadius = new Vector2(0f, 10f);
 
@@ -23,11 +24,15 @@ public class FlyingBulletSoundPlayer : BulletSoundPlayer
 	[SerializeField]
 	private float _vignetteDelta = 0.2f;
 
+	private List<BallisticsCalculator> list_0;
+
 	private Dictionary<string, int> dictionary_0;
 
 	private string[] string_0 = new string[20];
 
 	private int int_0;
+
+	private PrismEffects prismEffects_0;
 
 	private float float_0 = 0.4f;
 

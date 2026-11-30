@@ -7,6 +7,6 @@ namespace EFT.Airdrop
 		[global::UnityEngine.SerializeField]
 		private global::EFT.SoundBank _fireworkLaunchBank;
 		[global::UnityEngine.SerializeField]
-		private float _shotPlayingDelay;
+		private float _shotPlayingDelay = 3f;
 	}
 }

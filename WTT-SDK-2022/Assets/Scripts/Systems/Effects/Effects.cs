@@ -30,7 +30,7 @@ namespace Systems.Effects
 		public SoundBank[] AdditionalSoundEffects;
 
 		// Token: 0x040047B9 RID: 18361
-		public Effects.Effect[] EffectsArray;
+		public global::Systems.Effects.Effects.Effect[] EffectsArray;
 
 		// Token: 0x040047BA RID: 18362
 		public Effects.EmissionEffect[] EmissionEffects;
@@ -90,28 +90,28 @@ namespace Systems.Effects
 			public int FlareID;
 
 			// Token: 0x040047D6 RID: 18390
-			public float FlashMaxDist;
+			public float FlashMaxDist = 50f;
 
 			// Token: 0x040047D7 RID: 18391
-			public float FlashTime;
+			public float FlashTime = 0.07f;
 
 			// Token: 0x040047D8 RID: 18392
 			public bool Light;
 
 			// Token: 0x040047D9 RID: 18393
-			public Color LightColor;
+			public Color LightColor = new global::UnityEngine.Color(1f, 0.83f, 0.45f, 1f);
 
 			// Token: 0x040047DA RID: 18394
-			public float LightMaxDist;
+			public float LightMaxDist = 50f;
 
 			// Token: 0x040047DB RID: 18395
-			public float LightRange;
+			public float LightRange = 1.5f;
 
 			// Token: 0x040047DC RID: 18396
-			public float LightIntensity;
+			public float LightIntensity = 5f;
 
 			// Token: 0x040047DD RID: 18397
-			public float LightTime;
+			public float LightTime = 0.1f;
 
 			// Token: 0x040047DE RID: 18398
 			public float ParticlesShift;
@@ -123,16 +123,16 @@ namespace Systems.Effects
 			public bool Wind;
 
 			// Token: 0x040047E1 RID: 18401
-			public float WindIntensity;
+			public float WindIntensity = 1f;
 
 			// Token: 0x040047E2 RID: 18402
-			public float WindRadius;
+			public float WindRadius = 20f;
 
 			// Token: 0x040047E3 RID: 18403
-			public float WindTime;
+			public float WindTime = 1f;
 
 			// Token: 0x040047E4 RID: 18404
-			public float WindMaxDist;
+			public float WindMaxDist = 200f;
 
 			// Token: 0x040047E5 RID: 18405
 			public const string CHOKE_IMPACT_KEY = "Impact";
@@ -161,7 +161,7 @@ namespace Systems.Effects
 				public Vector2 Distance;
 
 				// Token: 0x040047ED RID: 18413
-				public Effects.Effect.ParticleSys.Type RandomType;
+				public global::Systems.Effects.Effects.Effect.ParticleSys.Type RandomType;
 
 				// Token: 0x040047EE RID: 18414
 				public int MinCount;

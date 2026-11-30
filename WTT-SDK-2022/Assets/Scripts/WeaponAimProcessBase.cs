@@ -2,7 +2,7 @@
 public class WeaponAimProcessBase
 {
 	public global::ComponentType ComponentType;
-	public float CurveTimeMultiply;
-	public float CurveValueMultiply;
+	public float CurveTimeMultiply = 1f;
+	public float CurveValueMultiply = 1f;
 	public global::UnityEngine.AnimationCurve TransformationCurve;
 }

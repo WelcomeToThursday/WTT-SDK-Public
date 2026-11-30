@@ -1,12 +1,13 @@
 [global::System.Serializable]
 public class WalkEffector
 {
-	public float StepFrequency;
-	public float Intensity;
-	public float SideSpeedMultyplyer;
-	public float BackSpeedMultyplyer;
-	public float Treshold;
+	public float StepFrequency = 1f;
+	public float Intensity = 1f;
+	public float SideSpeedMultyplyer = 1.6f;
+	public float BackSpeedMultyplyer = 2f;
+	public float Treshold = 0.01f;
 	public global::WalkPreset[] Presets;
+	[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("CameraPresets")]
 	public global::WalkPreset[] OverweightPresets;
 	public global::UnityEngine.Vector2[] IntensityMinMax;
 	public float Overweight;

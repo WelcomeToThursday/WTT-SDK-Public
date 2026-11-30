@@ -5,7 +5,7 @@ namespace EFT
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.GameObject _ammoObject;
 		[global::UnityEngine.SerializeField]
-		private global::System.Collections.Generic.List<global::UnityEngine.MeshRenderer> _meshRenderers;
+		private global::System.Collections.Generic.List<global::UnityEngine.MeshRenderer> _meshRenderers = new global::System.Collections.Generic.List<global::UnityEngine.MeshRenderer>();
 		[global::UnityEngine.SerializeField]
 		private float _weight;
 		[global::UnityEngine.SerializeField]
@@ -26,6 +26,8 @@ namespace EFT
 		private global::UnityEngine.Material _explosionDebugMaterial;
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.GameObject _debugObject;
+		[global::UnityEngine.HeaderAttribute("Sound")]
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private global::EFT.SoundBank _explosionSoundBank;
 	}

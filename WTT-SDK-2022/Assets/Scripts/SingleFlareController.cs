@@ -1,9 +1,9 @@
 using System;
+using MultiFlare;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 // Token: 0x020008B9 RID: 2233
-[ExecuteInEditMode]
 public class SingleFlareController : MonoBehaviour
 {
 	// Token: 0x0600489F RID: 18591 RVA: 0x0039AAB8 File Offset: 0x00398CB8

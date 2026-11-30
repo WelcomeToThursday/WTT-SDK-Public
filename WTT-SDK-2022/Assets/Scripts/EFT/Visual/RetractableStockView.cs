@@ -8,12 +8,13 @@ namespace EFT.Visual
   public class RetractableStockView : MonoBehaviour
   {
     [SerializeField]
-    private RetractableStockView.BonePosition[] _bonePositions;
+    private global::EFT.Visual.RetractableStockView.BonePosition[] _bonePositions;
+    private FoldableComponent foldableComponent_0;
     private Action action_0;
 
 
     [Serializable]
-    public class BonePosition
+    public struct BonePosition
     {
       public string BoneName;
       public Transform Bone;

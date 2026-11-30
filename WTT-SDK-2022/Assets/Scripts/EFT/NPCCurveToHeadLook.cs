@@ -1,5 +1,6 @@
 namespace EFT
 {
+	[global::UnityEngine.DefaultExecutionOrder(1)]
 	public class NPCCurveToHeadLook : global::UnityEngine.MonoBehaviour
 	{
 		[global::UnityEngine.SerializeField]
@@ -7,15 +8,18 @@ namespace EFT
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.Transform _headBone;
 		[global::UnityEngine.SerializeField]
-		private string _curveName;
+		private string _curveName = "HeadToPlayer";
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.Transform _targetTransform;
+		[global::UnityEngine.HeaderAttribute("Rotation Settings")]
 		[global::UnityEngine.SerializeField]
-		private global::EFT.NPCCurveToHeadLook.ForwardAxis _forwardAxis;
+		private global::EFT.NPCCurveToHeadLook.ForwardAxis _forwardAxis = global::EFT.NPCCurveToHeadLook.ForwardAxis.PositiveY;
+		[global::UnityEngine.RangeAttribute(0f, 180f)]
 		[global::UnityEngine.SerializeField]
-		private float _maxHorizontalAngle;
+		private float _maxHorizontalAngle = 80f;
+		[global::UnityEngine.RangeAttribute(0f, 180f)]
 		[global::UnityEngine.SerializeField]
-		private float _maxVerticalAngle;
+		private float _maxVerticalAngle = 60f;
 
 		public enum ForwardAxis
 		{

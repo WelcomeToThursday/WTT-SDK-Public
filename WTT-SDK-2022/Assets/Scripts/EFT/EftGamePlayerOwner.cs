@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class EftGamePlayerOwner : global::EFT.GamePlayerOwner
+	public class EftGamePlayerOwner : global::EFT.CommonPlayerOwner<global::EFT.IEftSession>
 	{
 	}
 }

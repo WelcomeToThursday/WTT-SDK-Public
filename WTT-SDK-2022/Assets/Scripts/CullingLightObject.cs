@@ -32,6 +32,7 @@ public class CullingLightObject : CullingObject
 	[SerializeField]
 	private bool _cullShadowsByDistance = true;
 
+	[global::UnityEngine.HeaderAttribute("Shadows")]
 	[SerializeField]
 	private float _shadowsFadeStartDistance = 12f;
 
@@ -59,6 +60,8 @@ public class CullingLightObject : CullingObject
 	private float float_5;
 
 	private LightFlicker lightFlicker_0;
+
+	private VolumetricLight volumetricLight_0;
 
 	private float float_6;
 

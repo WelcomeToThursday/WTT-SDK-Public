@@ -6,8 +6,10 @@ namespace EFT
 		public string ServerName;
 		public global::System.Collections.Generic.List<global::EFT.ScenesPreset.Guid> ScenesGuids;
 		public global::EFT.ScenesPreset[] ChildPresets;
+		[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("ActiveSceneName")]
 		[global::UnityEngine.SerializeField]
 		private string _activeSceneName;
+		[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("ScenesResourceKeys")]
 		[global::UnityEngine.SerializeField]
 		private global::System.Collections.Generic.List<global::EFT.SceneResourceKey> _scenesResourceKeys;
 

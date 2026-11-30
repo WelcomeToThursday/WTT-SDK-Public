@@ -9,11 +9,11 @@ public class LightKeeperEyeTargetFollower : global::UnityEngine.MonoBehaviour
 	[global::UnityEngine.SerializeField]
 	private float _angleDifForStartRotation;
 	[global::UnityEngine.SerializeField]
-	private float _angleDifForStopRotation;
+	private float _angleDifForStopRotation = 1f;
 	[global::UnityEngine.SerializeField]
-	private bool _returnStartRotationOnEnd;
+	private bool _returnStartRotationOnEnd = true;
 	[global::UnityEngine.SerializeField]
-	private int angleToBlendShapeMultiplier;
+	private int angleToBlendShapeMultiplier = 10;
 	[global::UnityEngine.SerializeField]
 	private global::LightKeeperEyeTargetFollower.EEditorToggleEye _eyeToShow;
 	[global::UnityEngine.SerializeField]
@@ -29,7 +29,7 @@ public class LightKeeperEyeTargetFollower : global::UnityEngine.MonoBehaviour
 	[global::UnityEngine.SerializeField]
 	private global::UnityEngine.Vector3 _leAdditionalRotation;
 	[global::UnityEngine.SerializeField]
-	private global::UnityEngine.Space _leAdditionalRotSpace;
+	private global::UnityEngine.Space _leAdditionalRotSpace = global::UnityEngine.Space.Self;
 	[global::UnityEngine.SerializeField]
 	private global::UnityEngine.Transform _rightEye;
 	[global::UnityEngine.SerializeField]
@@ -41,9 +41,9 @@ public class LightKeeperEyeTargetFollower : global::UnityEngine.MonoBehaviour
 	[global::UnityEngine.SerializeField]
 	private string _reBlendOnDown;
 	[global::UnityEngine.SerializeField]
-	private global::UnityEngine.Vector3 _reAdditionalRotation;
+	private global::UnityEngine.Vector3 _reAdditionalRotation = new global::UnityEngine.Vector3(-90f, 0f, 0f);
 	[global::UnityEngine.SerializeField]
-	private global::UnityEngine.Space _reAdditionalRotSpace;
+	private global::UnityEngine.Space _reAdditionalRotSpace = global::UnityEngine.Space.Self;
 
 	public enum EEditorToggleEye
 	{

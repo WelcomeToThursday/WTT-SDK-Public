@@ -9,7 +9,7 @@ public class BaseSoundPlayer : MonoBehaviour
 {
 	// Token: 0x04002E93 RID: 11923
 	[SerializeField]
-	public List<BaseSoundPlayer.SoundElement> AdditionalSounds = new List<BaseSoundPlayer.SoundElement>();
+	public global::System.Collections.Generic.List<global::BaseSoundPlayer.SoundElement> AdditionalSounds = new global::System.Collections.Generic.List<global::BaseSoundPlayer.SoundElement>();
 
 	// Token: 0x04002E94 RID: 11924
 	[SerializeField]

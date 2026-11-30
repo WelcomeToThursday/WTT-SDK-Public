@@ -5,8 +5,8 @@ namespace EFT.Airdrop
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.AudioClip _audioClip;
 		[global::UnityEngine.SerializeField]
-		private float _volume;
+		private float _volume = 0.5f;
 		[global::UnityEngine.SerializeField]
-		private float _rolloff;
+		private float _rolloff = 25f;
 	}
 }

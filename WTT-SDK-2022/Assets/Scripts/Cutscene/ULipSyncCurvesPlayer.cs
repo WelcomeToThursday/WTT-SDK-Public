@@ -9,6 +9,6 @@ namespace Cutscene
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.Animator _animator;
 		[global::UnityEngine.SerializeField]
-		private float _minCurvesDuration;
+		private float _minCurvesDuration = 0.01f;
 	}
 }

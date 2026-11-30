@@ -5,9 +5,9 @@ namespace EFT.PrefabSettings
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.GameObject _projectileAmmo;
 		[global::UnityEngine.SerializeField]
-		private global::System.Collections.Generic.List<global::UnityEngine.MeshRenderer> _meshRenderers;
+		private global::System.Collections.Generic.List<global::UnityEngine.MeshRenderer> _meshRenderers = new global::System.Collections.Generic.List<global::UnityEngine.MeshRenderer>();
 		[global::UnityEngine.SerializeField]
-		private float _succesfullHeight;
+		private float _succesfullHeight = 35f;
 		[global::UnityEngine.SerializeField]
 		private global::EFT.PrefabSettings.FlareColorType _flareColorType;
 		[global::UnityEngine.SerializeField]

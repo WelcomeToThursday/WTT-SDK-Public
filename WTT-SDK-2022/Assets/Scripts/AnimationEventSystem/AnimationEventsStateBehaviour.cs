@@ -23,11 +23,11 @@ namespace AnimationEventSystem
 		public int EventsListId = -1;
 
 #if UNITY_EDITOR		
-        private void OnValidate()
-        {
-            // Automatically generate a random hash for FullNameHash
-            FullNameHash = UnityEngine.Random.Range(int.MinValue, int.MaxValue);				
-        }
+		// The game stores the hash of the state's full path
+		private void OnValidate()
+		{
+			FullNameHash = Animator.StringToHash(FullName);
+		}
 #endif
     }
 }

@@ -83,8 +83,8 @@ public class HotObject : MonoBehaviour
 #endif
 
     // Token: 0x04003B6C RID: 15212
-    [Tooltip("Apply to all materials on Renderer")]
-	[Header("Sets the temperature for a specific object")]
+	[global::UnityEngine.HeaderAttribute("Sets the temperature for a specific object")]
+	[global::UnityEngine.TooltipAttribute("Apply to all materials on Renderer")]
 	[SerializeField]
 	public bool IsApplyAllMaterials;
 
@@ -94,12 +94,12 @@ public class HotObject : MonoBehaviour
 	public Vector3 Temperature = new Vector3(0.1f, 1f, 3.5f);
 
 	// Token: 0x04003B6E RID: 15214
-	[Tooltip("The Temperature multiplier.z to control the temperature from the script")]
+	[global::UnityEngine.TooltipAttribute("The Temperature multiplier.z to control the temperature from the script")]
 	[SerializeField]
 	public float TemperatureCelsio = 29f;
 
 	// Token: 0x04003B6F RID: 15215
-	[Tooltip("The serial number of the material in the Renderer to which the temperature should be applied")]
+	[global::UnityEngine.TooltipAttribute("The serial number of the material in the Renderer to which the temperature should be applied")]
 	[SerializeField]
 	private List<int> materialsId = new List<int>();
 
@@ -112,8 +112,8 @@ public class HotObject : MonoBehaviour
 	public float VisibleHeatAlpha = 1f;
 
 	// Token: 0x04003B72 RID: 15218
-	[Space]
-	[Header("Heat Haze Effect")]
+	[global::UnityEngine.SpaceAttribute]
+	[global::UnityEngine.HeaderAttribute("Heat Haze Effect")]
 	[SerializeField]
 	public bool UseHeatHaze;
 

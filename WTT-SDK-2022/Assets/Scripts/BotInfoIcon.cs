@@ -7,5 +7,5 @@ public class BotInfoIcon : global::UnityEngine.MonoBehaviour
 	[global::UnityEngine.SerializeField]
 	private global::UnityEngine.Color _falseColor;
 	[global::UnityEngine.SerializeField]
-	private global::System.Collections.Generic.List<global::UnityEngine.Color> _additionalColors;
+	private global::System.Collections.Generic.List<global::UnityEngine.Color> _additionalColors = new global::System.Collections.Generic.List<global::UnityEngine.Color>();
 }

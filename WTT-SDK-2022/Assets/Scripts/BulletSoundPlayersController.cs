@@ -10,4 +10,5 @@ public class BulletSoundPlayersController : MonoBehaviour
 
 	private Camera camera_0;
 
+	private PlayerCameraController playerCameraController_0;
 }

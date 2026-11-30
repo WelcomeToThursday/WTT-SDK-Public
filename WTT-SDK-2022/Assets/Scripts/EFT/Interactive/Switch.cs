@@ -9,6 +9,7 @@ namespace EFT.Interactive
 	// Token: 0x0200223F RID: 8767
 	public class Switch : WorldInteractiveObject
 	{
+		[global::UnityEngine.HeaderAttribute("-------------  Switch -----------")]
 		[global::UnityEngine.SerializeField]
 		private bool _typeSpecificLogOnUse;
 		[global::UnityEngine.SerializeField]

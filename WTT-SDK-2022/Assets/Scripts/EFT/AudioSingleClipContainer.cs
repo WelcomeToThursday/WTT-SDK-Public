@@ -5,9 +5,10 @@ namespace EFT
 	{
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.AudioClip _clip;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		[global::UnityEngine.SerializeField]
-		private float _volume;
+		private float _volume = 1f;
 		[global::UnityEngine.SerializeField]
-		private int _maxDistance;
+		private int _maxDistance = 100;
 	}
 }

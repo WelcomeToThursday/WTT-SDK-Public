@@ -40,16 +40,17 @@ namespace EFT
         // Token: 0x04007B1E RID: 31518
         public bool AllowLimitedPlay;
 
-    	public bool LimitIfVisible;
-    	public global::UnityEngine.Vector2 LimitRadius;
-    	public float LimitPercentOfClip;
+    	public bool LimitIfVisible = true;
+    	public global::UnityEngine.Vector2 LimitRadius = new global::UnityEngine.Vector2(1f, 3f);
+    	[global::UnityEngine.RangeAttribute(0f, 1f)]
+    	public float LimitPercentOfClip = 0.3f;
 
         // Token: 0x04007B1F RID: 31519
         [SerializeField]
         private float _clipLiength;
 
         // Token: 0x04007B20 RID: 31520
-        public EnvironmentVariety[] Environments;
+        public EnvironmentVariety[] Environments = new EnvironmentVariety[Enum.GetNames(typeof(EnvironmentType)).Length];
 
         // Token: 0x04007B21 RID: 31521
         public DistanceBlendOptions BlendOptions;

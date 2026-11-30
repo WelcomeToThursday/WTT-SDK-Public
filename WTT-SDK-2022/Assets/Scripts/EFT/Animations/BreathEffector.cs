@@ -7,9 +7,11 @@ namespace EFT.Animations
 		public float Intensity;
 		public global::CW2.Animations.SmoothRandom XRandom;
 		public global::CW2.Animations.SmoothRandom YRandom;
+		[global::UnityEngine.HeaderAttribute("Tremor")]
 		public global::CW2.Animations.SmoothRandom TremorXRandom;
 		public global::CW2.Animations.SmoothRandom TremorYRandom;
 		public global::CW2.Animations.SmoothRandom TremorZRandom;
+		[global::UnityEngine.HeaderAttribute("Hip Wiggle")]
 		public global::CW2.Animations.SmoothRandom HipXRandom;
 		public global::CW2.Animations.SmoothRandom HipZRandom;
 		public float HipPenalty;
@@ -22,6 +24,7 @@ namespace EFT.Animations
 		public float EnergyFractureLimit;
 		public float AmplitudeGainPerShot;
 		public float Delay;
+		[global::UnityEngine.HeaderAttribute("Mounting")]
 		public float MountingVerticalOutOfBreathMultiplier;
 		public float MountingHorizontalOutOfBreathMultiplier;
 		public float BipodOutOfBreathMultiplier;

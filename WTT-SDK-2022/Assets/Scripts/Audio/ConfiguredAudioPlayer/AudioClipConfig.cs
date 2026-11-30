@@ -4,11 +4,13 @@ namespace Audio.ConfiguredAudioPlayer
 	public class AudioClipConfig
 	{
 		public global::UnityEngine.AudioClip clip;
-		public float volume;
-		public float pitch;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
+		public float volume = 1f;
+		public float pitch = 1f;
 		public bool loop;
 		public float fadeInTime;
 		public float fadeOutTime;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float spatialBlend;
 	}
 }

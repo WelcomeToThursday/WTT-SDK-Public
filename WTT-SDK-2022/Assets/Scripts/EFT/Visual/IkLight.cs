@@ -1,6 +1,7 @@
 using System;
 using JetBrains.Annotations;
 using UnityEngine;
+using MultiFlare;
 
 namespace EFT.Visual
 {
@@ -10,11 +11,9 @@ namespace EFT.Visual
 		[SerializeField]
 		public Light Light;
 
-		[SerializeField]
-		[CanBeNull]
-		public global::RenderStackStructure.FlaresStructure.FlareLight FlareLight;
-
 		private float float_0;
+
+		public global::RenderStackStructure.FlaresStructure.FlareLight FlareLight;
 
 
 		private void OnValidate()

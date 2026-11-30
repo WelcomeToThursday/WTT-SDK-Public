@@ -13,8 +13,10 @@ namespace EFT
 		public global::EFT.SoundBank ProneSoundBank;
 		public global::EFT.SoundBank ProneDropSoundBank;
 		public global::EFT.SoundBank JumpSoundBank;
-		public global::EFT.Vaulting.VaultingSoundSet VaultSoundSet;
-		public global::EFT.Vaulting.VaultingSoundSet SprintVaultSoundSet;
-		public global::EFT.Vaulting.VaultingSoundSet ClimbSoundSet;
+		[global::UnityEngine.SpaceAttribute]
+		[global::UnityEngine.HeaderAttribute("Vaulting Sounds")]
+		public global::EFT.Vaulting.VaultingSoundSet VaultSoundSet = new global::EFT.Vaulting.VaultingSoundSet();
+		public global::EFT.Vaulting.VaultingSoundSet SprintVaultSoundSet = new global::EFT.Vaulting.VaultingSoundSet();
+		public global::EFT.Vaulting.VaultingSoundSet ClimbSoundSet = new global::EFT.Vaulting.VaultingSoundSet();
 	}
 }

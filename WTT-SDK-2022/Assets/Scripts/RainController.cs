@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class RainController : MonoBehaviour
 {
-
 	[CompilerGenerated]
 	private static bool bool_0;
 
@@ -16,6 +15,8 @@ public class RainController : MonoBehaviour
 
 	[CompilerGenerated]
 	private static Vector3 vector3_0;
+
+	private RainScreenDrops rainScreenDrops_0;
 
 
 

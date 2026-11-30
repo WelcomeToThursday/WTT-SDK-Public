@@ -12,7 +12,7 @@ public class TracersLight : MonoBehaviour
 
 	// Token: 0x040040F1 RID: 16625
 	[SerializeField]
-	private float _maxFlyingTime;
+	private float _maxFlyingTime = 7f;
 
 	// Token: 0x040040F2 RID: 16626
 	[SerializeField]
@@ -24,11 +24,11 @@ public class TracersLight : MonoBehaviour
 
 	// Token: 0x040040F4 RID: 16628
 	[SerializeField]
-	private float _grenadeFlyingMaxTime;
+	private float _grenadeFlyingMaxTime = 0.25f;
 
 	// Token: 0x040040F5 RID: 16629
 	[SerializeField]
-	private float _grenadeSizeCoef;
+	private float _grenadeSizeCoef = 0.15f;
 
 	// Token: 0x040040F6 RID: 16630
 	[SerializeField]
@@ -36,11 +36,11 @@ public class TracersLight : MonoBehaviour
 
 	// Token: 0x040040F7 RID: 16631
 	[SerializeField]
-	private float _speedModifier;
+	private float _speedModifier = 0.005f;
 
 	// Token: 0x040040F8 RID: 16632
 	[SerializeField]
-	private float _grenadeSpeedModifier;
+	private float _grenadeSpeedModifier = 0.02f;
 
 	// Token: 0x040040FB RID: 16635
 	private bool bool_0;

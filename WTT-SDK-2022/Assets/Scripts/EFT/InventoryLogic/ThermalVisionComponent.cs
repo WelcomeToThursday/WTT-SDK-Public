@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace EFT.InventoryLogic
 {
 	// Token: 0x02001E18 RID: 7704
-	public class ThermalVisionComponent
+	public class ThermalVisionComponent : global::EFT.InventoryLogic.ItemComponent
 	{
 		// Token: 0x02001E19 RID: 7705
 		public enum SelectablePalette

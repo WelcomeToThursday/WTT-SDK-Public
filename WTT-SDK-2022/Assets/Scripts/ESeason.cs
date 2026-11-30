@@ -1,0 +1,9 @@
+public enum ESeason : byte
+{
+	Summer = 0,
+	Autumn = 1,
+	Winter = 2,
+	Spring = 3,
+	AutumnLate = 4,
+	SpringEarly = 5,
+}

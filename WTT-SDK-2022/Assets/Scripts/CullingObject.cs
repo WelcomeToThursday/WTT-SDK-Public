@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 
 [ExecuteInEditMode]
-public class CullingObject : MonoBehaviour
+public class CullingObject : global::ObjectCulling.CullingObjectBase
 {
 	public bool IsVisible { get; private set; }
 	

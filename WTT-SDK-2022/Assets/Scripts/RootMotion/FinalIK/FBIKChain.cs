@@ -3,10 +3,15 @@ namespace RootMotion.FinalIK
 	[global::System.Serializable]
 	public class FBIKChain
 	{
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float pin;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float pull;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float push;
+		[global::UnityEngine.RangeAttribute(-1f, 1f)]
 		public float pushParent;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float reach;
 		public global::RootMotion.FinalIK.FBIKChain.Smoothing reachSmoothing;
 		public global::RootMotion.FinalIK.FBIKChain.Smoothing pushSmoothing;

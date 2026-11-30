@@ -14,8 +14,9 @@ public class LaserBeam : MonoBehaviour
 
 	public LayerMask Mask;
 
+	// Only the play mode preview reads this. The game draws every beam at the width of its own laser profile
 	[global::System.NonSerialized]
-	public float BeamSize;
+	public float BeamSize = 0.002f;
 
 	public float PointSizeClose;
 

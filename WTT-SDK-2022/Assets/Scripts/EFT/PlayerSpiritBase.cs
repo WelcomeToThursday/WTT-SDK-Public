@@ -1,5 +1,6 @@
 namespace EFT
 {
+	[global::UnityEngine.DisallowMultipleComponent]
 	public abstract class PlayerSpiritBase : global::EFT.AssetsManager.AssetPoolObject
 	{
 		public global::UnityEngine.Animator BodyAnimator;

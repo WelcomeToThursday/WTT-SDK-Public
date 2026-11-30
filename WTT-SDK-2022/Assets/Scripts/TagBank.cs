@@ -7,6 +7,11 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "TagBank", menuName = "ScriptableObjects/TarkovCustomVoices/TagBank", order = 1)]
 public class TagBank : ScriptableObject
 {
+	// Token: 0x060033AA RID: 13226 RVA: 0x000E6588 File Offset: 0x000E4788
+	public TaggedClip Match(ETagStatus combat = ETagStatus.Unaware | ETagStatus.Aware | ETagStatus.Combat, ETagStatus speakerGroup = ETagStatus.Solo | ETagStatus.Coop, ETagStatus targetGroup = ETagStatus.TargetSolo | ETagStatus.TargetMultiple, ETagStatus health = ETagStatus.Healthy | ETagStatus.Injured | ETagStatus.BadlyInjured | ETagStatus.Dying, ETagStatus side = ETagStatus.Bear | ETagStatus.Usec | ETagStatus.Scav, ETagStatus exUsecBoss = ETagStatus.Birdeye | ETagStatus.Knight | ETagStatus.BigPipe)
+	{
+		return this.Match((int)(combat | speakerGroup | targetGroup | health | side | exUsecBoss));
+	}
 
 	// Token: 0x060033AB RID: 13227 RVA: 0x000E65A0 File Offset: 0x000E47A0
 	public TaggedClip Match(int mask)
@@ -63,6 +68,20 @@ public class TagBank : ScriptableObject
 		this.list_0.Clear();
 		this.list_1.Clear();
 		return taggedClip2;
+	}
+
+	// Token: 0x060033AC RID: 13228 RVA: 0x000E66E8 File Offset: 0x000E48E8
+	public void OnValidate()
+	{
+		this.Clips = this.SpreadGroups.SelectMany(new Func<SpreadGroup, IEnumerable<TaggedClip>>(TagBank.Class389.class389_0.method_0)).ToArray<TaggedClip>();
+		for (int i = 0; i < this.Clips.Length; i++)
+		{
+			this.Clips[i].NetId = i;
+			if (this.Clips[i].Clip != null)
+			{
+				this.Clips[i].Length = this.Clips[i].Clip.length;
+			}
+		}
 	}
 
 	// Token: 0x060033AD RID: 13229 RVA: 0x000E6780 File Offset: 0x000E4980
@@ -122,4 +141,21 @@ public class TagBank : ScriptableObject
 	// Token: 0x04002B66 RID: 11110
 	private List<TaggedClip> list_1;
 
+	// Token: 0x02000772 RID: 1906
+	[CompilerGenerated]
+	[Serializable]
+	public class Class389
+	{
+		// Token: 0x060033B3 RID: 13235 RVA: 0x000E6824 File Offset: 0x000E4A24
+		public IEnumerable<TaggedClip> method_0(SpreadGroup g)
+		{
+			return g.Clips;
+		}
+
+		// Token: 0x04002B67 RID: 11111
+		public static readonly TagBank.Class389 class389_0 = new TagBank.Class389();
+
+		// Token: 0x04002B68 RID: 11112
+		public static Func<SpreadGroup, IEnumerable<TaggedClip>> func_0;
+	}
 }

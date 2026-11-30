@@ -3,8 +3,11 @@ namespace CW2.Animations
 	[global::System.Serializable]
 	public class SmoothRandom
 	{
-		public float Amplitude;
-		public global::UnityEngine.Vector2 MinMaxDelay;
-		public float Hardness;
+		[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("Amlitude")]
+		[global::UnityEngine.RangeAttribute(0f, 5f)]
+		public float Amplitude = 0.1f;
+		public global::UnityEngine.Vector2 MinMaxDelay = new global::UnityEngine.Vector2(0.3f, 0.6f);
+		[global::UnityEngine.RangeAttribute(0f, 2f)]
+		public float Hardness = 0.1f;
 	}
 }

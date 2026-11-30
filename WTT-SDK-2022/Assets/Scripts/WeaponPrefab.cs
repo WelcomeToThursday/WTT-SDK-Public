@@ -111,6 +111,12 @@ public class WeaponPrefab : AssetPoolObject
 	[SerializeField]
 	private Transform _localWeaponRoot;
 
+	// Token: 0x04002517 RID: 9495
+	private FirearmsAnimator firearmsAnimator_0;
+
+	// Token: 0x04002519 RID: 9497
+	private AnimationEventsEmitter animationEventsEmitter_0;
+
 	// Token: 0x0400251C RID: 9500
 	private Vector3 vector3_0;
 
@@ -163,6 +169,9 @@ public class WeaponPrefab : AssetPoolObject
 
 	// Token: 0x0400252E RID: 9518
 	private Renderer[] renderer_0;
+
+	// Token: 0x0400252F RID: 9519
+	private List<Mod> list_2 = new List<Mod>();
 
 	// Token: 0x02000665 RID: 1637
 	[Serializable]

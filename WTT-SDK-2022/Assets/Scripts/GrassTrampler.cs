@@ -50,6 +50,9 @@ public class GrassTrampler : MonoBehaviour
 	// Token: 0x04003B79 RID: 15225
 	private Vector3 vector3_2;
 
+	// Token: 0x04003B7A RID: 15226
+	private EPlayerPose eplayerPose_0;
+
 	// Token: 0x04003B7B RID: 15227
 	private bool bool_0;
 

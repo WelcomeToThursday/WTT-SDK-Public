@@ -1,3 +1,4 @@
+[global::UnityEngine.DisallowMultipleComponent]
 public class CharacterJointSpawner : global::JointSpawner
 {
 	public global::UnityEngine.Vector3 swingAxis;

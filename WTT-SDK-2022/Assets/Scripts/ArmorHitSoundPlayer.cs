@@ -10,4 +10,5 @@ public class ArmorHitSoundPlayer : BulletSoundPlayer
 	[SerializeField]
 	private SoundBank _closeDistandeSound;
 
+	private PlayerCameraController playerCameraController_0;
 }

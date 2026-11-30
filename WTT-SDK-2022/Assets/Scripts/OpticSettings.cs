@@ -41,6 +41,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		private bool _cameraLodBiasController;
 		[global::UnityEngine.SerializeField]
 		private float _lodBiasFactor;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		[global::UnityEngine.SerializeField]
 		private float _depthBias;
 		[global::UnityEngine.SerializeField]
@@ -81,13 +82,13 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		[global::UnityEngine.SerializeField]
 		private bool _isEnabled;
 		[global::UnityEngine.SerializeField]
-		private float _intensity;
+		private float _intensity = 7f;
 		[global::UnityEngine.SerializeField]
-		private float _noiseIntensity;
+		private float _noiseIntensity = 0.03f;
 		[global::UnityEngine.SerializeField]
-		private float _noiseScale;
+		private float _noiseScale = 5f;
 		[global::UnityEngine.SerializeField]
-		private global::UnityEngine.Color _color;
+		private global::UnityEngine.Color _color = new global::UnityEngine.Color(0.3700259f, 0.8529412f, 0.3700259f, 1f);
 		[global::UnityEngine.SerializeField]
 		private float _diffuseIntensity;
 	}
@@ -97,10 +98,12 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 	{
 		[global::UnityEngine.SerializeField]
 		private bool _isEnabled;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private global::EFT.InventoryLogic.ThermalVisionComponent.SelectablePalette _rampPalette;
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings.ThermalVisionModule.RampPaletteSettings _rampPaletteSettings;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private float _depthFade;
 		[global::UnityEngine.SerializeField]
@@ -109,28 +112,35 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		private float _minimumTemperatureValue;
 		[global::UnityEngine.SerializeField]
 		private float _rampShift;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private bool _isNoisy;
 		[global::UnityEngine.SerializeField]
 		private float _noiseIntensity;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private bool _isFpsStuck;
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings.ThermalVisionModule.StuckFpsSettings _stuckFpsSettings;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private bool _isGlitch;
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings.ThermalVisionModule.GlitchSettings _glitchSettings;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private bool _isMotionBlurred;
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings.ThermalVisionModule.MotionBlurSettings _motionBlurSettings;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private bool _isPixelated;
 		[global::UnityEngine.SerializeField]
 		private int _pixelationBlockCount;
+		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		[global::UnityEngine.SerializeField]
 		private float _pixelationAlpha;
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings.ThermalVisionModule.UnsharpSettings _unsharpSettings;
 
@@ -138,69 +148,94 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		public class RampPaletteSettings
 		{
 			[global::UnityEngine.SerializeField]
-			private global::System.Collections.Generic.List<global::RampTexPalletteConnector> _connectors;
+			private global::System.Collections.Generic.List<global::RampTexPalletteConnector> _connectors = new global::System.Collections.Generic.List<global::RampTexPalletteConnector>();
 		}
 
 		[global::System.Serializable]
 		public class StuckFpsSettings
 		{
+			[global::UnityEngine.MinAttribute(1f)]
 			[global::UnityEngine.SerializeField]
-			private int _minFramerate;
+			private int _minFramerate = 60;
+			[global::UnityEngine.MinAttribute(1f)]
 			[global::UnityEngine.SerializeField]
-			private int _maxFramerate;
+			private int _maxFramerate = 60;
 		}
 
 		[global::System.Serializable]
 		public class GlitchSettings
 		{
+			[global::UnityEngine.HeaderAttribute("Digital Mistake")]
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
 			private float _digitalMistakeIntensity;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
-			private float _digitalMistakeFrequency;
+			private float _digitalMistakeFrequency = 1f;
+			[global::UnityEngine.HeaderAttribute("Vertical Flip")]
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
 			private float _verticalFlipIntensity;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
-			private float _verticalFlipFrequency;
+			private float _verticalFlipFrequency = 1f;
+			[global::UnityEngine.HeaderAttribute("Color Switch")]
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
 			private float _colorSwitchIntensity;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
-			private float _colorSwitchFrequency;
+			private float _colorSwitchFrequency = 1f;
+			[global::UnityEngine.HeaderAttribute("Vertical Jump")]
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
 			private float _verticalJumpCoef;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
-			private float _verticalJumpFrequency;
+			private float _verticalJumpFrequency = 1f;
 			[global::UnityEngine.SerializeField]
-			private float _verticalJumpTimeScale;
+			private float _verticalJumpTimeScale = 11.3f;
+			[global::UnityEngine.HeaderAttribute("Scan Line Jitter")]
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
 			private float _scanLineJitterCoef;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
-			private float _scanLineJitterFrequency;
+			private float _scanLineJitterFrequency = 1f;
+			[global::UnityEngine.HeaderAttribute("Horizontal Shake")]
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
 			private float _horizontalShake;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
-			private float _horizontalShakeFrequency;
+			private float _horizontalShakeFrequency = 1f;
+			[global::UnityEngine.HeaderAttribute("Color Drift")]
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
 			private float _colorDriftCoef;
+			[global::UnityEngine.RangeAttribute(0f, 1f)]
 			[global::UnityEngine.SerializeField]
-			private float _colorDriftFrequency;
+			private float _colorDriftFrequency = 1f;
 			[global::UnityEngine.SerializeField]
-			private float _maxColorDrift;
+			private float _maxColorDrift = 0.06f;
 		}
 
 		[global::System.Serializable]
 		public class MotionBlurSettings
 		{
+			[global::UnityEngine.RangeAttribute(0f, 0.92f)]
 			[global::UnityEngine.SerializeField]
-			private float _blurAmount;
+			private float _blurAmount = 0.8f;
 		}
 
 		[global::System.Serializable]
 		public class UnsharpSettings
 		{
 			[global::UnityEngine.SerializeField]
-			private float _radiusBlur;
+			private float _radiusBlur = 5f;
+			[global::UnityEngine.MinAttribute(0f)]
 			[global::UnityEngine.SerializeField]
-			private float _bias;
+			private float _bias = 2f;
 		}
 	}
 
@@ -226,9 +261,9 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
 			[global::UnityEngine.SerializeField]
-			private int _aniso;
+			private int _aniso = 3;
 			[global::UnityEngine.SerializeField]
-			private float _shift;
+			private float _shift = 0.00325f;
 		}
 
 		[global::System.Serializable]
@@ -237,13 +272,13 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
 			[global::UnityEngine.SerializeField]
-			private float _intensity;
+			private float _intensity = 0.75f;
 			[global::UnityEngine.SerializeField]
-			private float _threshold;
+			private float _threshold = 0.25f;
 			[global::UnityEngine.SerializeField]
-			private float _blurSize;
+			private float _blurSize = 1f;
 			[global::UnityEngine.SerializeField]
-			private int _iterations;
+			private int _iterations = 1;
 		}
 
 		[global::System.Serializable]
@@ -259,11 +294,11 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
 			[global::UnityEngine.SerializeField]
-			private global::UnityEngine.Vector2 _center;
+			private global::UnityEngine.Vector2 _center = new global::UnityEngine.Vector2(0.5f, 0.5f);
 			[global::UnityEngine.SerializeField]
-			private float _sharpness;
+			private float _sharpness = 58f;
 			[global::UnityEngine.SerializeField]
-			private float _darkness;
+			private float _darkness = 40f;
 			[global::UnityEngine.SerializeField]
 			private bool _desaturate;
 		}
@@ -274,9 +309,9 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
 			[global::UnityEngine.SerializeField]
-			private float _strengthX;
+			private float _strengthX = 0.5f;
 			[global::UnityEngine.SerializeField]
-			private float _strengthY;
+			private float _strengthY = 0.5f;
 		}
 
 		[global::System.Serializable]
@@ -285,17 +320,17 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
 			[global::UnityEngine.SerializeField]
-			private float _white;
+			private float _white = 1.76f;
 			[global::UnityEngine.SerializeField]
-			private float _adaptionSpeed;
+			private float _adaptionSpeed = 3f;
 			[global::UnityEngine.SerializeField]
-			private float _exposureAdjustment;
+			private float _exposureAdjustment = 1.5f;
 			[global::UnityEngine.SerializeField]
-			private float _middleGrey;
+			private float _middleGrey = 0.15f;
 			[global::UnityEngine.SerializeField]
-			private global::RenderStackStructure.ImageEffects.PhotographicTonemapperStructure.AdaptiveTexSize _adaptiveTextureSize;
+			private global::RenderStackStructure.ImageEffects.PhotographicTonemapperStructure.AdaptiveTexSize _adaptiveTextureSize = global::RenderStackStructure.ImageEffects.PhotographicTonemapperStructure.AdaptiveTexSize.Square256;
 			[global::UnityEngine.SerializeField]
-			private global::RenderStackStructure.ImageEffects.PhotographicTonemapperStructure.Mode _type;
+			private global::RenderStackStructure.ImageEffects.PhotographicTonemapperStructure.Mode _type = global::RenderStackStructure.ImageEffects.PhotographicTonemapperStructure.Mode.AdaptiveReinhard;
 		}
 	}
 }

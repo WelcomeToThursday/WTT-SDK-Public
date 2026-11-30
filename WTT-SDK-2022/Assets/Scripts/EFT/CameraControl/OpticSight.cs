@@ -23,17 +23,20 @@ namespace EFT.CameraControl
 		public Transform ScopeTransform;
 		[SerializeField]
 		public float DistanceToCamera;
+		[global::System.NonSerialized]
+		public ScopeData ScopeData;
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings _opticSettings;
-		public float DecorLensFadeDuration;
+		public float DecorLensFadeDuration = 0.2f;
 		public float DecorLensFadeMin;
-		public float DecorLensFadeMax;
+		public float DecorLensFadeMax = 1f;
 
 		[SerializeField]
 		[Tooltip("ALARM! Consumes a lot of CPU!")]
 		public bool IsThermalSightAvailableAt45Degrees;
 
+		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]
-		private global::UnityEngine.Vector2 _sightParams;
+		private global::UnityEngine.Vector2 _sightParams = new global::UnityEngine.Vector2(0f, 0.97f);
 	}
 }

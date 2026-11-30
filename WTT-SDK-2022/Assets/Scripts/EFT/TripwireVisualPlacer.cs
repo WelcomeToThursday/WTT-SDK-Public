@@ -13,8 +13,8 @@ namespace EFT
 		[global::UnityEngine.SerializeField]
 		private global::EFT.SynchronizableObjects.TripwireProceduralMesh _line;
 		[global::UnityEngine.SerializeField]
-		private global::UnityEngine.Color _validPlaceColor;
+		private global::UnityEngine.Color _validPlaceColor = new global::UnityEngine.Color(0f, 1f, 0f, 0.5f);
 		[global::UnityEngine.SerializeField]
-		private global::UnityEngine.Color _invalidPlaceColor;
+		private global::UnityEngine.Color _invalidPlaceColor = new global::UnityEngine.Color(1f, 0f, 0f, 0.5f);
 	}
 }

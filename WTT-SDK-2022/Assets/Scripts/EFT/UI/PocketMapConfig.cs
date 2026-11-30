@@ -1,5 +1,6 @@
 namespace EFT.UI
 {
+	[global::UnityEngine.CreateAssetMenuAttribute(fileName = "New PocketMapConfig", menuName = "Scriptable objects/PocketMapConfig")]
 	public class PocketMapConfig : global::UnityEngine.ScriptableObject
 	{
 		public int ScalePreset;

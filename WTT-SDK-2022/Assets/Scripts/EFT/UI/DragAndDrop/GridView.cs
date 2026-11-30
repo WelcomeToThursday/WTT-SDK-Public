@@ -11,9 +11,9 @@ using UnityEngine.UI;
 namespace EFT.UI.DragAndDrop
 {
 	// Token: 0x020023B8 RID: 9144
-	public class GridView : MonoBehaviour
+	public class GridView : global::EFT.UI.UIElement
 	{
-		[global::UnityEngine.SerializeField]
+		[global::System.NonSerialized]
 		private global::Sirenix.Serialization.SerializationData serializationData;
 
 		// Token: 0x0400B91E RID: 47390

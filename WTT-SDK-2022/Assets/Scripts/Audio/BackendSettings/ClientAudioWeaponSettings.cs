@@ -8,25 +8,25 @@ namespace Audio.BackendSettings
 		[global::System.Serializable]
 		public class WeaponPlaybackSettings
 		{
-			public float FireLoopBreakMultiplier;
-			public float BurstFireFadeMultiplier;
-			public float MinRandomPitch;
-			public float MaxRandomPitch;
-			public float MinClampPitch;
-			public float MaxClampPitch;
-			public float OcclusionThreshold;
-			public bool AdaptiveFadeEnabled;
-			public float AdaptiveFadeLeadBeatsThreshold;
-			public float AdaptiveFadeMaxMultiplier;
-			public float AdaptiveFadeMaxSeconds;
+			public float FireLoopBreakMultiplier = 4f;
+			public float BurstFireFadeMultiplier = 4f;
+			public float MinRandomPitch = -0.015f;
+			public float MaxRandomPitch = 0.015f;
+			public float MinClampPitch = 0.98f;
+			public float MaxClampPitch = 1.03f;
+			public float OcclusionThreshold = 0.5f;
+			public bool AdaptiveFadeEnabled = true;
+			public float AdaptiveFadeLeadBeatsThreshold = 1.5f;
+			public float AdaptiveFadeMaxMultiplier = 2f;
+			public float AdaptiveFadeMaxSeconds = 0.25f;
 		}
 
 		[global::System.Serializable]
 		public class WeaponPoolSettings
 		{
-			public int DefaultPoolSize;
-			public int MinPoolSize;
-			public int MaxPoolSize;
+			public int DefaultPoolSize = 5;
+			public int MinPoolSize = 2;
+			public int MaxPoolSize = 15;
 		}
 	}
 }

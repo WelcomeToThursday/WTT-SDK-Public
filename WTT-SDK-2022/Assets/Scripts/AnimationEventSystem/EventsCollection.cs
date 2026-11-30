@@ -11,7 +11,7 @@ namespace AnimationEventSystem
 		
 		// Token: 0x04005840 RID: 22592
 		[SerializeField]
-		private List<AnimationEvent> _animationEvents;
+		private global::System.Collections.Generic.List<global::AnimationEventSystem.AnimationEvent> _animationEvents;
 
 #if UNITY_EDITOR
         public void OnValidate()

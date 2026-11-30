@@ -9,13 +9,13 @@ using UnityEngine;
 public class Tracers : MonoBehaviour
 {
 	// Token: 0x040040E4 RID: 16612
-	public float MaxDistance;
+	public float MaxDistance = 20f;
 
 	// Token: 0x040040E5 RID: 16613
-	public float Probobility;
+	public float Probobility = 1f;
 
 	// Token: 0x040040E6 RID: 16614
-	public int Count;
+	public int Count = 250;
 
 	// Token: 0x040040E7 RID: 16615
 	private Vector3[] vector3_0;

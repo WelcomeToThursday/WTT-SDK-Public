@@ -25,15 +25,19 @@ namespace EFT.Interactive
 		public bool IsAlwaysSpawn;
 		[global::UnityEngine.SerializeField]
 		private bool _isConverted;
+		[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("SpawnModifier")]
 		public global::EFT.Interactive.ELootableContainerSpawnType SpawnType;
-		public byte SpawnChance;
+		[global::UnityEngine.RangeAttribute(0f, 100f)]
+		public byte SpawnChance = 100;
 		public global::System.Collections.Generic.List<global::UnityEngine.GameObject> GameObjectsToDestroy;
+		[global::UnityEngine.HeaderAttribute("Interactions")]
 		[global::UnityEngine.SerializeField]
 		private global::EInteraction _openInteraction;
 		[global::UnityEngine.SerializeField]
 		private global::EInteraction _closeInteraction;
 
 		// Token: 0x0400929B RID: 37531
+		[global::UnityEngine.SpaceAttribute(10f)]
 		public float ChanceModifier;
 
 		public global::System.Collections.Generic.List<global::EFT.Interactive.LootableContainerParameters> FilterExtended;

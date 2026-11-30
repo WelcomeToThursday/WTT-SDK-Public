@@ -5,7 +5,7 @@ namespace DefaultNamespace
 {	
 	public class LayerWeightStateController : StateMachineBehaviour
 	{
-		public int TargetLayerIndex;
+		public int TargetLayerIndex = 1;
 
 		// Token: 0x0400500B RID: 20491
 		public float StartValue;
