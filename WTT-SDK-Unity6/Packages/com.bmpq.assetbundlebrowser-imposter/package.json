@@ -1,0 +1,19 @@
+{
+  "name": "com.bmpq.assetbundlebrowser-imposter",
+  "displayName": "Asset Bundle Browser",
+  "version": "1.7.0",
+  "unity": "2019.4",
+  "description": "Fork of Asset Bundle Browser tool with imposter functionality, useful in modding.",
+  "keywords": [
+    "asset",
+    "bundle",
+    "bundles",
+    "assetbundles"
+  ],
+  "category": "Asset Bundles",
+  "dependencies": {
+    "com.unity.scriptablebuildpipeline": "2.1.5",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "_fingerprint": "455ac661999cc199f28eb5b1296b313c1bcd10ee"
+}

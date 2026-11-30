@@ -1,0 +1,6 @@
+namespace EFT.Hideout
+{
+	public abstract class AbstractPanel<T> : global::EFT.UI.UIElement
+	{
+	}
+}

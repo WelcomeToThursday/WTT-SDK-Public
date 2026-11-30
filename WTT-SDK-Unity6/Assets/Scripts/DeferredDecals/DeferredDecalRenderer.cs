@@ -1,0 +1,154 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using EFT.Ballistics;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace DeferredDecals
+{
+	// Token: 0x02000B4A RID: 2890
+	public class DeferredDecalRenderer : MonoBehaviour
+	{
+		// Token: 0x0400488F RID: 18575
+		[Range(0.001f, 3f)]
+		[SerializeField]
+		private float _decalProjectorHeight;
+
+		// Token: 0x04004890 RID: 18576
+		[SerializeField]
+		[Range(0.001f, 3f)]
+		private float _decalProjectorHeightForGrenade;
+
+		// Token: 0x04004891 RID: 18577
+		[Range(1f, 1024f)]
+		[SerializeField]
+		private int _maxDecals;
+
+		// Token: 0x04004892 RID: 18578
+		[Range(1f, 1024f)]
+		[SerializeField]
+		private int _maxDynamicDecals;
+
+		// Token: 0x04004893 RID: 18579
+		[Range(1f, 1000f)]
+		[SerializeField]
+		private int _cullDistance;
+
+		// Token: 0x04004894 RID: 18580
+		[SerializeField]
+		private DeferredDecalRenderer.SingleDecal[] _decals;
+
+		// Token: 0x04004895 RID: 18581
+		[SerializeField]
+		private DeferredDecalRenderer.SingleDecal _environmentBlood;
+
+		// Token: 0x04004896 RID: 18582
+		[SerializeField]
+		private DeferredDecalRenderer.SingleDecal _bleedingDecal;
+
+		// Token: 0x04004897 RID: 18583
+		[SerializeField]
+		private DeferredDecalRenderer.SingleDecal _grenadeDecal;
+
+		// Token: 0x04004898 RID: 18584
+		[SerializeField]
+		private DeferredDecalRenderer.SingleDecal _genericDecal;
+
+		// Token: 0x04004899 RID: 18585
+		[SerializeField]
+		private Mesh _cube;
+
+		// Token: 0x0400489C RID: 18588
+		private readonly Dictionary<MaterialType, DeferredDecalRenderer.SingleDecal> dictionary_1;
+
+		// Token: 0x0400489D RID: 18589
+		private int int_0;
+
+		// Token: 0x0400489E RID: 18590
+		private int int_1;
+
+		// Token: 0x0400489F RID: 18591
+		private int int_2;
+
+		// Token: 0x040048A1 RID: 18593
+		private BoundingSphere[] boundingSphere_0;
+
+		// Token: 0x040048A2 RID: 18594
+		private int int_3;
+
+		// Token: 0x040048A4 RID: 18596
+		private Vector4[] vector4_0;
+
+		// Token: 0x040048A5 RID: 18597
+		private Vector4[] vector4_1;
+
+		// Token: 0x040048A6 RID: 18598
+		private Vector4[] vector4_2;
+
+		// Token: 0x040048A7 RID: 18599
+		private Vector3[] vector3_0;
+
+		// Token: 0x040048A8 RID: 18600
+		private Vector3[] vector3_1;
+
+		// Token: 0x040048A9 RID: 18601
+		private Vector4[] vector4_3;
+
+		// Token: 0x040048AA RID: 18602
+		private Transform transform_0;
+
+		// Token: 0x040048AB RID: 18603
+		private const float float_0 = 0.4f;
+
+		// Token: 0x040048AC RID: 18604
+		private CommandBuffer commandBuffer_0;
+
+		// Token: 0x040048AD RID: 18605
+		private CommandBuffer commandBuffer_1;
+
+		// Token: 0x040048AE RID: 18606
+		private bool bool_0;
+
+		// Token: 0x02000B4C RID: 2892
+		[Serializable]
+		public class SingleDecal
+		{
+			// Token: 0x040048BA RID: 18618
+			public bool RandomizeRotation;
+
+			// Token: 0x040048BB RID: 18619
+			public Vector2 DecalSize;
+
+			// Token: 0x040048BC RID: 18620
+			[Range(1f, 10f)]
+			public int TileSheetRows;
+
+			// Token: 0x040048BD RID: 18621
+			[Range(1f, 10f)]
+			public int TileSheetColumns;
+
+			// Token: 0x040048BE RID: 18622
+			public MaterialType[] DecalMaterialType;
+
+			// Token: 0x040048BF RID: 18623
+			public Material DecalMaterial;
+
+			// Token: 0x040048C0 RID: 18624
+			public Material DynamicDecalMaterial;
+
+			// Token: 0x040048C1 RID: 18625
+			[HideInInspector]
+			public float TileUSize;
+
+			// Token: 0x040048C2 RID: 18626
+			[HideInInspector]
+			public float TileVSize;
+
+			// Token: 0x040048C3 RID: 18627
+			[HideInInspector]
+			public bool IsTiled;
+		}
+
+	}
+}
