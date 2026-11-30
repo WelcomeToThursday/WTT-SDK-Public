@@ -106,7 +106,9 @@ Shader "Custom/LaserPoint" {
                 tmp1 = unity_MatrixVP._m02_m12_m22_m32 * tmp0.zzzz + tmp1;
                 o.sv_position = unity_MatrixVP._m03_m13_m23_m33 * tmp0.wwww + tmp1;
                 o.color = v.color;
-                o.texcoord1 = v.texcoord.xyxy * float4(1.0, 1.0, 1234.568, 1234.568);
+                // The compiled shader packs the main UV and the scaled noise UV into one interpolator as xy and zw
+                o.texcoord = v.texcoord.xy;
+                o.texcoord1 = v.texcoord.xy * 1234.568;
                 return o;
 			}
 			// Keywords: 
