@@ -1,7 +1,7 @@
 namespace Audio.ConfiguredAudioPlayer
 {
 	[global::System.Serializable]
-	public class AudioClipConfig
+	public class AudioClipConfig : global::System.IEquatable<global::Audio.ConfiguredAudioPlayer.AudioClipConfig>
 	{
 		public global::UnityEngine.AudioClip clip;
 		[global::UnityEngine.RangeAttribute(0f, 1f)]
@@ -12,5 +12,10 @@ namespace Audio.ConfiguredAudioPlayer
 		public float fadeOutTime;
 		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float spatialBlend;
+
+		public bool Equals(global::Audio.ConfiguredAudioPlayer.AudioClipConfig other)
+		{
+			return default;
+		}
 	}
 }

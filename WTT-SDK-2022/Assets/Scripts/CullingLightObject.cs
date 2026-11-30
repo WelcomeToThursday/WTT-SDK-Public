@@ -26,9 +26,6 @@ public class CullingLightObject : CullingObject
 	[SerializeField]
 	private bool _takeFlareParametersFromThisScript;
 
-	private GUIStyle guistyle_0 = new GUIStyle();
-
-	[Header("Shadows")]
 	[SerializeField]
 	private bool _cullShadowsByDistance = true;
 
@@ -39,35 +36,13 @@ public class CullingLightObject : CullingObject
 	[SerializeField]
 	private float _shadowsFadeEndDistance = 17f;
 
-	private float float_1;
+	private float _maxIntensityFinal;
 
-	private bool bool_2 = true;
+	private bool _isEnabled = true;
 
-	private float float_2 = 1f;
+	private float _intensityMultiplier = 1f;
 
-	private static int int_1;
-
-	private int int_2;
-
-	private int int_3;
-
-	private const int int_4 = 20;
-
-	private float float_3;
-
-	private float float_4;
-
-	private float float_5;
-
-	private LightFlicker lightFlicker_0;
-
-	private VolumetricLight volumetricLight_0;
-
-	private float float_6;
-
-	private float float_7;
-
-	private float float_8;
+	private LightFlicker _flicker;
 
 	[SerializeField]
 	private LightShadows _initialShadowsMode;
@@ -76,35 +51,35 @@ public class CullingLightObject : CullingObject
 	{
 		get
 		{
-			return float_2;
+			return _intensityMultiplier;
 		}
 		set
 		{
-			float_2 = value;
+			_intensityMultiplier = value;
 		}
 	}
 
-	public float CurrentLightIntensity => _maxLightIntensity * float_2;
+	public float CurrentLightIntensity => _maxLightIntensity * _intensityMultiplier;
 
-	public bool IsLightEnabled => bool_2;
+	public bool IsLightEnabled => _isEnabled;
 
 	public bool TakeFlareParametersFromCullingLight => _takeFlareParametersFromThisScript;
 
 	public bool CullShadowsByDistance => _cullShadowsByDistance;
 
-	protected void Awake()
+	protected override void Awake()
 	{
 
 	}
 
 	public float getMaxIntensityFinal()
 	{
-		return float_1;
+		return _maxIntensityFinal;
 	}
 
 	public LightFlicker GetFlicker()
 	{
-		return lightFlicker_0;
+		return _flicker;
 	}
 
 	public Light GetLight()
@@ -132,25 +107,14 @@ public class CullingLightObject : CullingObject
 		return _fadeEndDistance;
 	}
 
-	private void method_1()
-	{
-		float_3 = _fadeStartDistance * _fadeStartDistance;
-		float_4 = _fadeEndDistance * _fadeEndDistance;
-		float_5 = float_4 - float_3;
-	}
-
-	public  void SetVisibility(bool isVisible)
+	public override void SetVisibility(bool isVisible)
 	{
 
 	}
 
-	public  void CustomUpdate()
+	public override void CustomUpdate()
 	{
 
-	}
-
-	private void method_2()
-	{
 	}
 
 	protected virtual void UpdateCullingObject(float multiplier, float shadowMultiplier)
@@ -158,19 +122,9 @@ public class CullingLightObject : CullingObject
 
 	}
 
-	private float method_3()
-	{
-		return 1f;
-	}
-
 	protected float CalculateShadowMultiplier()
 	{
 		return 1f;
-	}
-
-	private void method_4()
-	{
-
 	}
 
 	public void Switch(bool enable)
@@ -182,7 +136,7 @@ public class CullingLightObject : CullingObject
 
 	}
 
-	protected  void OnDestroy()
+	protected override void OnDestroy()
 	{
 
 	}

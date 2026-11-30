@@ -5,6 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(Light))]
 public class MuzzleLight : MonoBehaviour
 {
+	[global::MinMaxVec2Attribute(0f, 10f, -1f)]
 	public Vector2 Range = new Vector2(6f, 12f);
 
 	// Token: 0x04003BC0 RID: 15296

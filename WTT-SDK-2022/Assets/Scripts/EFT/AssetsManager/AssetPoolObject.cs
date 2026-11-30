@@ -26,16 +26,6 @@ namespace EFT.AssetsManager
 		[SerializeField]
 		private List<Component> _originallyEnabledComponents = new List<Component>();
 
-		// Token: 0x04009716 RID: 38678
-		[CompilerGenerated]
-		private bool bool_0;
-		// Token: 0x04009718 RID: 38680
-		[CompilerGenerated]
-		private bool bool_1;
-
-		// Token: 0x0400971B RID: 38683
-		private bool bool_2;
-
 		// Token: 0x0400971C RID: 38684
 		public List<Component> RegisteredComponentsToClean = new List<Component>();
 

@@ -3,7 +3,8 @@ using System.Runtime.CompilerServices;
 using EFT;
 using UnityEngine;
 
-public class PlayerStateContainer : StateMachineBehaviour
+[global::FastAnimatorSystem.StateBehaviorConverterAttribute(typeof(global::AnimationEventSystem.PlayerStateContainerBehaviourConverter))]
+public class PlayerStateContainer : StateMachineBehaviour, global::IPlayerStateContainerBehaviour, global::IStateBehaviour
 {
 	// Token: 0x0400295D RID: 10589
 	public bool IsDefaultState;

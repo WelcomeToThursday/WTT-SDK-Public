@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SmokeGrenadeSettings : GrenadeSettings
 {
-    public void OnValidate()
+    private void OnValidate()
     {
         if (this._emissionArea != null)
         {

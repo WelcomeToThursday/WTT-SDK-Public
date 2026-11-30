@@ -45,58 +45,7 @@ public class TextureDecalsPainter : MonoBehaviour
 
 	// Token: 0x040039AC RID: 14764
 	[SerializeField]
-	[GAttribute6(0f, 0.5f, -1f)]
+	[MinMaxVec2Attribute(0f, 0.5f, -1f)]
 	private Vector2 _decalSize;
-
-	// Token: 0x040039AD RID: 14765
-	private Material material_0;
-
-	// Token: 0x040039AE RID: 14766
-	private Material material_1;
-
-	// Token: 0x040039AF RID: 14767
-	private RenderTexture renderTexture_0;
-
-	// Token: 0x040039B0 RID: 14768
-	private RenderTexture renderTexture_1;
-
-	// Token: 0x040039B1 RID: 14769
-	private CommandBuffer commandBuffer_0;
-
-	// Token: 0x040039B2 RID: 14770
-	private Dictionary<Renderer, RenderTexture> dictionary_0;
-
-	// Token: 0x040039B4 RID: 14772
-	private static readonly int int_0;
-
-	// Token: 0x040039B5 RID: 14773
-	private static int int_1;
-
-	// Token: 0x040039B6 RID: 14774
-	private const int int_2 = 128;
-
-	// Token: 0x040039B8 RID: 14776
-	private static readonly int int_3;
-
-	// Token: 0x040039B9 RID: 14777
-	private static readonly int int_4;
-
-	// Token: 0x040039BA RID: 14778
-	private static readonly int int_5;
-
-	// Token: 0x040039BB RID: 14779
-	private static readonly int int_6;
-
-	// Token: 0x040039BC RID: 14780
-	private static readonly int int_7;
-
-	// Token: 0x040039BD RID: 14781
-	private static readonly int int_8;
-
-	// Token: 0x040039BE RID: 14782
-	private static readonly int int_9;
-
-	// Token: 0x040039BF RID: 14783
-	private static readonly int int_10;
 
 }

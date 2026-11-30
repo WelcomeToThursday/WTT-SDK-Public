@@ -2,7 +2,7 @@
 using UnityEngine;
 
 // Token: 0x02002BC9 RID: 11209
-public class ScopeNightVisionData : MonoBehaviour
+public class ScopeNightVisionData : MonoBehaviour, global::EFT.InventoryLogic.INightVisionComponentTemplate
 {
 	public bool NightVision;
 	public float Intensity;

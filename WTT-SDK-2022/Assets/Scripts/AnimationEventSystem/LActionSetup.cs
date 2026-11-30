@@ -7,6 +7,10 @@ namespace AnimationEventSystem
 	[Serializable]
 	public class LActionSetup
 	{
+		public LActionSetup(global::UnityEngine.AnimationCurve animationCurve, float startThreshold)
+		{
+		}
+
 		// Token: 0x04005841 RID: 22593
 		public float StartThreshold = 0.9f;
 

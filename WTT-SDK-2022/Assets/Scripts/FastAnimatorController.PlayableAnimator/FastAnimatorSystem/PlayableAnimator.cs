@@ -1,6 +1,6 @@
 namespace FastAnimatorSystem
 {
-	public class PlayableAnimator : global::UnityEngine.MonoBehaviour
+	public sealed class PlayableAnimator : global::UnityEngine.MonoBehaviour, global::FastAnimatorSystem.IPlayableAnimator
 	{
 		public global::UnityEngine.Animator outputAnimator;
 		public global::FastAnimatorSystem.InitialLayerInfo[] initialLayerInfo;

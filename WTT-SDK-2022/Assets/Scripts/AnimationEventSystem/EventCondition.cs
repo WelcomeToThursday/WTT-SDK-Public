@@ -6,7 +6,7 @@ namespace AnimationEventSystem
 {
 	// Token: 0x02000E49 RID: 3657
 	[Serializable]
-	public sealed class EventCondition
+	public sealed class EventCondition : global::System.ICloneable
 	{
 		// Token: 0x04005847 RID: 22599
 		public bool BoolValue;
@@ -31,10 +31,6 @@ namespace AnimationEventSystem
 
 		// Token: 0x0400584E RID: 22606
 		public EEventConditionModes ConditionMode;
-
-		// Token: 0x02000E4A RID: 3658
-		// (Invoke) Token: 0x06005773 RID: 22387
-		private delegate bool Delegate4(EventCondition condition, Animator animator);
 
 		// Token: 0x02000E4B RID: 3659
 		private enum EConditionType
@@ -61,6 +57,11 @@ namespace AnimationEventSystem
 			BoolEqual,
 			// Token: 0x0400585A RID: 22618
 			EConditionTypeEnumsCount
+		}
+
+		public object Clone()
+		{
+			return default;
 		}
 	}
 }

@@ -19,33 +19,32 @@ public class MuzzleSparks : MonoBehaviour
 	// Token: 0x04003BEA RID: 15338
 	public int CountRange = 3;
 
+	[global::UberDrawAttribute("Curve 240;Value 60", true)]
 	public MuzzleSparks.CurveValue LifetimeCurve;
 
+	[global::UberDrawAttribute("Curve 240;Value 60", true)]
 	public MuzzleSparks.CurveValue SpeedCurve;
 
+	[global::UberDrawAttribute("Curve 240;Value 60", true)]
 	public MuzzleSparks.CurveValue GravityCurve;
 
+	[global::UberDrawAttribute("Curve 240;Value 60", true)]
 	public MuzzleSparks.CurveValue DragCurve;
 
+	[global::UberDrawAttribute("Curve 240;Value 120 S 0 255", true)]
 	public MuzzleSparks.ByteCurveValue EmissionCurve;
 
+	[global::UberDrawAttribute("Curve 240;Value 120 S 0 255", true)]
 	public MuzzleSparks.ByteCurveValue SizeCurve;
 
+	[global::UberDrawAttribute("Curve 240;Value 120 S 0 255", true)]
 	public MuzzleSparks.ByteCurveValue TurbulenceAmplitudeCurve;
 
+	[global::UberDrawAttribute("Curve 240;Value 120 S 0 255", true)]
 	public MuzzleSparks.ByteCurveValue TurbulenceFrequencyCurve;
 
 	// Token: 0x04003BF3 RID: 15347
 	public float EmissionTimeShift;
-
-	// Token: 0x04003C0C RID: 15372
-	private Transform transform_0;
-
-	// Token: 0x04003C0D RID: 15373
-	private const int int_0 = 128;
-
-	// Token: 0x04003C0E RID: 15374
-	private const float float_0 = 0.0078125f;
 
 	[Serializable]
 	public class CurveValue

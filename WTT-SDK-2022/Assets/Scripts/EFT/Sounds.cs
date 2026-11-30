@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class Sounds : global::UnityEngine.ScriptableObject
+	public sealed class Sounds : global::UnityEngine.ScriptableObject
 	{
 		public global::EFT.SurfaceSet[] Sets;
 		public global::EFT.SoundBank Gear;

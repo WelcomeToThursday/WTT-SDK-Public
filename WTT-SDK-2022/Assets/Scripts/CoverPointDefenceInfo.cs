@@ -5,6 +5,13 @@ using UnityEngine;
 [Serializable]
 public class CoverPointDefenceInfo
 {
+	public CoverPointDefenceInfo(int defLevel)
+	{
+	}
+	public CoverPointDefenceInfo(global::UnityEngine.Vector3 position)
+	{
+	}
+
 	// Token: 0x170001C3 RID: 451
 	// (get) Token: 0x06000702 RID: 1794 RVA: 0x000215F6 File Offset: 0x0001F7F6
 	public float DefenceLevel

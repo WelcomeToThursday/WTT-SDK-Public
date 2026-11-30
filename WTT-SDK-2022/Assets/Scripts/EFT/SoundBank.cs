@@ -4,7 +4,6 @@ using UnityEngine;
 namespace EFT
 {
     // Token: 0x02001244 RID: 4676
-    [CreateAssetMenu]
     public class SoundBank : ScriptableObject
     {
         // Token: 0x04007B14 RID: 31508
@@ -54,11 +53,5 @@ namespace EFT
 
         // Token: 0x04007B21 RID: 31521
         public DistanceBlendOptions BlendOptions;
-
-        // Token: 0x04007B22 RID: 31522
-        private byte[] _shuffle;
-
-        // Token: 0x04007B23 RID: 31523
-        private byte _shuffleIndex;
     }
 }

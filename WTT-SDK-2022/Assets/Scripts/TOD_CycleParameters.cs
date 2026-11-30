@@ -23,6 +23,7 @@ public class TOD_CycleParameters
 	public int Month = 6;
 
 	// Token: 0x04000379 RID: 889
-	[Tooltip("Current year.")]
+	[global::UnityEngine.TooltipAttribute("Current year.")]
+	[global::TOD_RangeAttribute(1f, 9999f)]
 	public int Year = 2000;
 }

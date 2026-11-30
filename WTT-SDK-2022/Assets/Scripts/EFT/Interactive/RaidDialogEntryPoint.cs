@@ -1,6 +1,6 @@
 namespace EFT.Interactive
 {
-	public class RaidDialogEntryPoint : global::EFT.Interactive.DialogEntryPointBase
+	public sealed class RaidDialogEntryPoint : global::EFT.Interactive.DialogEntryPointBase
 	{
 	}
 }

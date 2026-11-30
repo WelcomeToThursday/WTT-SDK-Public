@@ -1,7 +1,7 @@
 namespace EFT
 {
 	[global::UnityEngine.CreateAssetMenuAttribute(fileName = "DetailTraumaMeshCatalog", menuName = "Detail Trauma/Mesh Catalog")]
-	public class DetailTraumaMeshCatalog : global::UnityEngine.ScriptableObject
+	public sealed class DetailTraumaMeshCatalog : global::UnityEngine.ScriptableObject
 	{
 		[global::UnityEngine.TooltipAttribute("One group per head. Match by the spawned head object name.")]
 		public global::EFT.DetailTraumaMeshCatalog.HeadGroup[] Heads;
@@ -13,7 +13,7 @@ namespace EFT
 		public global::EFT.SoundBank DefaultSound;
 
 		[global::System.Serializable]
-		public class HeadGroup
+		public sealed class HeadGroup
 		{
 			[global::UnityEngine.TooltipAttribute("Spawned head object name. Filled from the source prefab.")]
 			public string HeadName;
@@ -21,7 +21,7 @@ namespace EFT
 		}
 
 		[global::System.Serializable]
-		public class SlotReplacement
+		public sealed class SlotReplacement
 		{
 			public global::EFT.EDetailTraumaSlot Slot;
 			[global::UnityEngine.TooltipAttribute("Bundle loaded asynchronously at spawn.")]

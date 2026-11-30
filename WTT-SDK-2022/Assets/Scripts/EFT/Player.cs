@@ -36,18 +36,25 @@ using UnityEngine.UI;
 namespace EFT
 {
 	// Token: 0x02000E28 RID: 3624
-	public class Player : MonoBehaviour
+	public class Player : MonoBehaviour, global::EFT.IPlayer, global::EFT.IAddHandler, global::EFT.IItemRelatedView, global::EFT.IRemoveHandler, global::EFT.ISetInHandsHandler, global::Dissonance.IDissonancePlayer, global::EFT.MovingPlatforms.MovingPlatform.IPlatformTransportee
 	{
 
 		[global::System.Serializable]
 		public class ValueBlender
 		{
+			public ValueBlender(int defaultValue = 0)
+			{
+			}
+
 			public float Speed;
 		}
 
 		[global::System.Serializable]
 		public class BetterValueBlender : global::EFT.Player.ValueBlender
 		{
+			public BetterValueBlender() : base(0)
+			{
+			}
 		}
 	}
 }

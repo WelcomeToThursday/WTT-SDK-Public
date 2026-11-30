@@ -1,6 +1,6 @@
 namespace EFT.SynchronizableObjects
 {
-	public class TripwireSynchronizableObject : global::EFT.SynchronizableObjects.SynchronizableObject
+	public sealed class TripwireSynchronizableObject : global::EFT.SynchronizableObjects.SynchronizableObject
 	{
 		[global::UnityEngine.SpaceAttribute]
 		[global::UnityEngine.SerializeField]

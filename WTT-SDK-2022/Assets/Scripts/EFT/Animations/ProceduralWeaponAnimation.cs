@@ -6,6 +6,7 @@ namespace EFT.Animations
 		public global::UnityEngine.Vector3 WeaponLocalRotation;
 		public global::EFT.Animations.PlayerSpring HandsContainer;
 		public global::UnityEngine.GameObject CameraContainer;
+		[global::EnumBitMaskAttribute(typeof(global::EFT.Animations.EProceduralAnimationMask))]
 		public global::EFT.Animations.EProceduralAnimationMask Mask;
 		public global::EFT.Animations.BreathEffector Breath;
 		public global::WalkEffector Walk;

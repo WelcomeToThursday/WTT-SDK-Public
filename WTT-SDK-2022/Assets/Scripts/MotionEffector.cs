@@ -1,5 +1,5 @@
 [global::System.Serializable]
-public class MotionEffector
+public class MotionEffector : global::EFT.Animations.IEffector
 {
 	public global::UnityEngine.Vector3 Motion;
 	public global::UnityEngine.Vector3 Velocity;

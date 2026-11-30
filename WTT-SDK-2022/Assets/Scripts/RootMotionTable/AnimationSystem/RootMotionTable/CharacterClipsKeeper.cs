@@ -1,6 +1,6 @@
 namespace AnimationSystem.RootMotionTable
 {
-	public class CharacterClipsKeeper : global::UnityEngine.ScriptableObject
+	public sealed class CharacterClipsKeeper : global::UnityEngine.ScriptableObject
 	{
 		public global::AnimationSystem.RootMotionTable.CharacterClipsKeeper.LayerData[] Clips;
 

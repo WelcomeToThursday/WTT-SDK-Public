@@ -18,11 +18,13 @@ public class TOD_DayParameters
 	public global::UnityEngine.Gradient AmbientColor;
 
 	// Token: 0x04000389 RID: 905
-	[Tooltip("Intensity of the light source.")]
+	[global::UnityEngine.TooltipAttribute("Intensity of the light source.")]
+	[global::TOD_MinAttribute(0f)]
 	public float LightIntensity = 1f;
 
 	// Token: 0x0400038A RID: 906
-	[Tooltip("Opacity of the shadows dropped by the light source.")]
+	[global::UnityEngine.TooltipAttribute("Opacity of the shadows dropped by the light source.")]
+	[global::TOD_RangeAttribute(0f, 1f)]
 	public float ShadowStrength = 1f;
 
 	// Token: 0x0400038B RID: 907

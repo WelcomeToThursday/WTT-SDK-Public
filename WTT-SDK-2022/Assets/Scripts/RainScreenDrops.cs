@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public class RainScreenDrops : MonoBehaviour
+public class RainScreenDrops : MonoBehaviour, global::IRainScreenDrops
 {
 	[SerializeField]
 	[Header("Appearance settings")]
@@ -51,23 +51,7 @@ public class RainScreenDrops : MonoBehaviour
 	[SerializeField]
 	private float _scaleMultiplierWithoutGlass = 3f;
 
-	private Material material_0;
-
 	public RenderTexture DuDvMap;
-
-	[Space(10f)]
-	private RenderTexture renderTexture_0;
-
-	private GameObject gameObject_0;
-
-
-
-	private float float_0 = 25f;
-
-	private float float_1;
-
-
-	private bool bool_0;
 
 	[HideInInspector]
 	public int Mode;
@@ -151,24 +135,6 @@ public class RainScreenDrops : MonoBehaviour
 	[SerializeField]
 	[HideInInspector]
 	public float OutputMaxB = 255f;
-
-	private static readonly int int_0 = Shader.PropertyToID("_inputMin");
-
-	private static readonly int int_1 = Shader.PropertyToID("_inputMax");
-
-	private static readonly int int_2 = Shader.PropertyToID("_inputGamma");
-
-	private static readonly int int_3 = Shader.PropertyToID("_outputMin");
-
-	private static readonly int int_4 = Shader.PropertyToID("_outputMax");
-
-	private static readonly int int_5 = Shader.PropertyToID("_Blured");
-
-	private static readonly int int_6 = Shader.PropertyToID("_DudvMap");
-
-	private static readonly int int_7 = Shader.PropertyToID("_Refraction");
-
-	private static readonly int int_8 = Shader.PropertyToID("_Intensity");
 
 
 

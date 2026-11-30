@@ -1,5 +1,5 @@
 [global::System.Serializable]
-public class CustomEffector
+public class CustomEffector : global::EFT.Animations.IEffector
 {
 	public global::WalkPreset AimPose;
 	public float RestTransitionSpeed = 2f;

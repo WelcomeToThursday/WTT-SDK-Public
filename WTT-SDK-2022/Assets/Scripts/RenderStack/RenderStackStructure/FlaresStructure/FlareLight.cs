@@ -23,7 +23,7 @@ namespace RenderStackStructure.FlaresStructure
 		[global::UnityEngine.SerializeField]
 		private global::RenderStackStructure.FlaresStructure.Flare[] _flares;
 
-		public void OnDrawGizmos()
+		private void OnDrawGizmos()
 		{
 			global::UnityEngine.Gizmos.DrawIcon(transform.position, "LensFlare Gizmo");
 		}

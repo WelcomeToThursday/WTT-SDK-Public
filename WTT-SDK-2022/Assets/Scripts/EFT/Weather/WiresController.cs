@@ -53,10 +53,10 @@ namespace EFT.Weather
 			float num2 = num / MaxValue;
 			_windFuncOffsetAndScale.x = WiresMaxWindOffsetMultiplier * num2;
 			_windFuncOffsetAndScale.y = Mathf.Lerp(1f, WiresMaxWindAmplitudeMultiplier, num2);
-			method_0(normalized, num2, freqMult);
+			SetShaderValues(normalized, num2, freqMult);
 		}
 
-		private void method_0(Vector3 wind, float magnitudeNormalized, float freqMult)
+		private void SetShaderValues(Vector3 wind, float magnitudeNormalized, float freqMult)
 		{
 			Shader.SetGlobalVector(_wireWind, wind);
 			Shader.SetGlobalFloat(_wireWindFreq, Mathf.Lerp(WindFreq, MaxWinFreq, magnitudeNormalized) * freqMult);

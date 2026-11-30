@@ -14,8 +14,12 @@ namespace EFT
 		private global::System.Collections.Generic.List<global::EFT.SceneResourceKey> _scenesResourceKeys;
 
 		[global::System.Serializable]
-		public class Guid
+		public class Guid : global::EFT.ISceneResource
 		{
+			public Guid(string guid, bool onlyOffline)
+			{
+			}
+
 			public string guid;
 			[global::UnityEngine.SerializeField]
 			private bool _onlyOffline;

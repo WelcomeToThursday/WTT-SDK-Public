@@ -1,7 +1,8 @@
 [global::System.Serializable]
-public class ForceEffector
+public class ForceEffector : global::EFT.Animations.IEffector
 {
 	public float Intensity = 1f;
+	[global::UberDrawAttribute("From 60;To 120;Component 60;Intensity 80", false)]
 	public global::ForceEffector.Val[] Vals;
 	[global::UnityEngine.SerializeField]
 	private float _eulersNoiseXYMaxValue = 0.5f;

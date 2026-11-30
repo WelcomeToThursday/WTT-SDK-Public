@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
+[global::EFT.BinarySerialization.GenerateBinarySerializationAttribute]
 public sealed class WeightedLootPointSpawnPosition
 {
 	public string Name;

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EFT.EnvironmentEffect
 {
 	// Token: 0x02002402 RID: 9218
-	public class IndoorTrigger : MonoBehaviour, EnvironmentManagerBase.GInterface16
+	public class IndoorTrigger : MonoBehaviour, EnvironmentManagerBase.IAABB
 	{
 		// Token: 0x0600D1AD RID: 53677 RVA: 0x0036E0AE File Offset: 0x0036C2AE
 		private void OnValidate()
@@ -145,7 +145,9 @@ namespace EFT.EnvironmentEffect
 		[SerializeField]
 		public float FadeTime = 1f;
 
+		[global::UnityEngine.SerializeField]
 		public float BunkerDepth = -15f;
+		[global::UnityEngine.SerializeField]
 		public float BunkerLowPass = 300f;
 
 		// Token: 0x0400B687 RID: 46727
@@ -164,9 +166,6 @@ namespace EFT.EnvironmentEffect
 		// Token: 0x0400B68A RID: 46730
 		[SerializeField]
 		public Bounds Bounds;
-
-		// Token: 0x0400B68B RID: 46731
-		private static int int_0;
 
 		// Token: 0x0400B68C RID: 46732
 		public int AreaAutoId;

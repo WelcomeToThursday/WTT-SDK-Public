@@ -18,10 +18,4 @@ public class ChromaticAberration : MonoBehaviour
 
 	// Token: 0x04003656 RID: 13910
 	public Shader shader;
-
-	// Token: 0x04003657 RID: 13911
-	private Material material_0;
-
-	// Token: 0x04003658 RID: 13912
-	private static readonly int int_0 = Shader.PropertyToID("_Shift");
 }

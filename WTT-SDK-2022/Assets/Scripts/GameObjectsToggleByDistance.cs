@@ -19,12 +19,4 @@ public class GameObjectsToggleByDistance : MonoBehaviour
 
 	[SerializeField]
 	private bool autoStart;
-
-	private Coroutine coroutine_0;
-
-	private float float_0;
-
-	private List<Transform> list_0 = new List<Transform>();
-
-	private WaitForEndOfFrame waitForEndOfFrame_0 = new WaitForEndOfFrame();
 }

@@ -3,7 +3,7 @@
 namespace EFT.Interactive
 {
 	// Token: 0x020021D2 RID: 8658
-	public class ExfiltrationPoint : MonoBehaviour
+	public class ExfiltrationPoint : MonoBehaviour, global::IPhysicsTrigger, global::EFT.IInteractive
 	{
 		// Token: 0x0400ABB2 RID: 43954
 		public Collider ExtendedCollider;
@@ -36,5 +36,21 @@ namespace EFT.Interactive
 
 		[global::UnityEngine.SerializeField]
 		private bool _strictExfiltrationPrice;
+
+		public string Description
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		void IPhysicsTrigger.OnTriggerEnter(global::UnityEngine.Collider col)
+		{
+		}
+
+		void IPhysicsTrigger.OnTriggerExit(global::UnityEngine.Collider col)
+		{
+		}
 	}
 }

@@ -1,7 +1,7 @@
 namespace Audio.Effects
 {
 	[global::System.Serializable]
-	public class HearingMixerValue
+	public sealed class HearingMixerValue
 	{
 		[global::UnityEngine.SerializeField]
 		private global::Audio.Effects.EHearingMixerParameter _parameter;

@@ -23,6 +23,7 @@ public class TOD_ReflectionParameters
 	public ReflectionProbeTimeSlicingMode TimeSlicing;
 
 	// Token: 0x040003B7 RID: 951
-	[Tooltip("Refresh interval of the reflection cubemap in seconds.")]
+	[global::UnityEngine.TooltipAttribute("Refresh interval of the reflection cubemap in seconds.")]
+	[global::TOD_MinAttribute(0f)]
 	public float UpdateInterval = 1f;
 }

@@ -1,6 +1,6 @@
 namespace Systems.Effects
 {
-	public class FlareShotEffectAnimator : global::UnityEngine.MonoBehaviour
+	public sealed class FlareShotEffectAnimator : global::UnityEngine.MonoBehaviour
 	{
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.AnimationCurve _fadeCurve;

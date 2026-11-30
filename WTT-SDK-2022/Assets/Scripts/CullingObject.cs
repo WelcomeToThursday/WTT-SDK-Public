@@ -6,11 +6,12 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 
 [ExecuteInEditMode]
-public class CullingObject : global::ObjectCulling.CullingObjectBase
+[global::ScriptOrder(20000)]
+public class CullingObject : global::ObjectCulling.CullingObjectBase, global::IPreProcessHandler, global::Koenigz.PerfectCulling.EFT.IAutocullVisibilityTarget
 {
 	public bool IsVisible { get; private set; }
 	
-	public Vector3 Position
+	public override Vector3 Position
 	{
 		get
 		{
@@ -22,7 +23,23 @@ public class CullingObject : global::ObjectCulling.CullingObjectBase
 	{
 		return this._transform;
 	}
-	
+
+	protected virtual void Awake()
+	{
+	}
+
+	public override void CustomUpdate()
+	{
+	}
+
+	public override void SetVisibility(bool isVisible)
+	{
+	}
+
+	protected virtual void OnDestroy()
+	{
+	}
+
 	private void OnDrawGizmosSelected()
 	{
 		if (!this._drawSphere)
@@ -70,25 +87,6 @@ public class CullingObject : global::ObjectCulling.CullingObjectBase
 	[SerializeField]
 	private Transform _transform;
 
-	// Token: 0x0400432F RID: 17199
-	[CompilerGenerated]
-	private int int_0;
-
-	// Token: 0x04004330 RID: 17200
-	private Vector3 vector3_0;
-
-	// Token: 0x04004331 RID: 17201
-	[CompilerGenerated]
-	private bool bool_0;
-
-	// Token: 0x04004332 RID: 17202
-	[CompilerGenerated]
-	private float float_0;
-
-	// Token: 0x04004333 RID: 17203
-	[CompilerGenerated]
-	private bool bool_1;
-
 	[global::UnityEngine.SerializeField]
 	private bool _isDynamic;
 
@@ -107,10 +105,4 @@ public class CullingObject : global::ObjectCulling.CullingObjectBase
 	// Token: 0x04004337 RID: 17207
 	[SerializeField]
 	private int _objectsSwitchPerFrameOnDisable = 25;
-
-	// Token: 0x04004338 RID: 17208
-	private Stopwatch stopwatch_0 = new Stopwatch();
-
-	// Token: 0x04004339 RID: 17209
-	private IEnumerator ienumerator_0;
 }

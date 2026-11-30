@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class EnvironmentManagerBase : MonoBehaviour
 {
-	public interface GInterface16
+	public interface IAABB
 	{
 		void Reinit();
 
@@ -15,10 +15,6 @@ public class EnvironmentManagerBase : MonoBehaviour
 	}
 
 	protected TriggerGroup _rootTriggerGroup;
-
-	private bool bool_0;
-
-	private bool bool_1 = true;
 
 	protected static EnvironmentManagerBase _instance;
 

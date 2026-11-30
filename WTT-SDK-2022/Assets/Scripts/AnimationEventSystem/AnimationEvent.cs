@@ -8,7 +8,7 @@ namespace AnimationEventSystem
 {
 	// Token: 0x02000E35 RID: 3637
 	[Serializable]
-	public class AnimationEvent
+	public sealed class AnimationEvent : global::System.ICloneable, global::UnityEngine.ISerializationCallbackReceiver
 	{
 		// Token: 0x04005802 RID: 22530
 		public const float MAX_EVENT_TIME = 1f;
@@ -33,42 +33,18 @@ namespace AnimationEventSystem
 
 		// Token: 0x04005808 RID: 22536
 		public List<EventCondition> EventConditions;
-#if UNITY_EDITOR				
-		public void UpdateHash()
+
+		public object Clone()
 		{
-			_functionNameHash = string.IsNullOrEmpty(_functionName) || _functionName == "None" ? 0 : NameHash(_functionName);
-			switch (_functionName)
-			{
-				case "ThirdAction":
-					Parameter.ParamType = (EAnimationEventParamType)1;
-					break;
-				case "UseProp":
-					Parameter.ParamType = (EAnimationEventParamType)4;
-					break;
-				case "Sound":
-					Parameter.ParamType = (EAnimationEventParamType)3;
-					break;
-			}
+			return default;
 		}
 
-		// The game hashes function names with the .NET Framework string hash. string.GetHashCode differs between runtimes
-		private static int NameHash(string name)
+		public void OnBeforeSerialize()
 		{
-			unchecked
-			{
-				int first = 5381, second = 5381;
-				for (var i = 0; i < name.Length; i += 2)
-				{
-					first = ((first << 5) + first) ^ name[i];
-					if (i + 1 < name.Length)
-					{
-						second = ((second << 5) + second) ^ name[i + 1];
-					}
-				}
-
-				return first + second * 1566083941;
-			}
 		}
-#endif
+
+		public void OnAfterDeserialize()
+		{
+		}
 	}
 }

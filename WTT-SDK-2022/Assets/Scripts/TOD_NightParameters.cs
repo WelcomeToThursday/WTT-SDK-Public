@@ -17,11 +17,13 @@ public class TOD_NightParameters
 	public global::UnityEngine.Gradient AmbientColor;
 
 	// Token: 0x04000393 RID: 915
-	[Tooltip("Intensity of the light source at night.")]
+	[global::UnityEngine.TooltipAttribute("Intensity of the light source at night.")]
+	[global::TOD_MinAttribute(0f)]
 	public float LightIntensity = 0.1f;
 
 	// Token: 0x04000394 RID: 916
-	[Tooltip("Opacity of the shadows dropped by the light source at night.")]
+	[global::UnityEngine.TooltipAttribute("Opacity of the shadows dropped by the light source at night.")]
+	[global::TOD_RangeAttribute(0f, 1f)]
 	public float ShadowStrength = 1f;
 
 	// Token: 0x04000395 RID: 917

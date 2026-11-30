@@ -5,12 +5,10 @@ using UnityEngine;
 
 namespace EFT.Visual
 {
-  public class RetractableStockView : MonoBehaviour
+  public class RetractableStockView : MonoBehaviour, global::EFT.Visual.IDress
   {
     [SerializeField]
     private global::EFT.Visual.RetractableStockView.BonePosition[] _bonePositions;
-    private FoldableComponent foldableComponent_0;
-    private Action action_0;
 
 
     [Serializable]

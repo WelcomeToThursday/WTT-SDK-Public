@@ -11,8 +11,10 @@ public class HeatHazeEmitter : MonoBehaviour
 	// Token: 0x04003964 RID: 14692
 	public Vector3 Center;
 
+	[global::MinMaxVec2Attribute(0f, 2f, -1f)]
 	public Vector2 LifetimeDelta = new Vector2(1f, 2f);
 
+	[global::MinMaxVec2Attribute(0.01f, 1f, -1f)]
 	public Vector2 Size = new Vector2(1f, 2f);
 
 	// Token: 0x04003967 RID: 14695

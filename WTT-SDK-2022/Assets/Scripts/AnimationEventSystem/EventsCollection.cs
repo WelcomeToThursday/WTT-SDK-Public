@@ -4,23 +4,15 @@ using UnityEngine;
 
 namespace AnimationEventSystem
 {
-	// Token: 0x02000E46 RID: 3654
 	[Serializable]
 	public class EventsCollection
 	{
-		
-		// Token: 0x04005840 RID: 22592
-		[SerializeField]
-		private global::System.Collections.Generic.List<global::AnimationEventSystem.AnimationEvent> _animationEvents;
+		public EventsCollection(IEnumerable<AnimationEvent> animationEvents)
+		{
+			_animationEvents = new List<AnimationEvent>(animationEvents);
+		}
 
-#if UNITY_EDITOR
-        public void OnValidate()
-        {
-            foreach (var animationEvent in _animationEvents)
-            {
-                animationEvent.UpdateHash();
-            }
-        }
-#endif
-    }
+		[SerializeField]
+		private List<AnimationEvent> _animationEvents;
+	}
 }

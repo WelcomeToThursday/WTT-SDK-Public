@@ -47,7 +47,7 @@ namespace EFT.Interactive
 		{
 			LootPointParameters lootPointParameters = new LootPointParameters
 			{
-				Id = method_1(),
+				Id = GenerateHumanId(),
 				Enabled = Enabled,
 				useGravity = UseGravity,
 				randomRotation = RandomRotation,
@@ -86,10 +86,10 @@ namespace EFT.Interactive
 				WeightedLootPointSpawnPosition[] groupPositions = parameters.GroupPositions;
 				foreach (WeightedLootPointSpawnPosition parameters2 in groupPositions)
 				{
-					method_0().ApplyParameters(parameters2);
+					CreateGroupPoint().ApplyParameters(parameters2);
 				}
 			}
-			method_2();
+			SetDirty();
 		}
 
 		public bool IsLootSetSelected(string id)
@@ -102,36 +102,36 @@ namespace EFT.Interactive
 			if (!_lootSets.Contains(id))
 			{
 				_lootSets.Add(id);
-				method_2();
+				SetDirty();
 			}
 		}
 
 		public void RemoveLootSet(string id)
 		{
 			_lootSets.Remove(id);
-			method_2();
+			SetDirty();
 		}
 
 		public void ClearLootSets()
 		{
 			_lootSets.Clear();
-			method_2();
+			SetDirty();
 		}
 
 		public void SetSelectedFilters(string[] selectedFilters)
 		{
 			_filterInclusive = selectedFilters;
-			method_2();
+			SetDirty();
 		}
 
 		public void AddGroupPoint()
 		{
-			GroupLootPoint groupLootPoint = method_0();
+			GroupLootPoint groupLootPoint = CreateGroupPoint();
 			groupLootPoint.Weight = 1f;
 			_groupPositions.Add(groupLootPoint);
 		}
 
-		private GroupLootPoint method_0()
+		private GroupLootPoint CreateGroupPoint()
 		{
 			GameObject obj = new GameObject($"groupPoint[{_groupPositions.Count}]");
 			obj.transform.parent = base.transform;
@@ -151,12 +151,12 @@ namespace EFT.Interactive
 			base.transform.rotation = Quaternion.Euler(new Vector3(0f, num, 0f));
 		}
 
-		private string method_1()
+		private string GenerateHumanId()
 		{
 			return base.gameObject.name + base.gameObject.GetHashCode();
 		}
 
-		private void method_2()
+		private void SetDirty()
 		{
 		}
 

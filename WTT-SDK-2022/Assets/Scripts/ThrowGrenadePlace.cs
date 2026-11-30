@@ -6,7 +6,7 @@ using EFT.Interactive;
 using UnityEngine;
 
 // Token: 0x0200045B RID: 1115
-public class ThrowGrenadePlace : MonoBehaviour
+public class ThrowGrenadePlace : MonoBehaviour, global::IPositionPoint
 {
 	public float GrenadeMass = 0.6f;
 

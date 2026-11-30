@@ -12,6 +12,7 @@ namespace EFT.ItemGameSounds
 
 		[global::UnityEngine.SerializeField]
 		private global::BaseBallistic.ESurfaceSound _fallbackSurface;
+		[global::UnityEngine.SerializeField]
 		public global::UnityEngine.AnimationCurve ImpactToVolumeCurve;
 		[global::UnityEngine.SerializeField]
 		private global::System.Collections.Generic.List<global::EFT.ItemGameSounds.ItemImpactSoundProfile> _profiles;

@@ -18,7 +18,7 @@ public class RenderQueue : MonoBehaviour
 
 	private void Start()
 	{
-		method_0();
+		UpdateQueue();
 	}
 
 	private void OnValidate()
@@ -28,10 +28,10 @@ public class RenderQueue : MonoBehaviour
 			Queue = (int)SetQueue;
 		}
 		SetQueue = (Queues)(-2);
-		method_0();
+		UpdateQueue();
 	}
 
-	private void method_0()
+	private void UpdateQueue()
 	{
 		Material[] sharedMaterials = GetComponent<Renderer>().sharedMaterials;
 		for (int i = 0; i < sharedMaterials.Length; i++)

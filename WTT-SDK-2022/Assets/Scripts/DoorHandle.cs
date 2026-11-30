@@ -45,9 +45,9 @@ public class DoorHandle : MonoBehaviour
 	}
 
 	// Token: 0x06002463 RID: 9315 RVA: 0x000ABA42 File Offset: 0x000A9C42
-	public IEnumerator OpenCoroutine()
+	public IEnumerator OpenCoroutine(bool playDownSound = true)
 	{
-		if (this.DownSound != null && this.DownSound.Length != 0)
+		if (playDownSound && this.DownSound != null && this.DownSound.Length != 0)
 		{
 			AudioClip audioClip = this.DownSound[UnityEngine.Random.Range(0, this.DownSound.Length)];
 			if (audioClip == null)
@@ -86,9 +86,6 @@ public class DoorHandle : MonoBehaviour
 		yield break;
 	}
 
-	// Token: 0x04001FF9 RID: 8185
-	private const int int_0 = 14;
-
 	// Token: 0x04001FFA RID: 8186
 	public Quaternion OpenRotation;
 
@@ -115,7 +112,4 @@ public class DoorHandle : MonoBehaviour
 
 	// Token: 0x04002002 RID: 8194
 	public AudioClip[] UpSound;
-
-	// Token: 0x04002003 RID: 8195
-	private float float_0;
 }

@@ -12,7 +12,7 @@ using UnityEngine;
 
 // Token: 0x02000664 RID: 1636
 [DisallowMultipleComponent]
-public class WeaponPrefab : AssetPoolObject
+public class WeaponPrefab : AssetPoolObject, global::IComponent
 {
 
 	// Token: 0x040024FA RID: 9466
@@ -26,9 +26,6 @@ public class WeaponPrefab : AssetPoolObject
 
 	// Token: 0x040024FD RID: 9469
 	public const string EXTRACTOR_GO_NAME = "extractor_smoke";
-
-	// Token: 0x040024FE RID: 9470
-	private const string string_0 = "HIDE_SHADOW";
 
 	// Token: 0x040024FF RID: 9471
 	[SerializeField]
@@ -111,42 +108,6 @@ public class WeaponPrefab : AssetPoolObject
 	[SerializeField]
 	private Transform _localWeaponRoot;
 
-	// Token: 0x04002517 RID: 9495
-	private FirearmsAnimator firearmsAnimator_0;
-
-	// Token: 0x04002519 RID: 9497
-	private AnimationEventsEmitter animationEventsEmitter_0;
-
-	// Token: 0x0400251C RID: 9500
-	private Vector3 vector3_0;
-
-	// Token: 0x0400251D RID: 9501
-	private Quaternion quaternion_0;
-
-	// Token: 0x0400251E RID: 9502
-	private Vector3 vector3_1;
-
-	// Token: 0x0400251F RID: 9503
-	private bool bool_3;
-
-	// Token: 0x04002520 RID: 9504
-	private bool bool_4;
-
-	// Token: 0x04002521 RID: 9505
-	private float float_0;
-
-	// Token: 0x04002522 RID: 9506
-	private List<HotObject> list_0 = new List<HotObject>();
-
-	// Token: 0x04002523 RID: 9507
-	private List<Material> list_1 = new List<Material>();
-
-	// Token: 0x04002525 RID: 9509
-	private float float_1 = -1f;
-
-	// Token: 0x04002526 RID: 9510
-	private Animator animator_0;
-
 	// Token: 0x04002527 RID: 9511
 	[Header("Extractor params")]
 	public string[] RemoveChildrenOf;
@@ -166,12 +127,6 @@ public class WeaponPrefab : AssetPoolObject
 	// Token: 0x0400252D RID: 9517
 	[Header("Extractor params for LODs")]
 	public WeaponPrefab.LODConfig[] LodsConfig = Array.Empty<WeaponPrefab.LODConfig>();
-
-	// Token: 0x0400252E RID: 9518
-	private Renderer[] renderer_0;
-
-	// Token: 0x0400252F RID: 9519
-	private List<Mod> list_2 = new List<Mod>();
 
 	// Token: 0x02000665 RID: 1637
 	[Serializable]

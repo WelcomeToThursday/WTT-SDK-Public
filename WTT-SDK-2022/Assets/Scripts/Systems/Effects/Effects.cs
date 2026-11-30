@@ -12,8 +12,6 @@ namespace Systems.Effects
 	// Token: 0x02000B32 RID: 2866
 	public class Effects : MonoBehaviour
 	{
-		// Token: 0x040047B0 RID: 18352
-		private static readonly int int_0;
 
 		// Token: 0x040047B1 RID: 18353
 		public DeferredDecalRenderer DeferredDecals;
@@ -34,15 +32,6 @@ namespace Systems.Effects
 
 		// Token: 0x040047BA RID: 18362
 		public Effects.EmissionEffect[] EmissionEffects;
-
-		// Token: 0x040047BB RID: 18363
-		private EffectsCommutator effectsCommutator_0;
-
-		// Token: 0x040047BD RID: 18365
-		private Dictionary<MaterialType, Effects.Effect> dictionary_0;
-
-		// Token: 0x040047BE RID: 18366
-		private Dictionary<string, Effects.Effect> dictionary_1;
 
 		// Token: 0x02000B33 RID: 2867
 		[Serializable]

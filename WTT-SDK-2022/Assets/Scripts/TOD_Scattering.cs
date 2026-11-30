@@ -36,19 +36,4 @@ public class TOD_Scattering : TOD_ImageEffect
 
 	// Token: 0x04000417 RID: 1047
 	public float ZeroLevel;
-
-	// Token: 0x04000418 RID: 1048
-	private Material material_0;
-
-	// Token: 0x04000419 RID: 1049
-	private static readonly int int_1 = Shader.PropertyToID("_FrustumCornersWS");
-
-	// Token: 0x0400041A RID: 1050
-	private static readonly int int_2 = Shader.PropertyToID("_DitheringTexture");
-
-	// Token: 0x0400041B RID: 1051
-	private static readonly int int_3 = Shader.PropertyToID("_Density");
-
-	// Token: 0x0400041C RID: 1052
-	private static readonly int int_4 = Shader.PropertyToID("_SunrizeGlow");
 }

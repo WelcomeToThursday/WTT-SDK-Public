@@ -8,5 +8,6 @@ public class RigidbodySpawner : global::UnityEngine.MonoBehaviour
 	public bool isKinematic;
 	public global::UnityEngine.RigidbodyInterpolation interpolation;
 	public global::UnityEngine.CollisionDetectionMode collisionDetectionMode;
+	[global::EnumBitMaskAttribute(typeof(global::UnityEngine.RigidbodyConstraints))]
 	public global::UnityEngine.RigidbodyConstraints constraints;
 }

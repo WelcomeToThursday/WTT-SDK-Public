@@ -21,10 +21,4 @@ public class TOD_Camera : MonoBehaviour
 
 	// Token: 0x04000305 RID: 773
 	public float DomeScaleFactor = 0.95f;
-
-	// Token: 0x04000306 RID: 774
-	private Camera camera_0;
-
-	// Token: 0x04000307 RID: 775
-	private Transform transform_0;
 }

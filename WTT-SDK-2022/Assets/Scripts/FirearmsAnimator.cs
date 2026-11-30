@@ -3,6 +3,7 @@ using EFT;
 using EFT.InventoryLogic;
 
 // Token: 0x020005E4 RID: 1508
+[global::System.Reflection.ObfuscationAttribute(Exclude = true)]
 public class FirearmsAnimator : ObjectInHandsAnimator
 {
 	// Token: 0x0400225D RID: 8797
@@ -48,7 +49,7 @@ public class FirearmsAnimator : ObjectInHandsAnimator
 	public const string DRY_FIRE_DISARMED_STATE_NAME = "Hands.DRY FIRE DISARMED";
 
 	// Token: 0x0400226B RID: 8811
-	public const int HANDS_LAYER_INDEX = 1;
+	public const int HANDS_LAYER_INDEX = 0;
 
 	// Token: 0x0400226C RID: 8812
 	public const string HANDS_LAYER_NAME = "Hands";
@@ -68,9 +69,6 @@ public class FirearmsAnimator : ObjectInHandsAnimator
 	// Token: 0x04002271 RID: 8817
 	public const string MALFUNCTION_LAYER = "Malfunction";
 
-	// Token: 0x04002272 RID: 8818
-	public const string LHANDS_LAYER = "LActions";
-
 	// Token: 0x04002273 RID: 8819
 	public int ADDITIONAL_HANDS_LAYER_INDEX;
 
@@ -85,10 +83,6 @@ public class FirearmsAnimator : ObjectInHandsAnimator
 
 	// Token: 0x04002277 RID: 8823
 	public int MALFUNCTION_LAYER_INDEX;
-
-	// Token: 0x04002278 RID: 8824
-	[global::System.NonSerialized]
-	public new int LACTIONS_LAYER_INDEX;
 
 	// Token: 0x020005E5 RID: 1509
 	public enum EGrenadeFire

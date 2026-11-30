@@ -7,11 +7,6 @@ namespace EFT.Interactive
     [Serializable]
     public sealed class MaterialColor : MaterialData
     {
-        // Token: 0x0600C46B RID: 50283 RVA: 0x000134BD File Offset: 0x000116BD
-        public override void Init()
-        {
-        }
-
         // Token: 0x0600C46C RID: 50284 RVA: 0x00343AA7 File Offset: 0x00341CA7
         public override void TurnLights(bool on)
         {

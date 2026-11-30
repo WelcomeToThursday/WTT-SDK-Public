@@ -8,7 +8,7 @@ using UnityEngine;
 namespace EFT.Interactive
 {
 	// Token: 0x02001C53 RID: 7251
-	public class LootableContainer : global::EFT.Interactive.WorldInteractiveObject
+	public class LootableContainer : global::EFT.Interactive.WorldInteractiveObject, global::IStaticLoot
 	{
 		// Token: 0x04009296 RID: 37526
 		// Token: 0x04009297 RID: 37527
@@ -29,6 +29,7 @@ namespace EFT.Interactive
 		public global::EFT.Interactive.ELootableContainerSpawnType SpawnType;
 		[global::UnityEngine.RangeAttribute(0f, 100f)]
 		public byte SpawnChance = 100;
+		[global::ClassStateStorageIgnoreAttribute]
 		public global::System.Collections.Generic.List<global::UnityEngine.GameObject> GameObjectsToDestroy;
 		[global::UnityEngine.HeaderAttribute("Interactions")]
 		[global::UnityEngine.SerializeField]
@@ -40,6 +41,7 @@ namespace EFT.Interactive
 		[global::UnityEngine.SpaceAttribute(10f)]
 		public float ChanceModifier;
 
+		[global::ClassStateStorageIgnoreAttribute]
 		public global::System.Collections.Generic.List<global::EFT.Interactive.LootableContainerParameters> FilterExtended;
 	}
 }

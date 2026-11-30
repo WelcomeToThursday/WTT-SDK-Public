@@ -6,17 +6,11 @@ using UnityEngine;
 namespace EFT.Visual
 {
 	// Token: 0x02001752 RID: 5970
-	public class FoldableStockView : MonoBehaviour
+	public class FoldableStockView : MonoBehaviour, global::EFT.Visual.IDress
 	{
 		// Token: 0x04008351 RID: 33617
 		[SerializeField]
 		private global::EFT.Visual.FoldableStockView.BonePosition[] _bonePositions;
-
-		// Token: 0x04008352 RID: 33618
-		private FoldableComponent foldableComponent_0;
-
-		// Token: 0x04008353 RID: 33619
-		private Action action_0;
 
 		// Token: 0x02001753 RID: 5971
 		[Serializable]

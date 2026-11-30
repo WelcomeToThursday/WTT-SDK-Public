@@ -5,30 +5,29 @@ namespace EFT.CameraControl
 {
 	// Token: 0x02002BCD RID: 11213
 	[ExecuteAlways]
-	public class OpticSight : MonoBehaviour
+	public class OpticSight : MonoBehaviour, global::RenderStackStructure.ScopeMaskRenderingStructure.IOpticSight
 	{
-		public void OnEnable()
+		private void OnEnable()
 		{
             return;
         }
-        public void OnDisable()
+        private void OnDisable()
         {
 			return;
         }
-
-        private static readonly int int_0 = Shader.PropertyToID("_SwitchToSight");
 		public Renderer LensRenderer;
 		public global::UnityEngine.Renderer DecorLensRenderer;
 
 		public Transform ScopeTransform;
 		[SerializeField]
 		public float DistanceToCamera;
-		[global::System.NonSerialized]
-		public ScopeData ScopeData;
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings _opticSettings;
+		[global::UnityEngine.SerializeField]
 		public float DecorLensFadeDuration = 0.2f;
+		[global::UnityEngine.SerializeField]
 		public float DecorLensFadeMin;
+		[global::UnityEngine.SerializeField]
 		public float DecorLensFadeMax = 1f;
 
 		[SerializeField]

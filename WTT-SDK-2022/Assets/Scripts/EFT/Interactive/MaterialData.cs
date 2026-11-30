@@ -24,7 +24,9 @@ namespace EFT.Interactive
         }
 
         // Token: 0x0600C467 RID: 50279
-        public abstract void Init();
+        public virtual void Init()
+        {
+        }
 
         // Token: 0x0600C468 RID: 50280
         public abstract void TurnLights(bool on);

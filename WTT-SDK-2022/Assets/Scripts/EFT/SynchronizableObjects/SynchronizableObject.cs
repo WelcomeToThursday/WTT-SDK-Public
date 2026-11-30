@@ -7,8 +7,6 @@ namespace EFT.SynchronizableObjects
 	// Token: 0x02001B35 RID: 6965
 	public class SynchronizableObject : global::Sirenix.OdinInspector.SerializedMonoBehaviour
 	{
-		[global::System.NonSerialized]
-		private global::Sirenix.Serialization.SerializationData serializationData;
 
 		// Token: 0x0400951A RID: 38170
 		public SynchronizableObjectType Type;

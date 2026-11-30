@@ -8,7 +8,7 @@ namespace RootMotion.FinalIK
 		[global::UnityEngine.RangeAttribute(0f, 1f)]
 		public float IKPositionWeight = 1f;
 		[global::UnityEngine.SerializeField]
-		private global::UnityEngine.Transform root;
+		protected global::UnityEngine.Transform root;
 
 		[global::System.Serializable]
 		public class Node : global::RootMotion.FinalIK.IKSolver.Point

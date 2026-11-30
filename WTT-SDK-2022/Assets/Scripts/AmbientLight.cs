@@ -5,6 +5,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
 [ExecuteInEditMode]
+[global::ScriptOrder(19000)]
 
 public class AmbientLight: global::OnRenderObjectConnector
 {
@@ -50,6 +51,7 @@ public class AmbientLight: global::OnRenderObjectConnector
 	public static bool UseSortedSources = true;
 
 
+	[global::HelpAttribute("Use method SetSH to set spherical harmonics")]
 	public Shader DepthWriteShader;
 
 	public Shader ClearStencilShader;
@@ -80,89 +82,6 @@ public class AmbientLight: global::OnRenderObjectConnector
 	public float ReflectionBottomShade;
 
 	public AnimationCurve _reflectionWettingFunc = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
-
-	private Material material_0;
-
-	private Material material_1;
-
-	private Material material_2;
-
-	private Material material_3;
-
-	private Material material_4;
-
-	private MaterialPropertyBlock materialPropertyBlock_0;
-
-	private static Mesh mesh_0;
-
-	private static Mesh mesh_1;
-
-	private static readonly Matrix4x4 matrix4x4_0 = Matrix4x4.identity;
-
-	private static int[] int_0;
-
-	private static int[] int_1;
-
-	private static int int_2;
-
-	private bool bool_0;
-
-	private readonly List<UnityEngine.Object> list_0 = new List<UnityEngine.Object>();
-
-	private RenderTexture renderTexture_0;
-
-	private int int_3 = -1;
-
-	private Camera camera_0;
-
-	private float float_0;
-
-	private static readonly int int_4 = Shader.PropertyToID("_Cull");
-
-	private static readonly int int_5 = Shader.PropertyToID("_ZTest");
-
-	private static readonly int int_6 = Shader.PropertyToID("_SrcBlend");
-
-	private static readonly int int_7 = Shader.PropertyToID("_DstBlend");
-
-	private static readonly int int_8 = Shader.PropertyToID("_CullingFade");
-
-	private static readonly int int_9 = Shader.PropertyToID("_AmbientBlur");
-
-	private static readonly int int_10 = Shader.PropertyToID("_EFT_Ambient");
-
-	private static readonly int int_11 = Shader.PropertyToID("_ReflectionIntensity");
-
-	private static readonly int int_12 = Shader.PropertyToID("_ReflectionBottomShade");
-
-	private static readonly int int_13 = Shader.PropertyToID("_MyGlobalReflectionProbe");
-
-	private static readonly string string_0 = "StencilShadows";
-
-	private static readonly string string_1 = "AnalyticSources";
-
-	private static readonly string string_2 = "DynamicAnalyticSources";
-
-	private RenderTexture RenderTexture_0
-	{
-		get
-		{
-			if (renderTexture_0 != null)
-			{
-				return renderTexture_0;
-			}
-			renderTexture_0 = new RenderTexture(QubemapResolution, QubemapResolution, 0, RenderTextureFormat.ARGBHalf)
-			{
-				name = "AmbientLight _cubeRT",
-				dimension = TextureDimension.Cube,
-				useMipMap = true,
-				hideFlags = HideFlags.DontSave,
-				autoGenerateMips = true
-			};
-			Shader.SetGlobalTexture(int_13, renderTexture_0);
-			return renderTexture_0;
-		}
-	}
 
 
 

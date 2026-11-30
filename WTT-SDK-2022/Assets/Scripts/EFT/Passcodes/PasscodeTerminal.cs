@@ -1,6 +1,6 @@
 namespace EFT.Passcodes
 {
-	public class PasscodeTerminal : global::EFT.Interactive.InteractableObject
+	public sealed class PasscodeTerminal : global::EFT.Interactive.InteractableObject
 	{
 	}
 }

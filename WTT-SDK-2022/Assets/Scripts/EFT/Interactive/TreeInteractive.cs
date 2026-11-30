@@ -5,42 +5,24 @@ using UnityEngine.Audio;
 
 namespace EFT.Interactive
 {
-	public class TreeInteractive : MonoBehaviour
+	public class TreeInteractive : MonoBehaviour, global::IPhysicsTriggerWithStay, global::IPhysicsTrigger
 	{
 
 		[SerializeField]
 		public SoundBank _soundBank;
 
-		private Dictionary<Collider, BetterSource> dictionary_0 = new Dictionary<Collider, BetterSource>();
+		public string Description { get; }= "TreeInteractive";
 
-		private const float float_0 = 1f;
-
-		private Dictionary<Collider, Player> dictionary_1 = new Dictionary<Collider, Player>();
-
-		private float float_1 = 1f;
-
-		private const float float_2 = -0.33f;
-
-		private const float float_3 = 4.5f;
-
-		private const float float_4 = 0.1f;
-
-		private const float float_5 = 0.0233f;
-
-		private const float float_6 = 0.5f;
-
-		private float float_7;
-
-		[CompilerGenerated]
-		private readonly string string_0 = "TreeInteractive";
-
-		public string Description
+		void IPhysicsTriggerWithStay.OnTriggerStayCustom(global::UnityEngine.Collider col, global::UnityEngine.Collider triggerCollider)
 		{
-			[CompilerGenerated]
-			get
-			{
-				return string_0;
-			}
+		}
+
+		public void OnTriggerEnter(global::UnityEngine.Collider col)
+		{
+		}
+
+		public void OnTriggerExit(global::UnityEngine.Collider col)
+		{
 		}
 	}
 }

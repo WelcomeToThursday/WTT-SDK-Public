@@ -26,16 +26,20 @@ namespace EFT.Interactive
 
 		public bool IgnoreRarity;
 
+		[global::Newtonsoft.Json.JsonPropertyAttribute(NullValueHandling = global::Newtonsoft.Json.NullValueHandling.Ignore)]
 		public string[] LootSets;
 
 
+		[global::Newtonsoft.Json.JsonPropertyAttribute(NullValueHandling = global::Newtonsoft.Json.NullValueHandling.Ignore)]
 		public string[] FilterInclusive;
 
 
 
+		[global::Newtonsoft.Json.JsonPropertyAttribute(NullValueHandling = global::Newtonsoft.Json.NullValueHandling.Ignore)]
 		public string[] FilterExclusive;
 
 	
+		[global::Newtonsoft.Json.JsonPropertyAttribute(NullValueHandling = global::Newtonsoft.Json.NullValueHandling.Ignore)]
 		public LootableContainerParameters[] FilterExtended;
 
 		public ClassVector3 Position;
@@ -43,6 +47,7 @@ namespace EFT.Interactive
 		public ClassVector3 Rotation;
 
 
+		[global::Newtonsoft.Json.JsonPropertyAttribute(NullValueHandling = global::Newtonsoft.Json.NullValueHandling.Ignore)]
 		public WeightedLootPointSpawnPosition[] GroupPositions;
 
 		public bool IsStatic;

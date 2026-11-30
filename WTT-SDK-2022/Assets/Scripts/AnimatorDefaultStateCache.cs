@@ -8,7 +8,7 @@ public class AnimatorDefaultStateCache : global::UnityEngine.MonoBehaviour
 	private global::UnityEngine.Animator _animator;
 
 	[global::System.Serializable]
-	public struct AnimatorParameterDefaultValue
+	private struct AnimatorParameterDefaultValue
 	{
 		[global::UnityEngine.SerializeField]
 		private int _parameterNameHash;
@@ -23,7 +23,7 @@ public class AnimatorDefaultStateCache : global::UnityEngine.MonoBehaviour
 	}
 
 	[global::System.Serializable]
-	public struct DefaultLayerState
+	private struct DefaultLayerState
 	{
 		[global::UnityEngine.SerializeField]
 		private int _layerIndex;

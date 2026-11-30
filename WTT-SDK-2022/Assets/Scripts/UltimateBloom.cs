@@ -61,23 +61,8 @@ public class UltimateBloom : MonoBehaviour
 	[SerializeField]
 	public DeluxeFilmicCurve m_BloomCurve = new DeluxeFilmicCurve();
 
-	// Token: 0x04002B1D RID: 11037
-	private int int_0 = 5;
-
 	// Token: 0x04002B1E RID: 11038
 	public bool useTriangleBlit = true;
-
-	// Token: 0x04002B1F RID: 11039
-	private CommandBuffer commandBuffer_0;
-
-	// Token: 0x04002B20 RID: 11040
-	private List<RenderTexture> list_0 = new List<RenderTexture>();
-
-	// Token: 0x04002B21 RID: 11041
-	private List<MaterialPropertyBlock> list_1 = new List<MaterialPropertyBlock>();
-
-	// Token: 0x04002B22 RID: 11042
-	private int int_1;
 
 	// Token: 0x04002B23 RID: 11043
 	public bool m_UseLensFlare;
@@ -136,9 +121,6 @@ public class UltimateBloom : MonoBehaviour
 	// Token: 0x04002B35 RID: 11061
 	public UltimateBloom.FlareBlurQuality m_FlareBlurQuality = UltimateBloom.FlareBlurQuality.High;
 
-	// Token: 0x04002B37 RID: 11063
-	private Mesh[] mesh_0;
-
 	// Token: 0x04002B38 RID: 11064
 	public bool m_UseBokehFlare;
 
@@ -162,12 +144,6 @@ public class UltimateBloom : MonoBehaviour
 
 	// Token: 0x04002B3F RID: 11071
 	public int m_AnamorphicBlurPass = 2;
-
-	// Token: 0x04002B40 RID: 11072
-	private int int_2;
-
-	// Token: 0x04002B41 RID: 11073
-	private RenderTexture[] renderTexture_0;
 
 	// Token: 0x04002B42 RID: 11074
 	public float[] m_AnamorphicBloomIntensities;
@@ -205,12 +181,6 @@ public class UltimateBloom : MonoBehaviour
 	// Token: 0x04002B4D RID: 11085
 	public int m_StarBlurPass = 2;
 
-	// Token: 0x04002B4E RID: 11086
-	private int int_3;
-
-	// Token: 0x04002B4F RID: 11087
-	private RenderTexture[] renderTexture_1;
-
 	// Token: 0x04002B50 RID: 11088
 	public float[] m_StarBloomIntensities;
 
@@ -243,54 +213,6 @@ public class UltimateBloom : MonoBehaviour
 
 	// Token: 0x04002B5A RID: 11098
 	public bool m_InvertImage;
-
-	// Token: 0x04002B5B RID: 11099
-	private Material material_0;
-
-	// Token: 0x04002B5C RID: 11100
-	private Shader shader_0;
-
-	// Token: 0x04002B5D RID: 11101
-	private Material material_1;
-
-	// Token: 0x04002B5E RID: 11102
-	private Shader shader_1;
-
-	// Token: 0x04002B5F RID: 11103
-	private Material material_2;
-
-	// Token: 0x04002B60 RID: 11104
-	private Shader shader_2;
-
-	// Token: 0x04002B61 RID: 11105
-	private Material material_3;
-
-	// Token: 0x04002B62 RID: 11106
-	private Material material_4;
-
-	// Token: 0x04002B63 RID: 11107
-	private Shader shader_3;
-
-	// Token: 0x04002B64 RID: 11108
-	private Shader shader_4;
-
-	// Token: 0x04002B65 RID: 11109
-	private Material material_5;
-
-	// Token: 0x04002B66 RID: 11110
-	private Shader shader_5;
-
-	// Token: 0x04002B67 RID: 11111
-	private Material material_6;
-
-	// Token: 0x04002B68 RID: 11112
-	private Shader shader_6;
-
-	// Token: 0x04002B69 RID: 11113
-	private Material material_7;
-
-	// Token: 0x04002B6A RID: 11114
-	private Shader shader_7;
 
 	// Token: 0x04002B6B RID: 11115
 	public bool m_DirectDownSample;
@@ -333,114 +255,6 @@ public class UltimateBloom : MonoBehaviour
 
 	// Token: 0x04002B78 RID: 11128
 	public bool m_UiShowStar;
-
-	// Token: 0x04002B7A RID: 11130
-	private static readonly int int_4 = Shader.PropertyToID("_MaskTex");
-
-	// Token: 0x04002B7B RID: 11131
-	private static readonly int int_5 = Shader.PropertyToID("_Intensity");
-
-	// Token: 0x04002B7C RID: 11132
-	private static readonly int int_6 = Shader.PropertyToID("_FlareIntensity");
-
-	// Token: 0x04002B7D RID: 11133
-	private static readonly int int_7 = Shader.PropertyToID("_ColorBuffer");
-
-	// Token: 0x04002B7E RID: 11134
-	private static readonly int int_8 = Shader.PropertyToID("_FlareTexture");
-
-	// Token: 0x04002B7F RID: 11135
-	private static readonly int int_9 = Shader.PropertyToID("_AdditiveTexture");
-
-	// Token: 0x04002B80 RID: 11136
-	private static readonly int int_10 = Shader.PropertyToID("_brightTexture");
-
-	// Token: 0x04002B81 RID: 11137
-	private static readonly int int_11 = Shader.PropertyToID("_DirtIntensity");
-
-	// Token: 0x04002B82 RID: 11138
-	private static readonly int int_12 = Shader.PropertyToID("_DirtLightIntensity");
-
-	// Token: 0x04002B83 RID: 11139
-	private static readonly int int_13 = Shader.PropertyToID("_ScreenMaxIntensity");
-
-	// Token: 0x04002B84 RID: 11140
-	private static readonly int int_14 = Shader.PropertyToID("_FlareScales");
-
-	// Token: 0x04002B85 RID: 11141
-	private static readonly int int_15 = Shader.PropertyToID("_FlareScalesNear");
-
-	// Token: 0x04002B86 RID: 11142
-	private static readonly int int_16 = Shader.PropertyToID("_FlareTint0");
-
-	// Token: 0x04002B87 RID: 11143
-	private static readonly int int_17 = Shader.PropertyToID("_FlareTint1");
-
-	// Token: 0x04002B88 RID: 11144
-	private static readonly int int_18 = Shader.PropertyToID("_FlareTint2");
-
-	// Token: 0x04002B89 RID: 11145
-	private static readonly int int_19 = Shader.PropertyToID("_FlareTint3");
-
-	// Token: 0x04002B8A RID: 11146
-	private static readonly int int_20 = Shader.PropertyToID("_FlareTint4");
-
-	// Token: 0x04002B8B RID: 11147
-	private static readonly int int_21 = Shader.PropertyToID("_FlareTint5");
-
-	// Token: 0x04002B8C RID: 11148
-	private static readonly int int_22 = Shader.PropertyToID("_FlareTint6");
-
-	// Token: 0x04002B8D RID: 11149
-	private static readonly int int_23 = Shader.PropertyToID("_FlareTint7");
-
-	// Token: 0x04002B8E RID: 11150
-	private static readonly int int_24 = Shader.PropertyToID("_CurveExposure");
-
-	// Token: 0x04002B8F RID: 11151
-	private static readonly int int_25 = Shader.PropertyToID("_K");
-
-	// Token: 0x04002B90 RID: 11152
-	private static readonly int int_26 = Shader.PropertyToID("_Crossover");
-
-	// Token: 0x04002B91 RID: 11153
-	private static readonly int int_27 = Shader.PropertyToID("_Toe");
-
-	// Token: 0x04002B92 RID: 11154
-	private static readonly int int_28 = Shader.PropertyToID("_Shoulder");
-
-	// Token: 0x04002B93 RID: 11155
-	private static readonly int int_29 = Shader.PropertyToID("_MaxValue");
-
-	// Token: 0x04002B94 RID: 11156
-	private static readonly int int_30 = Shader.PropertyToID("_Threshhold");
-
-	// Token: 0x04002B95 RID: 11157
-	private static readonly int int_31 = Shader.PropertyToID("_OffsetInfos");
-
-	// Token: 0x04002B96 RID: 11158
-	private static readonly int int_32 = Shader.PropertyToID("_Tint");
-
-	// Token: 0x04002B97 RID: 11159
-	private static readonly int int_33 = Shader.PropertyToID("_Intensity0");
-
-	// Token: 0x04002B98 RID: 11160
-	private static readonly int int_34 = Shader.PropertyToID("_Intensity1");
-
-	// Token: 0x04002B99 RID: 11161
-	private RenderTexture[] renderTexture_2;
-
-	// Token: 0x04002B9A RID: 11162
-	private RenderTexture[] renderTexture_3;
-
-	// Token: 0x04002B9B RID: 11163
-	private RenderTextureFormat renderTextureFormat_0;
-
-	// Token: 0x04002B9C RID: 11164
-	private bool[] bool_0;
-
-	// Token: 0x04002B9D RID: 11165
-	private RenderTexture renderTexture_4;
 
 	// Token: 0x02000732 RID: 1842
 	public enum BloomQualityPreset
@@ -641,8 +455,4 @@ public class UltimateBloom : MonoBehaviour
 		// Token: 0x04002BE9 RID: 11241
 		Bokeh3
 	}
-
-	// Token: 0x02000742 RID: 1858
-	// (Invoke) Token: 0x0600304C RID: 12364
-	private delegate void Delegate2(RenderTexture source, RenderTexture destination, float horizontalBlur, float verticalBlur, RenderTexture additiveTexture, UltimateBloom.BlurSampleCount sampleCount, Color tint, float intensity);
 }

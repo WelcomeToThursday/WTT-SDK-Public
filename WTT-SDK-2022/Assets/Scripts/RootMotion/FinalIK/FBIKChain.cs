@@ -30,6 +30,10 @@ namespace RootMotion.FinalIK
 		[global::System.Serializable]
 		public class ChildConstraint
 		{
+			public ChildConstraint(global::UnityEngine.Transform bone1, global::UnityEngine.Transform bone2, float pushElasticity = 0f, float pullElasticity = 0f)
+			{
+			}
+
 			public float pushElasticity;
 			public float pullElasticity;
 			[global::UnityEngine.SerializeField]

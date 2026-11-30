@@ -1,6 +1,7 @@
 namespace uLipSync
 {
 	[global::UnityEngine.CreateAssetMenuAttribute(menuName = "uLipSync/Baked Data")]
+	[global::Unity.Burst.BurstCompileAttribute]
 	public class BakedData : global::UnityEngine.ScriptableObject
 	{
 		public global::uLipSync.Profile profile;

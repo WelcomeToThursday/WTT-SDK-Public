@@ -8,25 +8,8 @@ using UnityEngine.Rendering;
 
 // Token: 0x02000760 RID: 1888
 [AddComponentMenu("Scripts/Game/Components/LevelSettings")]
-public class LevelSettings : MonoBehaviour
+public class LevelSettings : MonoBehaviour, global::EFT.CameraControl.ICameraSettings
 {
-	public void OnValidate()
-	{
-		RenderSettings.ambientMode = this.AmbientMode;
-		RenderSettings.ambientEquatorColor = this.EquatorColor;
-		RenderSettings.ambientGroundColor = this.GroundColor;
-		RenderSettings.ambientSkyColor = this.SkyColor;
-		RenderSettings.ambientLight = this.SkyColor;
-		RenderSettings.ambientIntensity = this.AmbientIntensity;
-		RenderSettings.fog = this.fog;
-		RenderSettings.fogColor = this.fogColor;
-		RenderSettings.fogDensity = this.fogDensity;
-		RenderSettings.fogEndDistance = this.fogEndDistance;
-		RenderSettings.fogMode = this.fogMode;
-		RenderSettings.fogStartDistance = this.fogStartDistance;
-		RenderSettings.skybox = this.skybox;
-	}
-
 	[global::UnityEngine.SerializeField]
 	private bool _useTimeOfYear;
 	[global::UnityEngine.SerializeField]

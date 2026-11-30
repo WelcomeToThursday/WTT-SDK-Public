@@ -2,5 +2,5 @@ using UnityEngine;
 
 public interface IPhysicsTriggerWithStay : IPhysicsTrigger
 {
-	void OnTriggerStay(Collider collider);
+	void OnTriggerStayCustom(Collider enteredCollider, Collider triggerCollider);
 }

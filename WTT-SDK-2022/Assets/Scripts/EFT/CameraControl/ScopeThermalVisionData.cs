@@ -2,7 +2,7 @@
 using UnityEngine;
 
 // Token: 0x02002BCC RID: 11212
-public class ScopeThermalVisionData : MonoBehaviour
+public class ScopeThermalVisionData : MonoBehaviour, global::EFT.InventoryLogic.IThermalVisionComponentTemplate
 {
 	public bool ThermalVision;
 	public bool ThermalVisionIsGlitch;

@@ -11,9 +11,11 @@ public class HeatEmitter : MonoBehaviour
 	public Vector3 Center;
 
 	// Token: 0x04003959 RID: 14681
+	[global::MinMaxVec2Attribute(0f, 3f, -1f)]
 	public Vector2 LifetimeDelta = new Vector2(1f, 2f);
 
 	// Token: 0x0400395A RID: 14682
+	[global::MinMaxVec2Attribute(0.01f, 1f, -1f)]
 	public Vector2 Size = new Vector2(1f, 2f);
 
 	// Token: 0x0400395B RID: 14683

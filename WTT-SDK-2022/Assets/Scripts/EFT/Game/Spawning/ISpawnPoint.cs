@@ -4,7 +4,7 @@ using UnityEngine;
 namespace EFT.Game.Spawning
 {
     // Token: 0x0200214F RID: 8527
-    public interface ISpawnPoint
+    public interface ISpawnPoint : global::IPositionPoint
     {
         // Token: 0x17001AF8 RID: 6904
         // (get) Token: 0x0600BEA7 RID: 48807

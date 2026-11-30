@@ -6,17 +6,8 @@ using UnityEngine;
 
 namespace EFT.Weather
 {
-	public class WindController : MonoBehaviour
+	public class WindController : MonoBehaviour, global::EFT.Weather.IWindController
 	{
-
-
-		private static readonly int int_0 = Shader.PropertyToID("_BilboardTreesWindPower");
-
-		private static readonly int int_1 = Shader.PropertyToID("_WindVector");
-
-		private static readonly int int_2 = Shader.PropertyToID("_PrevWindVector");
-
-		private static readonly int int_3 = Shader.PropertyToID("_ST_WindVector");
 
 		public ComputeShader _windShader;
 
@@ -30,8 +21,6 @@ namespace EFT.Weather
 
 		[SerializeField]
 		private Vector2 defaultWindVector = new Vector2(0.05f, 0.1f);
-
-		private Vector2 vector2_0 = Vector2.zero;
 
 		
 

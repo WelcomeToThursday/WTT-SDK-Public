@@ -21,35 +21,11 @@ namespace EFT
 		// Token: 0x04006A81 RID: 27265
 		public float MaxDistance = 1f;
 
-		// Token: 0x04006A83 RID: 27267
-		internal Player player_0;
-
 		// Token: 0x04006A84 RID: 27268
 		public int _hitMask;
 
 		// Token: 0x04006A85 RID: 27269
 		public int _spiritMask;
-
-		// Token: 0x04006A86 RID: 27270
-		private Collider[] collider_0 = new Collider[16];
-
-		// Token: 0x04006A87 RID: 27271
-		private bool bool_0;
-
-		// Token: 0x04006A88 RID: 27272
-		private Vector3 vector3_0;
-
-		// Token: 0x04006A89 RID: 27273
-		private Vector3 vector3_1;
-
-		// Token: 0x04006A8A RID: 27274
-		private Quaternion quaternion_0;
-
-		// Token: 0x04006A8B RID: 27275
-		private HashSet<Player> hashSet_0 = new HashSet<Player>();
-
-		// Token: 0x04006A8C RID: 27276
-		private Vector3 vector3_2 = Vector3.one;
 
 		public bool isInfectedPlayer;
 

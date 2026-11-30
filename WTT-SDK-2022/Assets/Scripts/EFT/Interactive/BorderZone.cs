@@ -9,7 +9,7 @@ using UnityEngine;
 namespace EFT.Interactive
 {
 	// Token: 0x020021F8 RID: 8696
-	public abstract class BorderZone : MonoBehaviour
+	public abstract class BorderZone : MonoBehaviour, global::IPhysicsTrigger
 	{
 		// Token: 0x0400AC3D RID: 44093
 		protected const float DEEPENING_UPDATE_FREQUENCY = 1f;
@@ -25,5 +25,21 @@ namespace EFT.Interactive
 		// Token: 0x0400AC40 RID: 44096
 		[SerializeField]
 		protected Vector4 _triggerZoneSettings = new Vector4(1f, 1f, 1f, 1f);
+
+		public string Description
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		public void OnTriggerEnter(global::UnityEngine.Collider col)
+		{
+		}
+
+		public void OnTriggerExit(global::UnityEngine.Collider col)
+		{
+		}
 	}
 }

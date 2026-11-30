@@ -18,105 +18,105 @@ public class SmoothLookAt : MonoBehaviour
 	[SerializeField]
 	private float _returnToStartRotationTime = 1f;
 
-	private Transform transform_0;
+	private Transform _transformForRotation;
 
-	private Transform transform_1;
+	private Transform _transformToLookAt;
 
-	private Vector3 vector3_0;
+	private Vector3 _realLookTargetDir;
 
-	private Vector3 vector3_1;
+	private Vector3 _lerpedLookTargetDir;
 
-	private Coroutine coroutine_0;
+	private Coroutine _lookAtRotationCoroutine;
 
-	private Coroutine coroutine_1;
+	private Coroutine _returnRotationCoroutine;
 
-	private Quaternion quaternion_0;
+	private Quaternion _localRotationOnStart;
 
 	private void OnDestroy()
 	{
-		method_0();
+		HardStopAllRotations();
 	}
 
-	private void method_0()
+	private void HardStopAllRotations()
 	{
 		ToggleWorking(enable: false);
-		if (coroutine_1 != null)
+		if (_returnRotationCoroutine != null)
 		{
-			StopCoroutine(coroutine_1);
-			coroutine_1 = null;
+			StopCoroutine(_returnRotationCoroutine);
+			_returnRotationCoroutine = null;
 		}
 	}
 
 	public void SetTransformForRotation(Transform forRotation)
 	{
-		transform_0 = forRotation;
+		_transformForRotation = forRotation;
 	}
 
 	public void SetTransformToLookAt(Transform toLookAt)
 	{
-		transform_1 = toLookAt;
+		_transformToLookAt = toLookAt;
 	}
 
 	public void ToggleWorking(bool enable)
 	{
 		if (enable)
 		{
-			if (transform_1 != null && transform_0 != null && coroutine_0 == null)
+			if (_transformToLookAt != null && _transformForRotation != null && _lookAtRotationCoroutine == null)
 			{
-				quaternion_0 = transform_0.localRotation;
-				vector3_0 = transform_0.position + transform_0.forward - transform_0.position;
-				vector3_1 = vector3_0;
-				coroutine_0 = StartCoroutine(method_2());
+				_localRotationOnStart = _transformForRotation.localRotation;
+				_realLookTargetDir = _transformForRotation.position + _transformForRotation.forward - _transformForRotation.position;
+				_lerpedLookTargetDir = _realLookTargetDir;
+				_lookAtRotationCoroutine = StartCoroutine(LookAtRotation());
 			}
 		}
-		else if (coroutine_0 != null)
+		else if (_lookAtRotationCoroutine != null)
 		{
-			StopCoroutine(coroutine_0);
-			coroutine_0 = null;
-			if (_returnStartRotationOnEnd && transform_0 != null)
+			StopCoroutine(_lookAtRotationCoroutine);
+			_lookAtRotationCoroutine = null;
+			if (_returnStartRotationOnEnd && _transformForRotation != null)
 			{
-				coroutine_1 = StartCoroutine(method_1());
+				_returnRotationCoroutine = StartCoroutine(ReturnToStartRotation());
 			}
 		}
 	}
 
-	private IEnumerator method_1()
+	private IEnumerator ReturnToStartRotation()
 	{
-		Quaternion localRotation = transform_0.localRotation;
+		Quaternion localRotation = _transformForRotation.localRotation;
 		float num = 0f;
 		while (num <= 1f)
 		{
-			transform_0.localRotation = Quaternion.Lerp(localRotation, quaternion_0, num);
+			_transformForRotation.localRotation = Quaternion.Lerp(localRotation, _localRotationOnStart, num);
 			num += Time.deltaTime / _returnToStartRotationTime;
 			yield return null;
 		}
-		coroutine_1 = null;
+		_returnRotationCoroutine = null;
 	}
 
 	public float GetTimeToLookAt()
 	{
-		Vector3 to = transform_1.position - transform_0.position;
-		return Vector3.Angle(vector3_1, to) / _lerpToTargetRotationSpeed;
+		Vector3 to = _transformToLookAt.position - _transformForRotation.position;
+		return Vector3.Angle(_lerpedLookTargetDir, to) / _lerpToTargetRotationSpeed;
 	}
 
-	private IEnumerator method_2()
+	private IEnumerator LookAtRotation()
 	{
 		bool flag = false;
-		while (!(transform_1 == null) && !(transform_0 == null))
+		while (!(_transformToLookAt == null) && !(_transformForRotation == null))
 		{
-			vector3_0 = transform_1.position - transform_0.position;
-			Quaternion b = Quaternion.LookRotation(vector3_0);
-			float num = Quaternion.Angle(transform_0.rotation, b);
+			_realLookTargetDir = _transformToLookAt.position - _transformForRotation.position;
+			Quaternion b = Quaternion.LookRotation(_realLookTargetDir);
+			float num = Quaternion.Angle(_transformForRotation.rotation, b);
 			if (!flag && num > _angleDifForStartRotation)
 			{
-				vector3_1 = Vector3.Lerp(vector3_1, vector3_0, Time.deltaTime * _lerpToTargetRotationSpeed);
-				transform_0.rotation = Quaternion.LookRotation(vector3_1);
+				_lerpedLookTargetDir = Vector3.Lerp(_lerpedLookTargetDir, _realLookTargetDir, Time.deltaTime * _lerpToTargetRotationSpeed);
+				_transformForRotation.rotation = Quaternion.LookRotation(_lerpedLookTargetDir);
 				flag = true;
 			}
 			else if (flag)
 			{
-				vector3_1 = Vector3.Lerp(vector3_1, vector3_0, Time.deltaTime * _lerpToTargetRotationSpeed);
-				transform_0.rotation = Quaternion.LookRotation(vector3_1);
+				_lerpedLookTargetDir = Vector3.Lerp(_lerpedLookTargetDir, _realLookTargetDir, Time.deltaTime * _lerpToTargetRotationSpeed);
+				_transformForRotation.rotation = Quaternion.LookRotation(_lerpedLookTargetDir);
 				if (num <= _angleDifForStopRotation)
 				{
 					flag = false;
@@ -124,6 +124,6 @@ public class SmoothLookAt : MonoBehaviour
 			}
 			yield return null;
 		}
-		method_0();
+		HardStopAllRotations();
 	}
 }

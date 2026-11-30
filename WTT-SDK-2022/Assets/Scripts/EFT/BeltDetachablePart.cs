@@ -22,11 +22,5 @@ namespace EFT
 		// Token: 0x04007000 RID: 28672
 		[SerializeField]
 		private float _forceInSpawn = 2f;
-
-		// Token: 0x04007001 RID: 28673
-		private IEnumerator ienumerator_0;
-
-		// Token: 0x04007002 RID: 28674
-		private bool bool_0;
 	}
 }

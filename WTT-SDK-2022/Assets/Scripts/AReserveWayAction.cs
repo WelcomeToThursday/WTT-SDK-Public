@@ -15,7 +15,7 @@ public abstract class AReserveWayAction : MonoBehaviour
 	public abstract Vector3 LookShootTo { get; }
 
 	// Token: 0x06001843 RID: 6211
-	public abstract ReserveWayResult ManualUpdate();
+	public abstract EReserveWayResult ManualUpdate(BotOwner owner);
 
 	// Token: 0x06001844 RID: 6212
 	public abstract void RefreshData();
@@ -25,11 +25,6 @@ public abstract class AReserveWayAction : MonoBehaviour
 
 	// Token: 0x06001846 RID: 6214
 	public abstract void DrawGizmos();
-
-	// Token: 0x06001848 RID: 6216 RVA: 0x000134BD File Offset: 0x000116BD
-	public virtual void SetFree()
-	{
-	}
 
 	// Token: 0x06001849 RID: 6217
 	public abstract void AutoFix();
@@ -66,10 +61,4 @@ public abstract class AReserveWayAction : MonoBehaviour
 			this.AutoFix();
 		}
 	}
-
-	// Token: 0x04001333 RID: 4915
-	private float float_0;
-
-	// Token: 0x04001334 RID: 4916
-	private bool bool_0;
 }

@@ -9,14 +9,17 @@ public class TOD_SunParameters
 	public global::UnityEngine.Gradient MeshColor;
 
 	// Token: 0x04000399 RID: 921
-	[Tooltip("Size of the sun spot in degrees.")]
+	[global::UnityEngine.TooltipAttribute("Size of the sun spot in degrees.")]
+	[global::TOD_MinAttribute(0f)]
 	public float MeshSize = 1f;
 
 	// Token: 0x0400039A RID: 922
-	[Tooltip("Brightness of the sun spot.")]
+	[global::UnityEngine.TooltipAttribute("Brightness of the sun spot.")]
+	[global::TOD_MinAttribute(0f)]
 	public float MeshBrightness = 2f;
 
 	// Token: 0x0400039B RID: 923
-	[Tooltip("Contrast of the sun spot.")]
+	[global::UnityEngine.TooltipAttribute("Contrast of the sun spot.")]
+	[global::TOD_MinAttribute(0f)]
 	public float MeshContrast = 1f;
 }

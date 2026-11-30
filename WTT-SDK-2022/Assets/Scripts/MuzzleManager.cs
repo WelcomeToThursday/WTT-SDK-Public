@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 
 // Token: 0x020009A0 RID: 2464
-public class MuzzleManager : global::BaseSystemComponent<global::MuzzleManager>
+public class MuzzleManager : global::BaseSystemComponent<global::MuzzleManager>, global::IMuzzleParticlePivot, global::ISparksEmitter, global::IFumeEmitter, global::IHeatHazeEmitter
 {
 	// Token: 0x17000869 RID: 2153
 	// (get) Token: 0x06003CF3 RID: 15603 RVA: 0x00122EF3 File Offset: 0x001210F3
@@ -51,56 +51,7 @@ public class MuzzleManager : global::BaseSystemComponent<global::MuzzleManager>
 	// Token: 0x04003BCF RID: 15311
 	public string MeshParentName = "weapon";
 
-	// Token: 0x04003BD0 RID: 15312
-	private MuzzleJet[] muzzleJet_0;
-
-	// Token: 0x04003BD1 RID: 15313
-	private MuzzleSparks[] muzzleSparks_0;
-
-	// Token: 0x04003BD2 RID: 15314
-	private MuzzleFume[] muzzleFume_0;
-
-	// Token: 0x04003BD3 RID: 15315
-	private MuzzleFume[] muzzleFume_1;
-
-	// Token: 0x04003BD4 RID: 15316
-	private MuzzleSmoke[] muzzleSmoke_0;
-
-	// Token: 0x04003BD5 RID: 15317
-	private HeatEmitter[] heatEmitter_0;
-
-	// Token: 0x04003BD6 RID: 15318
-	private HeatHazeEmitter[] heatHazeEmitter_0;
-
-	// Token: 0x04003BD7 RID: 15319
-	private Vector2 vector2_0;
-
-	// Token: 0x04003BD8 RID: 15320
-	private float float_0;
-
 	// Token: 0x04003BD9 RID: 15321
 	public Transform Hierarchy;
-
-	// Token: 0x04003BDA RID: 15322
-	private float float_1;
-
-	// Token: 0x04003BDB RID: 15323
-	private static readonly int int_0 = Shader.PropertyToID("_ShotVals");
-
-	// Token: 0x04003BDC RID: 15324
-	private float float_2;
-
-	// Token: 0x04003BDD RID: 15325
-	private float float_3;
-
-	// Token: 0x04003BDE RID: 15326
-	private bool bool_0;
-
-	// Token: 0x04003BDF RID: 15327
-	private bool bool_1;
-
-	// Token: 0x04003BE0 RID: 15328
-	[CompilerGenerated]
-	private GameObject[] gameObject_0;
 
 }

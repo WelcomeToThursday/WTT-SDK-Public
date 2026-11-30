@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 [global::UnityEngine.RequireComponent(typeof(global::UnityEngine.BoxCollider))]
-public class AIPlaceInfo : MonoBehaviour
+public class AIPlaceInfo : MonoBehaviour, global::IPhysicsTrigger
 {
     // Token: 0x04001B09 RID: 6921
     public int AreaId;
@@ -42,4 +42,20 @@ public class AIPlaceInfo : MonoBehaviour
 
     // Token: 0x04001B1A RID: 6938
     public bool UseAsCoverGroupId = true;
+
+	public string Description
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	void IPhysicsTrigger.OnTriggerEnter(global::UnityEngine.Collider col)
+	{
+	}
+
+	void IPhysicsTrigger.OnTriggerExit(global::UnityEngine.Collider col)
+	{
+	}
 }

@@ -1,7 +1,7 @@
 namespace EFT
 {
 	[global::System.Serializable]
-	public class AudioSingleClipContainer
+	public class AudioSingleClipContainer : global::EFT.IAudioClipContainer
 	{
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.AudioClip _clip;

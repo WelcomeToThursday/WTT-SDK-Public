@@ -191,54 +191,54 @@ namespace MultiFlare
 		[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("Scale")]
 		[global::UnityEngine.MinAttribute(0.01f)]
 		[SerializeField]
-		public Vector2 _scale;
+		private Vector2 _scale;
 
 		[global::UnityEngine.TooltipAttribute("Прозрачность выбранной флары")]
 		[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("Alpha")]
 		[global::UnityEngine.RangeAttribute(0.01f, 1f)]
 		[SerializeField]
-		public float _alpha;
+		private float _alpha;
 
 		[Tooltip("Цвет выбранной флары")]
 		[SerializeField]
 		[FormerlySerializedAs("Color")]
-		public Color _color;
+		private Color _color;
 
 		[Tooltip("Тип выбранной флары. В зависимости от типа, флары могут иметь специфическую логику отображения или материал. Общие настройки каждого типа можно найти в FlareSceneSettings внутри скриптовой сцены. Более опдробно о типах флар можно узнать из документации")]
 		[SerializeField]
 		[FormerlySerializedAs("Type")]
-		public global::MultiFlare.FlareType _flareType;
+		private global::MultiFlare.FlareType _flareType;
 
 		[Tooltip("Расстояние, которое определяет размер и прозрачность флары. Когда расстояние от камеры до флары больше или равно End, ее размер(Scale) будет умножен на MaxScale. Когда расстояние от камеры до флары меньше или равно Start, ее размер(Scale) будет умножен на MinScale. Промежуточные значения будут линейно интерполированные между этими граничными значениями. Аналогично будет вычислена прозрачность.")]
 		[SerializeField]
 		[FormerlySerializedAs("MinDist")]
-		public float _minDist;
+		private float _minDist;
 
 		[SerializeField]
 		[FormerlySerializedAs("MaxDist")]
-		public float _maxDist;
+		private float _maxDist;
 
 		[Tooltip("Диапазон изменения размера флары в зависимости от знвчения DistanceRange")]
 		[SerializeField]
 		[FormerlySerializedAs("MinScale")]
-		public float _minScale;
+		private float _minScale;
 
 		[SerializeField]
 		[FormerlySerializedAs("MaxScale")]
-		public float _maxScale;
+		private float _maxScale;
 
 		[Tooltip("Диапазон изменения прозрачности флары в зависимости от знвчения DistanceRange")]
 		[SerializeField]
 		[FormerlySerializedAs("MinAlpha")]
-		public float _minAlpha;
+		private float _minAlpha;
 
 		[SerializeField]
 		[FormerlySerializedAs("MaxAlpha")]
-		public float _maxAlpha;
+		private float _maxAlpha;
 
 		[Tooltip("Текстура флары. Все текстуры собранны в атлас. Значения атласа можно найти в FlareSceneSettings")]
 		[SerializeField]
 		[FormerlySerializedAs("TextureId")]
-		public int _texId;
+		private int _texId;
 	}
 }

@@ -7,7 +7,7 @@ namespace EFT.StreamingAnimatorSystem
 {
 	// Token: 0x020020E9 RID: 8425
 	[RequireComponent(typeof(Animator))]
-	public class StreamingAnimator : MonoBehaviour
+	public class StreamingAnimator : MonoBehaviour, global::EFT.StreamingAnimatorSystem.IStreamingAnimator
 	{				
 		public List<string> StreamingParameters;
 

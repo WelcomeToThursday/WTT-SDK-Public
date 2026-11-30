@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(MeshRenderer))]
 public class TracerSystem : MonoBehaviour
 {
-	private class Class513
+	private class Particle
 	{
 		public int Pos4;
 
@@ -49,33 +49,33 @@ public class TracerSystem : MonoBehaviour
 
 	public float Size = 0.3f;
 
-	private int int_0;
+	private int _count2;
 
-	private LinkedList<Class513> linkedList_0;
+	private LinkedList<Particle> _changedParticles;
 
-	private Class513[] class513_0;
+	private Particle[] _particles;
 
-	private int int_1;
+	private int _currentParticleId;
 
-	private Vector3[] vector3_0;
+	private Vector3[] _vertices;
 
-	private Vector3[] vector3_1;
+	private Vector3[] _normals;
 
-	private Vector4[] vector4_0;
+	private Vector4[] _tangents;
 
-	private Vector2[] vector2_0;
+	private Vector2[] _uv;
 
-	private Vector2[] vector2_1;
+	private Vector2[] _uv2Vals;
 
-	private Color32[] color32_0;
+	private Color32[] _colors;
 
-	private int[] int_2;
+	private int[] _triangles;
 
-	private Mesh mesh_0;
+	private Mesh _mesh;
 
-	private Vector3 vector3_2 = Vector3.zero;
+	private Vector3 _bMin = Vector3.zero;
 
-	private Vector3 vector3_3 = Vector3.zero;
+	private Vector3 _bMax = Vector3.zero;
 
 	private void Awake()
 	{
@@ -84,138 +84,138 @@ public class TracerSystem : MonoBehaviour
 			base.enabled = false;
 			return;
 		}
-		int_0 = Count << 1;
-		linkedList_0 = new LinkedList<Class513>();
-		class513_0 = new Class513[Count];
+		_count2 = Count << 1;
+		_changedParticles = new LinkedList<Particle>();
+		_particles = new Particle[Count];
 		for (int i = 0; i < Count; i++)
 		{
-			class513_0[i] = new Class513();
-			class513_0[i].Pos4 = i << 3;
+			_particles[i] = new Particle();
+			_particles[i].Pos4 = i << 3;
 		}
-		int num = int_0 << 2;
-		vector3_0 = new Vector3[num];
-		vector3_1 = new Vector3[num];
-		vector4_0 = new Vector4[num];
-		vector2_0 = new Vector2[num];
-		vector2_1 = new Vector2[num];
-		color32_0 = new Color32[num];
-		int_2 = new int[int_0 * 6];
+		int num = _count2 << 2;
+		_vertices = new Vector3[num];
+		_normals = new Vector3[num];
+		_tangents = new Vector4[num];
+		_uv = new Vector2[num];
+		_uv2Vals = new Vector2[num];
+		_colors = new Color32[num];
+		_triangles = new int[_count2 * 6];
 		int j = 0;
 		int num2 = 0;
-		for (; j < int_0; j++)
+		for (; j < _count2; j++)
 		{
 			int num3 = j << 2;
-			int_2[num2++] = num3;
-			int_2[num2++] = num3 + 1;
-			int_2[num2++] = num3 + 2;
-			int_2[num2++] = num3 + 2;
-			int_2[num2++] = num3 + 3;
-			int_2[num2++] = num3;
+			_triangles[num2++] = num3;
+			_triangles[num2++] = num3 + 1;
+			_triangles[num2++] = num3 + 2;
+			_triangles[num2++] = num3 + 2;
+			_triangles[num2++] = num3 + 3;
+			_triangles[num2++] = num3;
 		}
 		int k = 0;
 		int num4 = 0;
-		for (; k < int_0; k++)
+		for (; k < _count2; k++)
 		{
-			vector2_0[num4++] = new Vector2(0f, 0f);
-			vector2_0[num4++] = new Vector2(0f, 1f);
-			vector2_0[num4++] = new Vector2(1f, 1f);
-			vector2_0[num4++] = new Vector2(1f, 0f);
+			_uv[num4++] = new Vector2(0f, 0f);
+			_uv[num4++] = new Vector2(0f, 1f);
+			_uv[num4++] = new Vector2(1f, 1f);
+			_uv[num4++] = new Vector2(1f, 0f);
 		}
-		mesh_0 = new Mesh
+		_mesh = new Mesh
 		{
-			vertices = vector3_0,
-			normals = vector3_1,
-			tangents = vector4_0,
-			uv = vector2_0,
-			uv2 = vector2_1,
-			triangles = int_2,
+			vertices = _vertices,
+			normals = _normals,
+			tangents = _tangents,
+			uv = _uv,
+			uv2 = _uv2Vals,
+			triangles = _triangles,
 			name = "TracerSystem _mesh"
 		};
-		mesh_0.MarkDynamic();
-		mesh_0.bounds = new Bounds(Vector3.zero, Vector3.zero);
-		GetComponent<MeshFilter>().mesh = mesh_0;
+		_mesh.MarkDynamic();
+		_mesh.bounds = new Bounds(Vector3.zero, Vector3.zero);
+		GetComponent<MeshFilter>().mesh = _mesh;
 	}
 
 	private void LateUpdate()
 	{
-		if (linkedList_0.Count == 0)
+		if (_changedParticles.Count == 0)
 		{
 			return;
 		}
-		foreach (Class513 item in linkedList_0)
+		foreach (Particle item in _changedParticles)
 		{
-			item.Update(vector3_0, vector2_1, color32_0);
+			item.Update(_vertices, _uv2Vals, _colors);
 		}
-		linkedList_0.Clear();
-		mesh_0.vertices = vector3_0;
-		mesh_0.uv2 = vector2_1;
-		mesh_0.colors32 = color32_0;
+		_changedParticles.Clear();
+		_mesh.vertices = _vertices;
+		_mesh.uv2 = _uv2Vals;
+		_mesh.colors32 = _colors;
 	}
 
 	public void Add(Vector3 start, Vector3 end, Color32 color)
 	{
-		if (class513_0 != null)
+		if (_particles != null)
 		{
-			Class513 @class = class513_0[int_1];
-			if (++int_1 >= Count)
+			Particle @class = _particles[_currentParticleId];
+			if (++_currentParticleId >= Count)
 			{
-				int_1 = 0;
+				_currentParticleId = 0;
 			}
-			linkedList_0.AddLast(@class);
+			_changedParticles.AddLast(@class);
 			@class.Calc(start, end, Size, 1f, color);
-			method_0(start);
-			method_0(end);
+			CalcBounds(start);
+			CalcBounds(end);
 		}
 	}
 
 	public void Add(Vector3 start, Vector3 end, Color32 color, float size, float time = 1f)
 	{
-		if (class513_0 != null)
+		if (_particles != null)
 		{
-			Class513 @class = class513_0[int_1];
-			if (++int_1 >= Count)
+			Particle @class = _particles[_currentParticleId];
+			if (++_currentParticleId >= Count)
 			{
-				int_1 = 0;
+				_currentParticleId = 0;
 			}
-			linkedList_0.AddLast(@class);
+			_changedParticles.AddLast(@class);
 			@class.Calc(start, end, size, time, color);
-			method_0(start);
-			method_0(end);
+			CalcBounds(start);
+			CalcBounds(end);
 		}
 	}
 
-	private void method_0(Vector3 position)
+	private void CalcBounds(Vector3 position)
 	{
-		if (!(position.x > vector3_2.x) || !(position.y > vector3_2.y) || !(position.z > vector3_2.z) || !(position.x < vector3_3.x) || !(position.y < vector3_3.y) || !(position.z < vector3_3.z))
+		if (!(position.x > _bMin.x) || !(position.y > _bMin.y) || !(position.z > _bMin.z) || !(position.x < _bMax.x) || !(position.y < _bMax.y) || !(position.z < _bMax.z))
 		{
-			if (position.x < vector3_2.x)
+			if (position.x < _bMin.x)
 			{
-				vector3_2.x = position.x - 50f;
+				_bMin.x = position.x - 50f;
 			}
-			if (position.y < vector3_2.y)
+			if (position.y < _bMin.y)
 			{
-				vector3_2.y = position.y - 50f;
+				_bMin.y = position.y - 50f;
 			}
-			if (position.z < vector3_2.z)
+			if (position.z < _bMin.z)
 			{
-				vector3_2.z = position.z - 50f;
+				_bMin.z = position.z - 50f;
 			}
-			if (position.x > vector3_3.x)
+			if (position.x > _bMax.x)
 			{
-				vector3_3.x = position.x + 50f;
+				_bMax.x = position.x + 50f;
 			}
-			if (position.y > vector3_3.y)
+			if (position.y > _bMax.y)
 			{
-				vector3_3.y = position.y + 50f;
+				_bMax.y = position.y + 50f;
 			}
-			if (position.z > vector3_3.z)
+			if (position.z > _bMax.z)
 			{
-				vector3_3.z = position.z + 50f;
+				_bMax.z = position.z + 50f;
 			}
-			mesh_0.bounds = new Bounds
+			_mesh.bounds = new Bounds
 			{
-				min = vector3_2,
-				max = vector3_3
+				min = _bMin,
+				max = _bMax
 			};
 		}
 	}

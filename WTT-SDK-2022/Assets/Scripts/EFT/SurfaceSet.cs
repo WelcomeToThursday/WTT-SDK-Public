@@ -1,6 +1,7 @@
 namespace EFT
 {
 	[global::System.Serializable]
+	[global::System.Reflection.ObfuscationAttribute(Exclude = true)]
 	public class SurfaceSet
 	{
 		public global::BaseBallistic.ESurfaceSound Surface;

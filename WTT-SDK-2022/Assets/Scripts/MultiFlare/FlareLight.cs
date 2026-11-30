@@ -64,10 +64,10 @@ namespace MultiFlare
 			}
 		}
 
-		public void OnDestroy()
+		private void OnDestroy()
 		{
 
-			this.bool_0 = true;
+			this._destroyed = true;
 		}
 
 		public void SetAlpha(float value)
@@ -80,17 +80,17 @@ namespace MultiFlare
 			this._totalScale = value;
 		}
 
-		public void OnEnable()
+		private void OnEnable()
 		{
 
 		}
 
-		public void OnDisable()
+		private void OnDisable()
 		{
 
 		}
 
-		public void OnDrawGizmos()
+		private void OnDrawGizmos()
 		{
 			Gizmos.DrawIcon(base.transform.position, "LensFlare Gizmo");
 		}
@@ -99,7 +99,7 @@ namespace MultiFlare
 		{
 		}
 
-		private bool bool_0;
+		private bool _destroyed;
 
 		[global::UnityEngine.TooltipAttribute("The common size factor for all flares in this FlareLight")]
 		[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("_scale")]

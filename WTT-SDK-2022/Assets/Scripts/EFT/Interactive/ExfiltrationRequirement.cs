@@ -6,7 +6,7 @@ namespace EFT.Interactive
 {
 	// Token: 0x020021EC RID: 8684
 	[Serializable]
-	public class ExfiltrationRequirement
+	public class ExfiltrationRequirement : global::EFT.Interactive.IExfiltrationRequirement
 	{
 		// Token: 0x0400ABF6 RID: 44022
 		public global::EFT.Interactive.ERequirementState Requirement;

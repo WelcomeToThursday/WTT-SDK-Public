@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 // Token: 0x02000983 RID: 2435
 [ExecuteInEditMode]
-public class AdvancedLight : MonoBehaviour
+public class AdvancedLight : MonoBehaviour, global::IRenderer
 {
 	// Token: 0x06003C80 RID: 15488 RVA: 0x00120117 File Offset: 0x0011E317
 	private void OnDrawGizmos()
@@ -19,10 +19,10 @@ public class AdvancedLight : MonoBehaviour
 		{
 			return;
 		}
-		Gizmos.DrawWireMesh(this.Mesh, this.SubMesh, this.transform_0.position, this.transform_0.rotation, this.transform_0.lossyScale);
-		Gizmos.DrawWireSphere(this.transform_1.position, this.Radius);
+		Gizmos.DrawWireMesh(this.Mesh, this.SubMesh, this._transform.position, this._transform.rotation, this._transform.lossyScale);
+		Gizmos.DrawWireSphere(this._targetTransform.position, this.Radius);
 		Gizmos.color = new Color(0f, 1f, 0f, 0.1f);
-		Gizmos.DrawMesh(this.Mesh, this.SubMesh, this.transform_0.position, this.transform_0.rotation, this.transform_0.lossyScale);
+		Gizmos.DrawMesh(this.Mesh, this.SubMesh, this._transform.position, this._transform.rotation, this._transform.lossyScale);
 		Gizmos.matrix = base.transform.localToWorldMatrix;
 		Gizmos.color = Color.yellow;
 		Gizmos.DrawWireCube(this.CubeShift, this.CubeScale);
@@ -40,11 +40,11 @@ public class AdvancedLight : MonoBehaviour
 		}
 		BlendMode blendMode = cam.allowHDR ? BlendMode.One : BlendMode.DstColor;
 		BlendMode blendMode2 = cam.allowHDR ? BlendMode.One : BlendMode.Zero;
-		buffer.SetGlobalFloat(this.int_2, (float)blendMode);
-		buffer.SetGlobalFloat(this.int_3, (float)blendMode2);
-		this.material_0.SetVector(this.int_0, this.transform_1.position);
-		this.material_0.SetVector(this.int_1, this.transform_1.forward);
-		buffer.DrawMesh(this.Mesh, base.transform.localToWorldMatrix, this.material_0, this.SubMesh, 0);
+		buffer.SetGlobalFloat(this._srcBlendID, (float)blendMode);
+		buffer.SetGlobalFloat(this._dstBlendID, (float)blendMode2);
+		this._material.SetVector(this._lightPositionPropertyID, this._targetTransform.position);
+		this._material.SetVector(this._lightDirectionPropertyID, this._targetTransform.forward);
+		buffer.DrawMesh(this.Mesh, base.transform.localToWorldMatrix, this._material, this.SubMesh, 0);
 	}
 
 	// Token: 0x04003B00 RID: 15104
@@ -83,62 +83,38 @@ public class AdvancedLight : MonoBehaviour
 
 	// Token: 0x04003B0B RID: 15115
 	[HideInInspector]
-	public Vector3 CubeScale = AdvancedLight.vector3_0;
+	public Vector3 CubeScale = AdvancedLight.VectorOne;
 
 	// Token: 0x04003B0C RID: 15116
 	[HideInInspector]
-	public Vector3 CubeShift = AdvancedLight.vector3_1;
+	public Vector3 CubeShift = AdvancedLight.VectorZero;
 
 	// Token: 0x04003B0D RID: 15117
-	private Material material_0;
+	private Material _material;
 
 	// Token: 0x04003B0E RID: 15118
-	private Transform transform_0;
+	private Transform _transform;
 
 	// Token: 0x04003B0F RID: 15119
-	private Transform transform_1;
+	private Transform _targetTransform;
 
 	// Token: 0x04003B10 RID: 15120
-	private int int_0;
+	private int _lightPositionPropertyID;
 
 	// Token: 0x04003B11 RID: 15121
-	private int int_1;
+	private int _lightDirectionPropertyID;
 
 	// Token: 0x04003B12 RID: 15122
-	private int int_2;
+	private int _srcBlendID;
 
 	// Token: 0x04003B13 RID: 15123
-	private int int_3;
-
-	// Token: 0x04003B14 RID: 15124
-	private int int_4;
-
-	// Token: 0x04003B15 RID: 15125
-	private int int_5;
-
-	// Token: 0x04003B16 RID: 15126
-	private float float_0;
+	private int _dstBlendID;
 
 	// Token: 0x04003B17 RID: 15127
-	private static readonly Vector3 vector3_0 = Vector3.one;
+	private static readonly Vector3 VectorOne = Vector3.one;
 
 	// Token: 0x04003B18 RID: 15128
-	private static readonly Vector3 vector3_1 = Vector3.zero;
-
-	// Token: 0x04003B19 RID: 15129
-	private static readonly int int_6 = Shader.PropertyToID("_Color");
-
-	// Token: 0x04003B1A RID: 15130
-	private static readonly int int_7 = Shader.PropertyToID("_InvSqRadius");
-
-	// Token: 0x04003B1B RID: 15131
-	private static readonly int int_8 = Shader.PropertyToID("_FullScreen");
-
-	// Token: 0x04003B1C RID: 15132
-	private static readonly int int_9 = Shader.PropertyToID("_CubeHelperScale");
-
-	// Token: 0x04003B1D RID: 15133
-	private static readonly int int_10 = Shader.PropertyToID("_CubeHelperShift");
+	private static readonly Vector3 VectorZero = Vector3.zero;
 
 	// Token: 0x02000984 RID: 2436
 	public enum LightTypeEnum

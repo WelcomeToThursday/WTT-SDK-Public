@@ -30,9 +30,9 @@ public class RainSplashController : MonoBehaviour
 	[SerializeField]
 	private AnimationCurve _dispersionCurve;
 
-	private Transform transform_0;
+	private Transform _target;
 
-	private float float_0;
+	private float _intensity;
 
 
 
@@ -40,17 +40,17 @@ public class RainSplashController : MonoBehaviour
 	{
 		get
 		{
-			return float_0;
+			return _intensity;
 		}
 		set
 		{
-			float_0 = Mathf.Clamp01(value);
+			_intensity = Mathf.Clamp01(value);
 		}
 	}
 
 	public void Init(Camera targetCamera)
 	{
-		transform_0 = targetCamera.transform;
+		_target = targetCamera.transform;
 	}
 
 	

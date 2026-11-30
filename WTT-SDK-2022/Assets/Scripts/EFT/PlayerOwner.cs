@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class PlayerOwner : global::EFT.InputSystem.InputNode
+	public class PlayerOwner : global::EFT.InputSystem.InputNode, global::EFT.IPlayerOwner
 	{
 	}
 }

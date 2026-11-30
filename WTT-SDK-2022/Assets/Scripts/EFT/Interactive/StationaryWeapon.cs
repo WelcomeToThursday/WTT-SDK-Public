@@ -9,7 +9,7 @@ using UnityEngine.Serialization;
 namespace EFT.Interactive
 {
 	// Token: 0x0200223C RID: 8764
-	public class StationaryWeapon : InteractableObject
+	public class StationaryWeapon : InteractableObject, global::IStaticLoot, global::EFT.Interactive.IMapEditable
 	{
 		// Token: 0x0400ADAE RID: 44462
 		[SerializeField]
@@ -96,28 +96,9 @@ namespace EFT.Interactive
 		// Token: 0x0400ADC6 RID: 44486
 		public MgBelt BeltEmpty;
 
-		// Token: 0x0400ADC7 RID: 44487
-		private Coroutine coroutine_0;
-
-		// Token: 0x0400ADC8 RID: 44488
-		private Transform transform_0;
-
 		// Token: 0x0400ADC9 RID: 44489
 		[SerializeField]
 		private FollowerCullingObject _cullingObject;
-
-		// Token: 0x0400ADCA RID: 44490
-		private string string_0;
-
-		// Token: 0x0400ADCB RID: 44491
-		private Vector3 vector3_0;
-
-		// Token: 0x0400ADCC RID: 44492
-		private Quaternion quaternion_0;
-
-		// Token: 0x0400ADCD RID: 44493
-		[CompilerGenerated]
-		private bool bool_0;
 
 		// Token: 0x0200223D RID: 8765
 		public enum EStationaryAnimationType

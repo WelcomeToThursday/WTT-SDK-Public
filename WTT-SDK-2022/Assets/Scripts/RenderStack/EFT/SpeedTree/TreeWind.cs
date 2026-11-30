@@ -10,7 +10,7 @@ namespace EFT.SpeedTree
 		// Token: 0x0600A098 RID: 41112 RVA: 0x002CA250 File Offset: 0x002C8450
 		public void Init(MaterialPropertyBlock mpb)
 		{
-			this.materialPropertyBlock_0 = mpb;
+			this._mpb = mpb;
 			Tree component = base.GetComponent<Tree>();
 			if (component != null)
 			{
@@ -38,7 +38,6 @@ namespace EFT.SpeedTree
 		}
 
 		// Token: 0x0600A09B RID: 41115 RVA: 0x002CA305 File Offset: 0x002C8505
-		[ContextMenu("SetParams")]
 		public void SetParamsForce()
 		{
 			this.SetParams(TreeWind.CreateMaterialPropertyBlock(this.BaseMinWindData, this.BaseMaxWindData, this.MinWindData, this.MaxWindData));
@@ -47,13 +46,13 @@ namespace EFT.SpeedTree
 		// Token: 0x0600A09C RID: 41116 RVA: 0x002CA32A File Offset: 0x002C852A
 		public void SetParams()
 		{
-			if (this.materialPropertyBlock_0 == null)
+			if (this._mpb == null)
 			{
 				Debug.LogError("_mpb == null");
 				this.SetParamsForce();
 				return;
 			}
-			this.SetParams(this.materialPropertyBlock_0);
+			this.SetParams(this._mpb);
 		}
 
 		// Token: 0x0600A09D RID: 41117 RVA: 0x002CA354 File Offset: 0x002C8554
@@ -67,65 +66,64 @@ namespace EFT.SpeedTree
 		}
 
 		// Token: 0x0600A09E RID: 41118 RVA: 0x002CA374 File Offset: 0x002C8574
-		public static MaterialPropertyBlock CreateMaterialPropertyBlock(TreeWind.BaseTreeData baseMinWindData, TreeWind.BaseTreeData baseMaxWindData, TreeWind.FactorTreeData minWindData, TreeWind.FactorTreeData maxWindData)
+		public static MaterialPropertyBlock CreateMaterialPropertyBlock(TreeWind.BaseTreeData baseMinWindData, TreeWind.BaseTreeData baseMaxWindData, TreeWind.FactorTreeData minWindData, TreeWind.FactorTreeData maxWindData, int windId = 0)
 		{
 			MaterialPropertyBlock materialPropertyBlock = new MaterialPropertyBlock();
-			materialPropertyBlock.SetFloat(TreeWind.int_0, (baseMinWindData._ST_WindGlobal.magnitude > 0f) ? 1f : 0f);
-			materialPropertyBlock.SetVector(TreeWind.int_1, baseMinWindData._ST_WindGlobal);
-			materialPropertyBlock.SetVector(TreeWind.int_2, baseMinWindData._ST_WindBranch);
-			materialPropertyBlock.SetVector(TreeWind.int_3, baseMinWindData._ST_WindBranchTwitch);
-			materialPropertyBlock.SetVector(TreeWind.int_4, baseMinWindData._ST_WindBranchWhip);
-			materialPropertyBlock.SetVector(TreeWind.int_5, baseMinWindData._ST_WindBranchAnchor);
-			materialPropertyBlock.SetVector(TreeWind.int_6, baseMinWindData._ST_WindBranchAdherences);
-			materialPropertyBlock.SetVector(TreeWind.int_7, baseMinWindData._ST_WindTurbulences);
-			materialPropertyBlock.SetVector(TreeWind.int_8, baseMinWindData._ST_WindLeaf1Ripple);
-			materialPropertyBlock.SetVector(TreeWind.int_9, baseMinWindData._ST_WindLeaf1Tumble);
-			materialPropertyBlock.SetVector(TreeWind.int_10, baseMinWindData._ST_WindLeaf1Twitch);
-			materialPropertyBlock.SetVector(TreeWind.int_11, baseMinWindData._ST_WindLeaf2Ripple);
-			materialPropertyBlock.SetVector(TreeWind.int_12, baseMinWindData._ST_WindLeaf2Tumble);
-			materialPropertyBlock.SetVector(TreeWind.int_13, baseMinWindData._ST_WindLeaf2Twitch);
-			materialPropertyBlock.SetVector(TreeWind.int_14, baseMinWindData._ST_WindFrondRipple);
-			materialPropertyBlock.SetVector(TreeWind.int_15, baseMaxWindData._ST_WindGlobal);
-			materialPropertyBlock.SetVector(TreeWind.int_16, baseMaxWindData._ST_WindBranch);
-			materialPropertyBlock.SetVector(TreeWind.int_17, baseMaxWindData._ST_WindBranchTwitch);
-			materialPropertyBlock.SetVector(TreeWind.int_18, baseMaxWindData._ST_WindBranchWhip);
-			materialPropertyBlock.SetVector(TreeWind.int_19, baseMaxWindData._ST_WindBranchAnchor);
-			materialPropertyBlock.SetVector(TreeWind.int_20, baseMaxWindData._ST_WindBranchAdherences);
-			materialPropertyBlock.SetVector(TreeWind.int_21, baseMaxWindData._ST_WindTurbulences);
-			materialPropertyBlock.SetVector(TreeWind.int_22, baseMaxWindData._ST_WindLeaf1Ripple);
-			materialPropertyBlock.SetVector(TreeWind.int_23, baseMaxWindData._ST_WindLeaf1Tumble);
-			materialPropertyBlock.SetVector(TreeWind.int_24, baseMaxWindData._ST_WindLeaf1Twitch);
-			materialPropertyBlock.SetVector(TreeWind.int_25, baseMaxWindData._ST_WindLeaf2Ripple);
-			materialPropertyBlock.SetVector(TreeWind.int_26, baseMaxWindData._ST_WindLeaf2Tumble);
-			materialPropertyBlock.SetVector(TreeWind.int_27, baseMaxWindData._ST_WindLeaf2Twitch);
-			materialPropertyBlock.SetVector(TreeWind.int_28, baseMaxWindData._ST_WindFrondRipple);
-			materialPropertyBlock.SetVector(TreeWind.int_29, maxWindData._ST_WindGlobal_B);
-			materialPropertyBlock.SetVector(TreeWind.int_30, maxWindData._ST_WindBranch_B);
-			materialPropertyBlock.SetVector(TreeWind.int_31, maxWindData._ST_WindLeaf1Ripple_B);
-			materialPropertyBlock.SetVector(TreeWind.int_32, maxWindData._ST_WindLeaf1Tumble_B);
-			materialPropertyBlock.SetVector(TreeWind.int_33, maxWindData._ST_WindLeaf1Twitch_B);
-			materialPropertyBlock.SetVector(TreeWind.int_34, maxWindData._ST_WindLeaf2Ripple_B);
-			materialPropertyBlock.SetVector(TreeWind.int_35, maxWindData._ST_WindLeaf2Tumble_B);
-			materialPropertyBlock.SetVector(TreeWind.int_36, maxWindData._ST_WindLeaf2Twitch_B);
-			materialPropertyBlock.SetVector(TreeWind.int_37, maxWindData._ST_WindFrondRipple_B);
-			materialPropertyBlock.SetVector(TreeWind.int_38, minWindData._ST_WindGlobal_B);
-			materialPropertyBlock.SetVector(TreeWind.int_39, minWindData._ST_WindBranch_B);
-			materialPropertyBlock.SetVector(TreeWind.int_40, minWindData._ST_WindLeaf1Ripple_B);
-			materialPropertyBlock.SetVector(TreeWind.int_41, minWindData._ST_WindLeaf1Tumble_B);
-			materialPropertyBlock.SetVector(TreeWind.int_42, minWindData._ST_WindLeaf1Twitch_B);
-			materialPropertyBlock.SetVector(TreeWind.int_43, minWindData._ST_WindLeaf2Ripple_B);
-			materialPropertyBlock.SetVector(TreeWind.int_44, minWindData._ST_WindLeaf2Tumble_B);
-			materialPropertyBlock.SetVector(TreeWind.int_45, minWindData._ST_WindLeaf2Twitch_B);
-			materialPropertyBlock.SetVector(TreeWind.int_46, minWindData._ST_WindFrondRipple_B);
+			materialPropertyBlock.SetFloat(TreeWind._propertyWindEnabled, (baseMinWindData._ST_WindGlobal.magnitude > 0f) ? 1f : 0f);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindGlobal, baseMinWindData._ST_WindGlobal);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranch, baseMinWindData._ST_WindBranch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchTwitch, baseMinWindData._ST_WindBranchTwitch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchWhip, baseMinWindData._ST_WindBranchWhip);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchAnchor, baseMinWindData._ST_WindBranchAnchor);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchAdherences, baseMinWindData._ST_WindBranchAdherences);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindTurbulences, baseMinWindData._ST_WindTurbulences);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1Ripple, baseMinWindData._ST_WindLeaf1Ripple);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1Tumble, baseMinWindData._ST_WindLeaf1Tumble);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1Twitch, baseMinWindData._ST_WindLeaf1Twitch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2Ripple, baseMinWindData._ST_WindLeaf2Ripple);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2Tumble, baseMinWindData._ST_WindLeaf2Tumble);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2Twitch, baseMinWindData._ST_WindLeaf2Twitch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindFrondRipple, baseMinWindData._ST_WindFrondRipple);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindGlobalA, baseMaxWindData._ST_WindGlobal);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchA, baseMaxWindData._ST_WindBranch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchTwitchA, baseMaxWindData._ST_WindBranchTwitch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchWhipA, baseMaxWindData._ST_WindBranchWhip);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchAnchorA, baseMaxWindData._ST_WindBranchAnchor);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchAdherencesA, baseMaxWindData._ST_WindBranchAdherences);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindTurbulencesA, baseMaxWindData._ST_WindTurbulences);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1RippleA, baseMaxWindData._ST_WindLeaf1Ripple);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1TumbleA, baseMaxWindData._ST_WindLeaf1Tumble);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1TwitchA, baseMaxWindData._ST_WindLeaf1Twitch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2RippleA, baseMaxWindData._ST_WindLeaf2Ripple);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2TumbleA, baseMaxWindData._ST_WindLeaf2Tumble);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2TwitchA, baseMaxWindData._ST_WindLeaf2Twitch);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindFrondRippleA, baseMaxWindData._ST_WindFrondRipple);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindGlobalB, maxWindData._ST_WindGlobal_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchB, maxWindData._ST_WindBranch_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1RippleB, maxWindData._ST_WindLeaf1Ripple_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1TumbleB, maxWindData._ST_WindLeaf1Tumble_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1TwitchB, maxWindData._ST_WindLeaf1Twitch_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2RippleB, maxWindData._ST_WindLeaf2Ripple_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2TumbleB, maxWindData._ST_WindLeaf2Tumble_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2TwitchB, maxWindData._ST_WindLeaf2Twitch_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindFrondRippleB, maxWindData._ST_WindFrondRipple_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindGlobalC, minWindData._ST_WindGlobal_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindBranchC, minWindData._ST_WindBranch_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1RippleC, minWindData._ST_WindLeaf1Ripple_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1TumbleC, minWindData._ST_WindLeaf1Tumble_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf1TwitchC, minWindData._ST_WindLeaf1Twitch_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2RippleC, minWindData._ST_WindLeaf2Ripple_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2TumbleC, minWindData._ST_WindLeaf2Tumble_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindLeaf2TwitchC, minWindData._ST_WindLeaf2Twitch_B);
+			materialPropertyBlock.SetVector(TreeWind._propertyWindFrondRippleC, minWindData._ST_WindFrondRipple_B);
 			return materialPropertyBlock;
 		}
 
 		// Token: 0x0600A09F RID: 41119 RVA: 0x002CA6BE File Offset: 0x002C88BE
-		[ContextMenu("Clear Wind")]
 		public void SetClearWind()
 		{
-			this.materialPropertyBlock_0 = new MaterialPropertyBlock();
-			this.SetParams(this.materialPropertyBlock_0);
+			this._mpb = new MaterialPropertyBlock();
+			this.SetParams(this._mpb);
 		}
 
 		// Token: 0x0400924D RID: 37453
@@ -145,148 +143,148 @@ namespace EFT.SpeedTree
 		public global::EFT.SpeedTree.TreeWind.Settings settings;
 
 		// Token: 0x04009252 RID: 37458
-		private MaterialPropertyBlock materialPropertyBlock_0;
+		private MaterialPropertyBlock _mpb;
 
 		// Token: 0x04009253 RID: 37459
-		private static readonly int int_0 = Shader.PropertyToID("_WindEnabled");
+		private static readonly int _propertyWindEnabled = Shader.PropertyToID("_WindEnabled");
 
 		// Token: 0x04009254 RID: 37460
-		private static readonly int int_1 = Shader.PropertyToID("_ST_WindGlobal");
+		private static readonly int _propertyWindGlobal = Shader.PropertyToID("_ST_WindGlobal");
 
 		// Token: 0x04009255 RID: 37461
-		private static readonly int int_2 = Shader.PropertyToID("_ST_WindBranch");
+		private static readonly int _propertyWindBranch = Shader.PropertyToID("_ST_WindBranch");
 
 		// Token: 0x04009256 RID: 37462
-		private static readonly int int_3 = Shader.PropertyToID("_ST_WindBranchTwitch");
+		private static readonly int _propertyWindBranchTwitch = Shader.PropertyToID("_ST_WindBranchTwitch");
 
 		// Token: 0x04009257 RID: 37463
-		private static readonly int int_4 = Shader.PropertyToID("_ST_WindBranchWhip");
+		private static readonly int _propertyWindBranchWhip = Shader.PropertyToID("_ST_WindBranchWhip");
 
 		// Token: 0x04009258 RID: 37464
-		private static readonly int int_5 = Shader.PropertyToID("_ST_WindBranchAnchor");
+		private static readonly int _propertyWindBranchAnchor = Shader.PropertyToID("_ST_WindBranchAnchor");
 
 		// Token: 0x04009259 RID: 37465
-		private static readonly int int_6 = Shader.PropertyToID("_ST_WindBranchAdherences");
+		private static readonly int _propertyWindBranchAdherences = Shader.PropertyToID("_ST_WindBranchAdherences");
 
 		// Token: 0x0400925A RID: 37466
-		private static readonly int int_7 = Shader.PropertyToID("_ST_WindTurbulences");
+		private static readonly int _propertyWindTurbulences = Shader.PropertyToID("_ST_WindTurbulences");
 
 		// Token: 0x0400925B RID: 37467
-		private static readonly int int_8 = Shader.PropertyToID("_ST_WindLeaf1Ripple");
+		private static readonly int _propertyWindLeaf1Ripple = Shader.PropertyToID("_ST_WindLeaf1Ripple");
 
 		// Token: 0x0400925C RID: 37468
-		private static readonly int int_9 = Shader.PropertyToID("_ST_WindLeaf1Tumble");
+		private static readonly int _propertyWindLeaf1Tumble = Shader.PropertyToID("_ST_WindLeaf1Tumble");
 
 		// Token: 0x0400925D RID: 37469
-		private static readonly int int_10 = Shader.PropertyToID("_ST_WindLeaf1Twitch");
+		private static readonly int _propertyWindLeaf1Twitch = Shader.PropertyToID("_ST_WindLeaf1Twitch");
 
 		// Token: 0x0400925E RID: 37470
-		private static readonly int int_11 = Shader.PropertyToID("_ST_WindLeaf2Ripple");
+		private static readonly int _propertyWindLeaf2Ripple = Shader.PropertyToID("_ST_WindLeaf2Ripple");
 
 		// Token: 0x0400925F RID: 37471
-		private static readonly int int_12 = Shader.PropertyToID("_ST_WindLeaf2Tumble");
+		private static readonly int _propertyWindLeaf2Tumble = Shader.PropertyToID("_ST_WindLeaf2Tumble");
 
 		// Token: 0x04009260 RID: 37472
-		private static readonly int int_13 = Shader.PropertyToID("_ST_WindLeaf2Twitch");
+		private static readonly int _propertyWindLeaf2Twitch = Shader.PropertyToID("_ST_WindLeaf2Twitch");
 
 		// Token: 0x04009261 RID: 37473
-		private static readonly int int_14 = Shader.PropertyToID("_ST_WindFrondRipple");
+		private static readonly int _propertyWindFrondRipple = Shader.PropertyToID("_ST_WindFrondRipple");
 
 		// Token: 0x04009262 RID: 37474
-		private static readonly int int_15 = Shader.PropertyToID("_ST_WindGlobal_A");
+		private static readonly int _propertyWindGlobalA = Shader.PropertyToID("_ST_WindGlobal_A");
 
 		// Token: 0x04009263 RID: 37475
-		private static readonly int int_16 = Shader.PropertyToID("_ST_WindBranch_A");
+		private static readonly int _propertyWindBranchA = Shader.PropertyToID("_ST_WindBranch_A");
 
 		// Token: 0x04009264 RID: 37476
-		private static readonly int int_17 = Shader.PropertyToID("_ST_WindBranchTwitch_A");
+		private static readonly int _propertyWindBranchTwitchA = Shader.PropertyToID("_ST_WindBranchTwitch_A");
 
 		// Token: 0x04009265 RID: 37477
-		private static readonly int int_18 = Shader.PropertyToID("_ST_WindBranchWhip_A");
+		private static readonly int _propertyWindBranchWhipA = Shader.PropertyToID("_ST_WindBranchWhip_A");
 
 		// Token: 0x04009266 RID: 37478
-		private static readonly int int_19 = Shader.PropertyToID("_ST_WindBranchAnchor_A");
+		private static readonly int _propertyWindBranchAnchorA = Shader.PropertyToID("_ST_WindBranchAnchor_A");
 
 		// Token: 0x04009267 RID: 37479
-		private static readonly int int_20 = Shader.PropertyToID("_ST_WindBranchAdherences_A");
+		private static readonly int _propertyWindBranchAdherencesA = Shader.PropertyToID("_ST_WindBranchAdherences_A");
 
 		// Token: 0x04009268 RID: 37480
-		private static readonly int int_21 = Shader.PropertyToID("_ST_WindTurbulences_A");
+		private static readonly int _propertyWindTurbulencesA = Shader.PropertyToID("_ST_WindTurbulences_A");
 
 		// Token: 0x04009269 RID: 37481
-		private static readonly int int_22 = Shader.PropertyToID("_ST_WindLeaf1Ripple_A");
+		private static readonly int _propertyWindLeaf1RippleA = Shader.PropertyToID("_ST_WindLeaf1Ripple_A");
 
 		// Token: 0x0400926A RID: 37482
-		private static readonly int int_23 = Shader.PropertyToID("_ST_WindLeaf1Tumble_A");
+		private static readonly int _propertyWindLeaf1TumbleA = Shader.PropertyToID("_ST_WindLeaf1Tumble_A");
 
 		// Token: 0x0400926B RID: 37483
-		private static readonly int int_24 = Shader.PropertyToID("_ST_WindLeaf1Twitch_A");
+		private static readonly int _propertyWindLeaf1TwitchA = Shader.PropertyToID("_ST_WindLeaf1Twitch_A");
 
 		// Token: 0x0400926C RID: 37484
-		private static readonly int int_25 = Shader.PropertyToID("_ST_WindLeaf2Ripple_A");
+		private static readonly int _propertyWindLeaf2RippleA = Shader.PropertyToID("_ST_WindLeaf2Ripple_A");
 
 		// Token: 0x0400926D RID: 37485
-		private static readonly int int_26 = Shader.PropertyToID("_ST_WindLeaf2Tumble_A");
+		private static readonly int _propertyWindLeaf2TumbleA = Shader.PropertyToID("_ST_WindLeaf2Tumble_A");
 
 		// Token: 0x0400926E RID: 37486
-		private static readonly int int_27 = Shader.PropertyToID("_ST_WindLeaf2Twitch_A");
+		private static readonly int _propertyWindLeaf2TwitchA = Shader.PropertyToID("_ST_WindLeaf2Twitch_A");
 
 		// Token: 0x0400926F RID: 37487
-		private static readonly int int_28 = Shader.PropertyToID("_ST_WindFrondRipple_A");
+		private static readonly int _propertyWindFrondRippleA = Shader.PropertyToID("_ST_WindFrondRipple_A");
 
 		// Token: 0x04009270 RID: 37488
-		private static readonly int int_29 = Shader.PropertyToID("_ST_WindGlobal_B");
+		private static readonly int _propertyWindGlobalB = Shader.PropertyToID("_ST_WindGlobal_B");
 
 		// Token: 0x04009271 RID: 37489
-		private static readonly int int_30 = Shader.PropertyToID("_ST_WindBranch_B");
+		private static readonly int _propertyWindBranchB = Shader.PropertyToID("_ST_WindBranch_B");
 
 		// Token: 0x04009272 RID: 37490
-		private static readonly int int_31 = Shader.PropertyToID("_ST_WindLeaf1Ripple_B");
+		private static readonly int _propertyWindLeaf1RippleB = Shader.PropertyToID("_ST_WindLeaf1Ripple_B");
 
 		// Token: 0x04009273 RID: 37491
-		private static readonly int int_32 = Shader.PropertyToID("_ST_WindLeaf1Tumble_B");
+		private static readonly int _propertyWindLeaf1TumbleB = Shader.PropertyToID("_ST_WindLeaf1Tumble_B");
 
 		// Token: 0x04009274 RID: 37492
-		private static readonly int int_33 = Shader.PropertyToID("_ST_WindLeaf1Twitch_B");
+		private static readonly int _propertyWindLeaf1TwitchB = Shader.PropertyToID("_ST_WindLeaf1Twitch_B");
 
 		// Token: 0x04009275 RID: 37493
-		private static readonly int int_34 = Shader.PropertyToID("_ST_WindLeaf2Ripple_B");
+		private static readonly int _propertyWindLeaf2RippleB = Shader.PropertyToID("_ST_WindLeaf2Ripple_B");
 
 		// Token: 0x04009276 RID: 37494
-		private static readonly int int_35 = Shader.PropertyToID("_ST_WindLeaf2Tumble_B");
+		private static readonly int _propertyWindLeaf2TumbleB = Shader.PropertyToID("_ST_WindLeaf2Tumble_B");
 
 		// Token: 0x04009277 RID: 37495
-		private static readonly int int_36 = Shader.PropertyToID("_ST_WindLeaf2Twitch_B");
+		private static readonly int _propertyWindLeaf2TwitchB = Shader.PropertyToID("_ST_WindLeaf2Twitch_B");
 
 		// Token: 0x04009278 RID: 37496
-		private static readonly int int_37 = Shader.PropertyToID("_ST_WindFrondRipple_B");
+		private static readonly int _propertyWindFrondRippleB = Shader.PropertyToID("_ST_WindFrondRipple_B");
 
 		// Token: 0x04009279 RID: 37497
-		private static readonly int int_38 = Shader.PropertyToID("_ST_WindGlobal_C");
+		private static readonly int _propertyWindGlobalC = Shader.PropertyToID("_ST_WindGlobal_C");
 
 		// Token: 0x0400927A RID: 37498
-		private static readonly int int_39 = Shader.PropertyToID("_ST_WindBranch_C");
+		private static readonly int _propertyWindBranchC = Shader.PropertyToID("_ST_WindBranch_C");
 
 		// Token: 0x0400927B RID: 37499
-		private static readonly int int_40 = Shader.PropertyToID("_ST_WindLeaf1Ripple_C");
+		private static readonly int _propertyWindLeaf1RippleC = Shader.PropertyToID("_ST_WindLeaf1Ripple_C");
 
 		// Token: 0x0400927C RID: 37500
-		private static readonly int int_41 = Shader.PropertyToID("_ST_WindLeaf1Tumble_C");
+		private static readonly int _propertyWindLeaf1TumbleC = Shader.PropertyToID("_ST_WindLeaf1Tumble_C");
 
 		// Token: 0x0400927D RID: 37501
-		private static readonly int int_42 = Shader.PropertyToID("_ST_WindLeaf1Twitch_C");
+		private static readonly int _propertyWindLeaf1TwitchC = Shader.PropertyToID("_ST_WindLeaf1Twitch_C");
 
 		// Token: 0x0400927E RID: 37502
-		private static readonly int int_43 = Shader.PropertyToID("_ST_WindLeaf2Ripple_C");
+		private static readonly int _propertyWindLeaf2RippleC = Shader.PropertyToID("_ST_WindLeaf2Ripple_C");
 
 		// Token: 0x0400927F RID: 37503
-		private static readonly int int_44 = Shader.PropertyToID("_ST_WindLeaf2Tumble_C");
+		private static readonly int _propertyWindLeaf2TumbleC = Shader.PropertyToID("_ST_WindLeaf2Tumble_C");
 
 		// Token: 0x04009280 RID: 37504
-		private static readonly int int_45 = Shader.PropertyToID("_ST_WindLeaf2Twitch_C");
+		private static readonly int _propertyWindLeaf2TwitchC = Shader.PropertyToID("_ST_WindLeaf2Twitch_C");
 
 		// Token: 0x04009281 RID: 37505
-		private static readonly int int_46 = Shader.PropertyToID("_ST_WindFrondRipple_C");
+		private static readonly int _propertyWindFrondRippleC = Shader.PropertyToID("_ST_WindFrondRipple_C");
 
 		// Token: 0x02001ABA RID: 6842
 		[Serializable]
@@ -419,7 +417,7 @@ namespace EFT.SpeedTree
 		{
 			// Token: 0x1700145B RID: 5211
 			// (get) Token: 0x0600A0A8 RID: 41128 RVA: 0x002CAE1A File Offset: 0x002C901A
-			public static IEqualityComparer<TreeWind.Settings> SettingsComparer { get; } = new TreeWind.Settings.Class1731();
+			public static IEqualityComparer<TreeWind.Settings> SettingsComparer { get; } = new TreeWind.Settings.SettingsEqualityComparer();
 
 			// Token: 0x0400929A RID: 37530
 			public TreeWind.BaseTreeData BaseMinWindData;
@@ -434,7 +432,7 @@ namespace EFT.SpeedTree
 			public TreeWind.FactorTreeData MaxWindData;
 
 			// Token: 0x02001ABD RID: 6845
-			private sealed class Class1731 : IEqualityComparer<TreeWind.Settings>
+			private sealed class SettingsEqualityComparer : IEqualityComparer<TreeWind.Settings>
 			{
 				// Token: 0x0600A0AA RID: 41130 RVA: 0x002CAE30 File Offset: 0x002C9030
 				public bool Equals(TreeWind.Settings x, TreeWind.Settings y)

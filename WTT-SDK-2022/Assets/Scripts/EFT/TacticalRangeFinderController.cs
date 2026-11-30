@@ -23,7 +23,7 @@ namespace EFT
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.LayerMask _mask;
 
-		public enum DistanceOutputFormat
+		private enum DistanceOutputFormat
 		{
 			FourDigits = 0,
 			ThreeDigitsAndDot = 1,

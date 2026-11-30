@@ -1,4 +1,4 @@
-public class OpticSettings : global::UnityEngine.MonoBehaviour
+public sealed class OpticSettings : global::UnityEngine.MonoBehaviour
 {
 	[global::UnityEngine.SerializeField]
 	private global::OpticSettings.AimModule _aimModule;
@@ -12,7 +12,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 	private global::OpticSettings.PostEffectsModule _postEffects;
 
 	[global::System.Serializable]
-	public class AimModule
+	public sealed class AimModule
 	{
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.Mesh _mesh;
@@ -25,7 +25,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 	}
 
 	[global::System.Serializable]
-	public class CameraModule
+	public sealed class CameraModule : global::EFT.CameraControl.IScopeCameraData, global::EFT.InventoryLogic.IAdjustableOpticData
 	{
 		[global::UnityEngine.SerializeField]
 		private bool _isAdjustableOptic;
@@ -50,14 +50,14 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		private global::OpticSettings.CameraModule.Adjustable _adjustable;
 
 		[global::System.Serializable]
-		public class Discrete
+		public sealed class Discrete
 		{
 			[global::UnityEngine.SerializeField]
 			private float _fieldOfView;
 		}
 
 		[global::System.Serializable]
-		public class Adjustable
+		public sealed class Adjustable
 		{
 			[global::UnityEngine.SerializeField]
 			private global::UnityEngine.Vector3 _minMaxFieldOfView;
@@ -74,10 +74,50 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 			[global::UnityEngine.SerializeField]
 			private global::ScopeZoomHandler _scopeZoomHandler;
 		}
+
+		public bool IsAdjustableOptic
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		global::UnityEngine.Vector3 EFT.InventoryLogic.IAdjustableOpticData.MinMaxFov
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.InventoryLogic.IAdjustableOpticData.ZoomSensitivity
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.InventoryLogic.IAdjustableOpticData.AdjustableOpticSensitivity
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.InventoryLogic.IAdjustableOpticData.AdjustableOpticSensitivityMax
+		{
+			get
+			{
+				return default;
+			}
+		}
 	}
 
 	[global::System.Serializable]
-	public class NightVisionModule
+	public sealed class NightVisionModule : global::EFT.InventoryLogic.INightVisionComponentTemplate
 	{
 		[global::UnityEngine.SerializeField]
 		private bool _isEnabled;
@@ -94,7 +134,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 	}
 
 	[global::System.Serializable]
-	public class ThermalVisionModule
+	public sealed class ThermalVisionModule : global::EFT.InventoryLogic.IThermalVisionComponentTemplate
 	{
 		[global::UnityEngine.SerializeField]
 		private bool _isEnabled;
@@ -145,14 +185,14 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		private global::OpticSettings.ThermalVisionModule.UnsharpSettings _unsharpSettings;
 
 		[global::System.Serializable]
-		public class RampPaletteSettings
+		public sealed class RampPaletteSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private global::System.Collections.Generic.List<global::RampTexPalletteConnector> _connectors = new global::System.Collections.Generic.List<global::RampTexPalletteConnector>();
 		}
 
 		[global::System.Serializable]
-		public class StuckFpsSettings
+		public sealed class StuckFpsSettings
 		{
 			[global::UnityEngine.MinAttribute(1f)]
 			[global::UnityEngine.SerializeField]
@@ -163,7 +203,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		}
 
 		[global::System.Serializable]
-		public class GlitchSettings
+		public sealed class GlitchSettings
 		{
 			[global::UnityEngine.HeaderAttribute("Digital Mistake")]
 			[global::UnityEngine.RangeAttribute(0f, 1f)]
@@ -221,7 +261,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		}
 
 		[global::System.Serializable]
-		public class MotionBlurSettings
+		public sealed class MotionBlurSettings
 		{
 			[global::UnityEngine.RangeAttribute(0f, 0.92f)]
 			[global::UnityEngine.SerializeField]
@@ -229,7 +269,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		}
 
 		[global::System.Serializable]
-		public class UnsharpSettings
+		public sealed class UnsharpSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private float _radiusBlur = 5f;
@@ -240,7 +280,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 	}
 
 	[global::System.Serializable]
-	public class PostEffectsModule
+	public sealed class PostEffectsModule
 	{
 		[global::UnityEngine.SerializeField]
 		private global::OpticSettings.PostEffectsModule.ChromaticAberrationSettings _chromaticAberrationSettings;
@@ -256,7 +296,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		private global::OpticSettings.PostEffectsModule.TonemappingSettings _tonemappingSettings;
 
 		[global::System.Serializable]
-		public class ChromaticAberrationSettings
+		public sealed class ChromaticAberrationSettings : global::IChromaticAberrationSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
@@ -267,7 +307,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		}
 
 		[global::System.Serializable]
-		public class FastBloomSettings
+		public sealed class FastBloomSettings : global::IFastBloomSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
@@ -282,14 +322,14 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		}
 
 		[global::System.Serializable]
-		public class UltimateBloomSettings
+		public sealed class UltimateBloomSettings : global::IUltimateBloomSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
 		}
 
 		[global::System.Serializable]
-		public class FastVignetteSettings
+		public sealed class FastVignetteSettings : global::IFastVignetteSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
@@ -304,7 +344,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		}
 
 		[global::System.Serializable]
-		public class FisheyeSettings
+		public sealed class FisheyeSettings : global::IFisheyeSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;
@@ -315,7 +355,7 @@ public class OpticSettings : global::UnityEngine.MonoBehaviour
 		}
 
 		[global::System.Serializable]
-		public class TonemappingSettings
+		public sealed class TonemappingSettings : global::ITonemappingSettings
 		{
 			[global::UnityEngine.SerializeField]
 			private bool _isEnabled;

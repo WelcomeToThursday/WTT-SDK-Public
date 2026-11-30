@@ -10,7 +10,7 @@ using UnityEngine;
 
 // Token: 0x02000514 RID: 1300
 [ExecuteInEditMode]
-public sealed class LocationScene : MonoBehaviour
+public sealed class LocationScene : MonoBehaviour, global::IPreProcessHandler
 {
 	// Token: 0x0400204C RID: 8268
 	public StaticLoot[] StaticLoot;

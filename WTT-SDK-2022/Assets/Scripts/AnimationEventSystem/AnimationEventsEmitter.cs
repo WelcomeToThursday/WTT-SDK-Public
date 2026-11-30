@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AnimationEventSystem
 {
 	// Token: 0x02000EF6 RID: 3830
-	public class AnimationEventsEmitter
+	public class AnimationEventsEmitter : global::AnimationEventSystem.IAnimationEventsConsumer, global::System.IDisposable
 	{
 		// Token: 0x140000E1 RID: 225
 		// (add) Token: 0x06005D80 RID: 23936 RVA: 0x001C7634 File Offset: 0x001C5834
@@ -37,6 +37,10 @@ namespace AnimationEventSystem
 			EmitOnAnimatorUpdate,
 			// Token: 0x04005BE2 RID: 23522
 			EmitOnDemand
+		}
+
+		public void Dispose()
+		{
 		}
 
 	}

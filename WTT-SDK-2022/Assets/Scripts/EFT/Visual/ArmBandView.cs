@@ -6,7 +6,7 @@ using UnityEngine;
 namespace EFT.Visual
 {
 	// Token: 0x02001DB4 RID: 7604
-	public class ArmBandView : Dress
+	public sealed class ArmBandView : Dress
 	{
 		// Token: 0x04008DD6 RID: 36310
 		[SerializeField]
@@ -18,7 +18,7 @@ namespace EFT.Visual
 
 		// Token: 0x02001DB5 RID: 7605
 		[Serializable]
-		public class MeshCustomizationIdPair
+		private sealed class MeshCustomizationIdPair
 		{
 			// Token: 0x04008DD8 RID: 36312
 			public string CustomizationId;

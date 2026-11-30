@@ -57,7 +57,7 @@ public class LookDirections : MonoBehaviour
     // Token: 0x06001F02 RID: 7938 RVA: 0x000967D2 File Offset: 0x000949D2
     public void NormalizeLookSide()
     {
-        this.dir = GClass777.NormalizeFastSelf(this.dir);
+        this.dir = Utils.NormalizeFastSelf(this.dir);
     }
 
     // Token: 0x04001B47 RID: 6983

@@ -55,7 +55,7 @@ public class NavMeshCutElement : MonoBehaviour
 		{
 			return;
 		}
-		if (this.float_0 < Time.time)
+		if (this._unCutTime < Time.time)
 		{
 			this.Group.UnCut(this);
 		}
@@ -79,7 +79,7 @@ public class NavMeshCutElement : MonoBehaviour
 	// Token: 0x06001F10 RID: 7952 RVA: 0x00096A6A File Offset: 0x00094C6A
 	public void SetUncutTime()
 	{
-		this.float_0 = Time.time + this.CutPeriodSec;
+		this._unCutTime = Time.time + this.CutPeriodSec;
 	}
 
 	// Token: 0x04001B4D RID: 6989
@@ -92,7 +92,7 @@ public class NavMeshCutElement : MonoBehaviour
 	public BoxCollider Collider;
 
 	// Token: 0x04001B50 RID: 6992
-	private float float_0;
+	private float _unCutTime;
 
 	// Token: 0x04001B51 RID: 6993
 	public float CutPeriodSec = 300f;

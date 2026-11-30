@@ -9,15 +9,11 @@ public class BotZoneEntranceInfo : MonoBehaviour
     public void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        foreach (BotZoneEntrance botZoneEntrance in this.EntraceList)
+        foreach (BotZoneEntrance botZoneEntrance in this.EntranceList)
         {
             botZoneEntrance.DrawGizmosSelected();
         }
     }
-
-    // Token: 0x04000A81 RID: 2689
-	[global::System.NonSerialized]
-    public List<BotZoneEntrance> EntraceList = new List<BotZoneEntrance>();
 
 	[global::UnityEngine.Serialization.FormerlySerializedAsAttribute("EntraceList")]
 	public global::System.Collections.Generic.List<global::BotZoneEntrance> EntranceList = new global::System.Collections.Generic.List<global::BotZoneEntrance>();

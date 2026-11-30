@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 namespace EFT.Visual
 {
 	// Token: 0x020014FF RID: 5375
-	public class Dress : MonoBehaviour
+	public class Dress : MonoBehaviour, global::EFT.Visual.IDress
 	{
 		// Token: 0x040094AA RID: 38058
 		public EDecalTextureType DecalTextureType;

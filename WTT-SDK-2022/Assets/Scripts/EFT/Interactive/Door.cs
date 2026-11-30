@@ -64,6 +64,7 @@ namespace EFT.Interactive
 
 		// Token: 0x0400AC82 RID: 44162
 		[Space(10f)]
+		[global::ClassStateStorageIgnoreAttribute]
 		public AnimationCurve KickCurve = new AnimationCurve(new Keyframe[]
 		{
 			new Keyframe(0f, 0f, 1f, 1f),

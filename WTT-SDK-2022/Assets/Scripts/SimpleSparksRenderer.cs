@@ -9,31 +9,31 @@ public class SimpleSparksRenderer : MonoBehaviour
 
 	public int Count = 250;
 
-	private Vector3[] vector3_0;
+	private Vector3[] _vertices;
 
-	private Vector3[] vector3_1;
+	private Vector3[] _normals;
 
-	private Vector4[] vector4_0;
+	private Vector4[] _tangents;
 
-	private Color32[] color32_0;
+	private Color32[] _colors;
 
-	private Mesh mesh_0;
+	private Mesh _mesh;
 
-	private Bounds bounds_0;
+	private Bounds _bounds;
 
-	private bool bool_0;
+	private bool _needToUpdate;
 
-	private int int_0;
+	private int _lastPos;
 
-	private float float_0;
+	private float _lastFrameTime;
 
-	private Renderer renderer_0;
+	private Renderer _renderer;
 
-	private MaterialPropertyBlock materialPropertyBlock_0;
+	private MaterialPropertyBlock _materialPropertyBlock;
 
-	private static readonly int int_1 = Shader.PropertyToID("_MainTime");
+	private static readonly int _mainTime = Shader.PropertyToID("_MainTime");
 
-	private static readonly int int_2 = Shader.PropertyToID("_LastMainTime");
+	private static readonly int _lastMainTime = Shader.PropertyToID("_LastMainTime");
 
 	private void OnValidate()
 	{
@@ -49,14 +49,14 @@ public class SimpleSparksRenderer : MonoBehaviour
 		int num = Segments + 1 << 1;
 		int num2 = Count * num;
 		int num3 = Count * Segments * 6;
-		vector3_0 = new Vector3[num2];
+		_vertices = new Vector3[num2];
 		int[] triangles = new int[num3];
 		Vector2[] array = new Vector2[num2];
 		Vector2[] array2 = new Vector2[num2];
 		Vector2[] array3 = new Vector2[num2];
-		vector3_1 = new Vector3[num2];
-		vector4_0 = new Vector4[num2];
-		color32_0 = new Color32[num2];
+		_normals = new Vector3[num2];
+		_tangents = new Vector4[num2];
+		_colors = new Color32[num2];
 		for (int i = 0; i < Count; i++)
 		{
 			Fill(i, array, array2, triangles);
@@ -80,33 +80,33 @@ public class SimpleSparksRenderer : MonoBehaviour
 				num5++;
 			}
 		}
-		if (mesh_0 != null)
+		if (_mesh != null)
 		{
-			UnityEngine.Object.Destroy(mesh_0);
+			UnityEngine.Object.Destroy(_mesh);
 		}
-		bounds_0 = new Bounds(Vector3.zero, Vector3.zero);
-		mesh_0 = new Mesh
+		_bounds = new Bounds(Vector3.zero, Vector3.zero);
+		_mesh = new Mesh
 		{
-			vertices = vector3_0,
+			vertices = _vertices,
 			triangles = triangles,
 			uv = array,
 			uv2 = array2,
 			uv3 = array3,
-			normals = vector3_1,
-			tangents = vector4_0,
-			colors32 = color32_0,
+			normals = _normals,
+			tangents = _tangents,
+			colors32 = _colors,
 			name = "SimpleSparksRenderer _mesh"
 		};
-		GetComponent<MeshFilter>().mesh = mesh_0;
-		renderer_0 = GetComponent<Renderer>();
-		materialPropertyBlock_0 = new MaterialPropertyBlock();
+		GetComponent<MeshFilter>().mesh = _mesh;
+		_renderer = GetComponent<Renderer>();
+		_materialPropertyBlock = new MaterialPropertyBlock();
 	}
 
 	private void OnDestroy()
 	{
-		if (mesh_0 != null)
+		if (_mesh != null)
 		{
-			UnityEngine.Object.Destroy(mesh_0);
+			UnityEngine.Object.Destroy(_mesh);
 		}
 	}
 
@@ -156,25 +156,25 @@ public class SimpleSparksRenderer : MonoBehaviour
 	public void EmitSeg(Vector3 position, Vector3 velocity, float time, float gravity, float drag, float lifeTime, byte emission = byte.MaxValue, byte size = byte.MaxValue, byte turbulence = byte.MaxValue, byte frequency = byte.MaxValue)
 	{
 		int num = Segments + 1 << 1;
-		int i = int_0 * num;
+		int i = _lastPos * num;
 		int num2 = i + num;
 		int num3 = 0;
 		for (; i < num2; i++)
 		{
-			vector3_0[i] = position;
-			vector3_1[i] = velocity;
-			vector4_0[i] = new Vector4(time, lifeTime, gravity, drag);
-			color32_0[i] = new Color32(emission, size, turbulence, frequency);
+			_vertices[i] = position;
+			_normals[i] = velocity;
+			_tangents[i] = new Vector4(time, lifeTime, gravity, drag);
+			_colors[i] = new Color32(emission, size, turbulence, frequency);
 			num3++;
 		}
-		int_0++;
-		if (int_0 >= Count)
+		_lastPos++;
+		if (_lastPos >= Count)
 		{
-			int_0 = 0;
+			_lastPos = 0;
 		}
 		float size2 = (velocity.x + velocity.y + velocity.z) * lifeTime + gravity * lifeTime * lifeTime;
-		ExpandBoundsFast(ref bounds_0, position, size2);
-		bool_0 = true;
+		ExpandBoundsFast(ref _bounds, position, size2);
+		_needToUpdate = true;
 	}
 
 	public static void ExpandBoundsFast(ref Bounds bounds, Vector3 position, float size)
@@ -194,22 +194,22 @@ public class SimpleSparksRenderer : MonoBehaviour
 
 	private void LateUpdate()
 	{
-		if (bool_0)
+		if (_needToUpdate)
 		{
-			mesh_0.vertices = vector3_0;
-			mesh_0.normals = vector3_1;
-			mesh_0.tangents = vector4_0;
-			mesh_0.colors32 = color32_0;
-			mesh_0.bounds = bounds_0;
-			bool_0 = false;
+			_mesh.vertices = _vertices;
+			_mesh.normals = _normals;
+			_mesh.tangents = _tangents;
+			_mesh.colors32 = _colors;
+			_mesh.bounds = _bounds;
+			_needToUpdate = false;
 		}
 	}
 
 	private void Update()
 	{
-		materialPropertyBlock_0.SetFloat(int_1, Time.time);
-		materialPropertyBlock_0.SetFloat(int_2, float_0);
-		renderer_0.SetPropertyBlock(materialPropertyBlock_0);
-		float_0 = Time.time;
+		_materialPropertyBlock.SetFloat(_mainTime, Time.time);
+		_materialPropertyBlock.SetFloat(_lastMainTime, _lastFrameTime);
+		_renderer.SetPropertyBlock(_materialPropertyBlock);
+		_lastFrameTime = Time.time;
 	}
 }

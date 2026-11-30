@@ -42,13 +42,4 @@ public class TracersLight : MonoBehaviour
 	[SerializeField]
 	private float _grenadeSpeedModifier = 0.02f;
 
-	// Token: 0x040040FB RID: 16635
-	private bool bool_0;
-
-	// Token: 0x040040FC RID: 16636
-	private bool bool_1;
-
-	// Token: 0x040040FD RID: 16637
-	private static readonly float float_0;
-
 }

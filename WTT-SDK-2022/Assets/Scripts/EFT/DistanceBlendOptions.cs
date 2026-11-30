@@ -4,7 +4,6 @@ using UnityEngine;
 namespace EFT
 {
 	// Token: 0x02001461 RID: 5217
-	[CreateAssetMenu]
 	public class DistanceBlendOptions : ScriptableObject
 	{
 		public global::CommonAssets.Scripts.Audio.EAudioFadeType FadeType;

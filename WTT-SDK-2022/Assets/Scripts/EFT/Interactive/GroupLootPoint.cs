@@ -16,7 +16,7 @@ namespace EFT.Interactive
 			set
 			{
 				_weight = value;
-				method_0();
+				SetDirty();
 			}
 		}
 
@@ -31,7 +31,7 @@ namespace EFT.Interactive
 			};
 		}
 
-		private void method_0()
+		private void SetDirty()
 		{
 		}
 

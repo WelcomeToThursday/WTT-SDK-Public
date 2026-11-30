@@ -3,7 +3,7 @@ using UnityEngine;
 namespace EFT.Visual
 {
 	[ExecuteInEditMode]
-	public class Flicker : MonoBehaviour
+	public class Flicker : MonoBehaviour, global::IComponent
 	{
 		protected enum ECurveType
 		{

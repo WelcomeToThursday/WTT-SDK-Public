@@ -1,5 +1,5 @@
 [global::System.Serializable]
-public class ShotEffector
+public class ShotEffector : global::EFT.Animations.IEffector
 {
 	public global::FitstPersonAnimations.WeaponAnimation.Effectors.Recoil.RecoilPipelineType RecoilPipeline = global::FitstPersonAnimations.WeaponAnimation.Effectors.Recoil.RecoilPipelineType.New;
 	public global::EFT.Animations.OldRecoilShotEffect OldShotRecoil;

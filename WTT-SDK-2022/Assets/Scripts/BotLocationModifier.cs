@@ -8,22 +8,17 @@ public class BotLocationModifier
     // Token: 0x06001E21 RID: 7713 RVA: 0x00090E04 File Offset: 0x0008F004
     public void Validate()
     {
-        this.method_0(ref this.AccuracySpeed);
-        this.method_0(ref this.Scattering);
-        this.method_0(ref this.GainSight);
-        this.method_0(ref this.MarksmanAccuratyCoef);
-        this.method_0(ref this.VisibleDistance);
-        this.method_0(ref this.DistToSleep);
-        this.method_0(ref this.DistToActivate);
-        if (this.MagnetPower < 0f)
-        {
-            Debug.LogError("Wrong MagnetPower location map modification parameter in taxonomy. fix it manually!");
-            this.MagnetPower = 0f;
-        }
+        this.ValidateVal(ref this.AccuracySpeed);
+        this.ValidateVal(ref this.Scattering);
+        this.ValidateVal(ref this.GainSight);
+        this.ValidateVal(ref this.MarksmanAccuratyCoef);
+        this.ValidateVal(ref this.VisibleDistance);
+        this.ValidateVal(ref this.DistToSleep);
+        this.ValidateVal(ref this.DistToActivate);
     }
 
     // Token: 0x06001E22 RID: 7714 RVA: 0x00090E87 File Offset: 0x0008F087
-    private void method_0(ref float val)
+    private void ValidateVal(ref float val)
     {
         if (val <= 0.001f)
         {
@@ -46,10 +41,6 @@ public class BotLocationModifier
 
     // Token: 0x040017D1 RID: 6097
     public float VisibleDistance = 1f;
-
-    // Token: 0x040017D2 RID: 6098
-	[global::System.NonSerialized]
-    public float MagnetPower = 10f;
 
     // Token: 0x040017D3 RID: 6099
     public float DistToSleep = 240f;

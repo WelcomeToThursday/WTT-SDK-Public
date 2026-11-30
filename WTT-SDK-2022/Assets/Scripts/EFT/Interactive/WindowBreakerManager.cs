@@ -6,32 +6,19 @@ using UnityEngine;
 namespace EFT.Interactive
 {
 
+	[global::ScriptOrder(22000)]
 	public sealed class WindowBreakerManager : MonoBehaviour
 	{
-
-		private const int int_0 = 5000;
-
-		[CompilerGenerated]
-		private static WindowBreakerManager windowBreakerManager_0;
+		public interface IBreakable
+		{
+		}
 
 		[SerializeField]
 		private BrokenWindowPieceTemplate _stuckPiecePrefab;
 
 
 
-		public static WindowBreakerManager Instance
-		{
-			[CompilerGenerated]
-			get
-			{
-				return windowBreakerManager_0;
-			}
-			[CompilerGenerated]
-			private set
-			{
-				windowBreakerManager_0 = value;
-			}
-		}
+		public static WindowBreakerManager Instance { get; private set; }
 
 		
 

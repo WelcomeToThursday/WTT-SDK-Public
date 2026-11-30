@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class BodyDetailTraumaMeshSwap : global::UnityEngine.MonoBehaviour
+	public sealed class BodyDetailTraumaMeshSwap : global::UnityEngine.MonoBehaviour, global::EFT.IDetailTraumaMeshPresenter
 	{
 	}
 }

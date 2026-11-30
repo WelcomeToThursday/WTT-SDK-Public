@@ -6,7 +6,8 @@ using UnityEngine;
 namespace AnimationEventSystem
 {
 	// Token: 0x02000E45 RID: 3653
-	public class AnimationEventsStateBehaviour : StateMachineBehaviour
+	[global::FastAnimatorSystem.StateBehaviorConverterAttribute(typeof(global::AnimationEventSystem.AnimationEventsStateBehaviourConverter))]
+	public class AnimationEventsStateBehaviour : StateMachineBehaviour, global::AnimationEventSystem.IEventBehaviour, global::IStateBehaviour
 	{
 		public AnimationEventsContainer EventsContainer;
 
@@ -21,13 +22,5 @@ namespace AnimationEventSystem
 
 		// Token: 0x0400583B RID: 22587
 		public int EventsListId = -1;
-
-#if UNITY_EDITOR		
-		// The game stores the hash of the state's full path
-		private void OnValidate()
-		{
-			FullNameHash = Animator.StringToHash(FullName);
-		}
-#endif
     }
 }

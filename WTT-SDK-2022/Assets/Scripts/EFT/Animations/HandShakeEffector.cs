@@ -1,7 +1,7 @@
 namespace EFT.Animations
 {
 	[global::System.Serializable]
-	public class HandShakeEffector
+	public class HandShakeEffector : global::EFT.Animations.IEffector
 	{
 		public bool IsAiming;
 		[global::UnityEngine.SerializeField]

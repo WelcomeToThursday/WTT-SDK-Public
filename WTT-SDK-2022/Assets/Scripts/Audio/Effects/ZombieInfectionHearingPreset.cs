@@ -1,7 +1,7 @@
 namespace Audio.Effects
 {
 	[global::System.Serializable]
-	public class ZombieInfectionHearingPreset : global::Audio.Effects.HearingPreset
+	public sealed class ZombieInfectionHearingPreset : global::Audio.Effects.HearingPreset
 	{
 		[global::UnityEngine.TooltipAttribute("Played once when the infection starts accumulating.")]
 		[global::UnityEngine.SerializeField]

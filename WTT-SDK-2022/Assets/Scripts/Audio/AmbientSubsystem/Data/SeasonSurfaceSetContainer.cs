@@ -9,8 +9,6 @@ namespace Audio.AmbientSubsystem.Data
 		[global::System.Serializable]
 		public class SeasonMovementSounds : global::SerializableEnumDictionary<global::ESeasonStatus, global::EFT.SurfaceSet>
 		{
-			[global::System.NonSerialized]
-			private global::System.Collections.Generic.List<string> _keys;
 		}
 	}
 }

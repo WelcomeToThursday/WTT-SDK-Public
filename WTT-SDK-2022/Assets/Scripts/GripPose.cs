@@ -2,10 +2,9 @@
 using EFT.Interactive;
 using UnityEngine;
 
-public class GripPose : MonoBehaviour
+public class GripPose : MonoBehaviour, global::IWeaponGripPose
 {
-	[ContextMenu("Optionally cache values and !!DESTROY!! skeleton")]
-	public void CacheAndDestroy()
+	public virtual void CacheAndDestroy()
 	{
 		FingerTransforms = transform.GetComponentsInChildren<Transform>();
 		Fingers = FingerTransforms.Select(x => x.localRotation).ToArray();
@@ -24,6 +23,7 @@ public class GripPose : MonoBehaviour
 		FingerTransforms = null;
 	}
 
+	[global::EnumBitMaskAttribute(typeof(global::EFT.Interactive.EDoorState))]
 	public EDoorState DoorState = EDoorState.Locked | EDoorState.Shut | EDoorState.Open;
 	public EHand Hand;
 	public EGripType GripType;

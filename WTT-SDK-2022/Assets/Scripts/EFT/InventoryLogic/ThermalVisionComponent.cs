@@ -4,8 +4,12 @@ using System.Runtime.CompilerServices;
 namespace EFT.InventoryLogic
 {
 	// Token: 0x02001E18 RID: 7704
-	public class ThermalVisionComponent : global::EFT.InventoryLogic.ItemComponent
+	public class ThermalVisionComponent : global::EFT.InventoryLogic.ItemComponent, global::EFT.InventoryLogic.ITogglableComponentContainer<global::EFT.InventoryLogic.TogglableComponent>, global::EFT.InventoryLogic.ITogglableComponentContainer, global::EFT.InventoryLogic.IItemComponent
 	{
+		public ThermalVisionComponent(global::EFT.InventoryLogic.Item item, global::EFT.InventoryLogic.IThermalVisionComponentTemplate template, global::EFT.InventoryLogic.TogglableComponent togglable) : base(item)
+		{
+		}
+
 		// Token: 0x02001E19 RID: 7705
 		public enum SelectablePalette
 		{

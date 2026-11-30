@@ -6,7 +6,7 @@ namespace AnimationEventSystem
 {
 	// Token: 0x02000E39 RID: 3641
 	[Serializable]
-	public class AnimationEventsContainer 
+	public class AnimationEventsContainer : global::System.ICloneable 
 	{
 		public enum EUpdateType
 		{
@@ -16,6 +16,11 @@ namespace AnimationEventSystem
 			OnUpdate,
 			// Token: 0x04005820 RID: 22560
 			OnExit
+		}
+
+		public object Clone()
+		{
+			return default;
 		}
 	}
 }

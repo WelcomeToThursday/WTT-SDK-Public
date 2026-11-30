@@ -4,7 +4,8 @@ using EFT;
 using EFT.Interactive;
 using UnityEngine;
 
-public abstract class DisablerCullingObjectBase : global::UpdateInEditorSystemComponent<global::DisablerCullingObjectBase>
+[global::ScriptOrder(21000)]
+public abstract class DisablerCullingObjectBase : global::UpdateInEditorSystemComponent<global::DisablerCullingObjectBase>, global::IPreProcessHandler
 {
 
 	// Token: 0x04004363 RID: 17251

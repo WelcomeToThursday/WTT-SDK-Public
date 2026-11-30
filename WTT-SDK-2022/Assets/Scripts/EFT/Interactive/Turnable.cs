@@ -6,7 +6,7 @@ using UnityEngine;
 namespace EFT.Interactive
 {
 	// Token: 0x02002247 RID: 8775
-	public abstract class Turnable : MonoBehaviour
+	public abstract class Turnable : MonoBehaviour, global::EFT.Interactive.IMapEditable
 	{
 		// Token: 0x0400AE03 RID: 44547
 		public string Id;

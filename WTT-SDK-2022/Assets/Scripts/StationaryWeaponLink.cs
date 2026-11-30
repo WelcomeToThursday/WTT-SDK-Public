@@ -7,7 +7,7 @@ using EFT.InventoryLogic;
 using UnityEngine;
 
 // Token: 0x02000201 RID: 513
-public class StationaryWeaponLink : MonoBehaviour
+public class StationaryWeaponLink : MonoBehaviour, global::IAICorePointLink
 {
 	// Token: 0x04000ACA RID: 2762
 	public StationaryWeapon Weapon;

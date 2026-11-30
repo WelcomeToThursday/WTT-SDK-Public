@@ -22,8 +22,6 @@ public class SonicBulletSoundPlayer : BulletSoundPlayer
 		public AudioClip Clip;
 	}
 
-	private readonly float float_0 = 340.29f;
-
 	[SerializeField]
 	private List<SonicAudio> _sources;
 

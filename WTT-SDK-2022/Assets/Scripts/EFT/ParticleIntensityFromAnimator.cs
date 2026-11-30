@@ -19,30 +19,30 @@ namespace EFT
 		[SerializeField]
 		private Vector2 _minMaxEmissionValue;
 
-		private float float_0;
+		private float _currentParamValue;
 
-		private Vector2 vector2_0;
+		private Vector2 _convertedminMaxParamValues;
 
-		private Vector2 vector2_1;
+		private Vector2 _convertedminMaxEmissionValue;
 
-		private float float_1;
+		private float _paramDiff;
 
-		private float float_2;
+		private float _emissionDif;
 
 		private void Awake()
 		{
-			float_1 = _minMaxParamValues.x;
-			float_2 = _minMaxEmissionValue.x;
-			vector2_0 = new Vector2(0f, _minMaxParamValues.y - _minMaxParamValues.x);
-			vector2_1 = new Vector2(0f, _minMaxEmissionValue.y - _minMaxEmissionValue.x);
+			_paramDiff = _minMaxParamValues.x;
+			_emissionDif = _minMaxEmissionValue.x;
+			_convertedminMaxParamValues = new Vector2(0f, _minMaxParamValues.y - _minMaxParamValues.x);
+			_convertedminMaxEmissionValue = new Vector2(0f, _minMaxEmissionValue.y - _minMaxEmissionValue.x);
 		}
 
 		private void Update()
 		{
 			if (_animator.enabled)
 			{
-				float_0 = _animator.GetFloat(_animatorParam);
-				if (float_0 <= _minMaxParamValues.x)
+				_currentParamValue = _animator.GetFloat(_animatorParam);
+				if (_currentParamValue <= _minMaxParamValues.x)
 				{
 					_targetParticle.Stop(withChildren: true);
 				}

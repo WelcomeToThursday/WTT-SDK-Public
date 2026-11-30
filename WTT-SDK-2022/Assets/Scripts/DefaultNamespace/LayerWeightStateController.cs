@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace DefaultNamespace
 {	
-	public class LayerWeightStateController : StateMachineBehaviour
+	[global::FastAnimatorSystem.IgnoreInFastAnimationSystemAttribute]
+	public class LayerWeightStateController : StateMachineBehaviour, global::IStateBehaviour
 	{
 		public int TargetLayerIndex = 1;
 

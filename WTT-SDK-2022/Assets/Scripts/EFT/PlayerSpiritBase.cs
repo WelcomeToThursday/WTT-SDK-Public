@@ -5,15 +5,16 @@ namespace EFT
 	{
 		public global::UnityEngine.Animator BodyAnimator;
 		[global::UnityEngine.SerializeField]
-		private global::UnityEngine.Transform _bodyTransform;
+		protected global::UnityEngine.Transform _bodyTransform;
 		[global::UnityEngine.SerializeField]
-		private global::UnityEngine.Transform _animatedTransform;
+		protected global::UnityEngine.Transform _animatedTransform;
 		[global::UnityEngine.SerializeField]
-		private global::AnimationSystem.RootMotionTable.RootMotionBlendTable RootMotionTable;
+		protected global::AnimationSystem.RootMotionTable.RootMotionBlendTable RootMotionTable;
 		public global::UnityEngine.Vector2 LookRotation;
 		public global::UnityEngine.Vector2 PreviousLookRotation;
 		[global::UnityEngine.SerializeField]
-		private global::CharacterControllerSpawner _characterControllerSpawner;
+		protected global::CharacterControllerSpawner _characterControllerSpawner;
+		[global::UnityEngine.SerializeField]
 		public global::PlayerSpiritAura PlayerSpiritAura;
 		public global::UnityEngine.AI.NavMeshAgent NavMeshAgent;
 		public global::EFT.PlayerSpiritBones Bones;

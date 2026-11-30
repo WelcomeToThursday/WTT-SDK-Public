@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class TripwireVisualPlacer : global::UnityEngine.MonoBehaviour
+	public sealed class TripwireVisualPlacer : global::UnityEngine.MonoBehaviour
 	{
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.GameObject _firstTripwire;

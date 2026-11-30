@@ -23,7 +23,7 @@ public class PointWithLookSides : MonoBehaviour
             Gizmos.color = new Color(0f, 1f, 0f, 0.9f);
             Vector3 vector = base.transform.position + a * 2f;
             Gizmos.DrawLine(base.transform.position, vector);
-            GClass773.DrawCube(vector, base.transform.rotation, Vector3.one * 0.2f);
+            GizmoUtils.DrawCube(vector, base.transform.rotation, Vector3.one * 0.2f);
         }
     }
 

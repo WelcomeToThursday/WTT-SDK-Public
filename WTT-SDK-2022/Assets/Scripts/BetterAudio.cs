@@ -16,8 +16,6 @@ using UnityEngine.Audio;
 public sealed class BetterAudio : global::MonoBehaviourSingleton<global::BetterAudio>
 {
 
-	public const float TRANSITION_TIME = 0.25f;
-
 	// Token: 0x04002CC0 RID: 11456
 	public const float SOUND_SPEED = 340f;
 

@@ -5,7 +5,7 @@ namespace EFT.Weather
 {
 	// Token: 0x02001634 RID: 5684
 	[Serializable]
-	public class WeatherDebug
+	public class WeatherDebug : global::EFT.Weather.IWeatherCurve, global::EFT.Weather.IWeatherDebug
 	{
 		// Token: 0x04007DFF RID: 32255
 		[SerializeField]
@@ -44,21 +44,6 @@ namespace EFT.Weather
 		// Token: 0x04007E03 RID: 32259
 		public Vector2 TopWindDirection;
 
-		// Token: 0x04007E05 RID: 32261
-		[global::System.NonSerialized]
-		[Range(0f, 1f)]
-		public float Fog;
-
-		// Token: 0x04007E06 RID: 32262
-		[global::System.NonSerialized]
-		[Range(0f, 1f)]
-		public float Rain;
-
-		// Token: 0x04007E07 RID: 32263
-		[global::System.NonSerialized]
-		[Range(0f, 1f)]
-		public float LightningThunderProbability;
-
 		// Token: 0x04007E08 RID: 32264
 		[Range(-50f, 50f)]
 		public float Temperature;
@@ -82,6 +67,62 @@ namespace EFT.Weather
 
 		// Token: 0x04007E0A RID: 32266
 		private static WeatherDebug cachedWeather;
+
+		global::UnityEngine.Vector2 EFT.Weather.IWeatherCurve.Wind
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		global::UnityEngine.Vector2 EFT.Weather.IWeatherCurve.TopWind
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		public float Rain
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.Weather.IWeatherCurve.Cloudiness
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		public float Fog
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.Weather.IWeatherCurve.Temperature
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		public float LightningThunderProbability
+		{
+			get
+			{
+				return default;
+			}
+		}
 
 	}
 }

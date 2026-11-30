@@ -1,6 +1,6 @@
 namespace EFT.PrefabSettings
 {
-	public class FlareCartridgeSettings : global::ThrowableSettings
+	public sealed class FlareCartridgeSettings : global::ThrowableSettings
 	{
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.GameObject _projectileAmmo;

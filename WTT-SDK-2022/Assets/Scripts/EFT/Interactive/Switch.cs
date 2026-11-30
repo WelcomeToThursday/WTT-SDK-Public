@@ -16,7 +16,6 @@ namespace EFT.Interactive
 		private string _specificLogOnUse;
 
 		// Token: 0x0400ADD8 RID: 44504
-		[Header("-------------  Switch -----------")]
 		public bool DontAnimateRotation;
 
 		// Token: 0x0400ADD9 RID: 44505

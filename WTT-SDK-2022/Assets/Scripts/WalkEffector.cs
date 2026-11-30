@@ -1,5 +1,5 @@
 [global::System.Serializable]
-public class WalkEffector
+public class WalkEffector : global::EFT.Animations.IEffector
 {
 	public float StepFrequency = 1f;
 	public float Intensity = 1f;

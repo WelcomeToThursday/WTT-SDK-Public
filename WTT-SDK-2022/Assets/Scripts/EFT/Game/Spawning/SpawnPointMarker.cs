@@ -1,14 +1,9 @@
-﻿using System;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace EFT.Game.Spawning
 {
-	// Token: 0x02001BB9 RID: 7097
 	[ExecuteInEditMode]
-	public sealed class SpawnPointMarker : MonoBehaviour
+	public sealed class SpawnPointMarker : MonoBehaviour, global::EFT.Game.Spawning.ISpawnPointCollider, global::IPositionPoint
 	{
 		public Vector3 Position
 		{
@@ -17,7 +12,7 @@ namespace EFT.Game.Spawning
 				return base.transform.position;
 			}
 		}
-		
+
 		public ISpawnPoint SpawnPoint
 		{
 			get
@@ -26,45 +21,32 @@ namespace EFT.Game.Spawning
 			}
 		}
 
-		private void UpdateSerializedFields()
-		{
-			if (transform.hasChanged)
-			{
-				_spawnPoint.Position = transform.position;
-				_spawnPoint.Rotation = transform.rotation;
-			}
-
-			_spawnPoint.Name = gameObject.name;
-		}
-
 		public void OnDrawGizmos()
 		{
-			UpdateSerializedFields();
-			if (GClass728.SpawnCategoryMask == ESpawnCategoryMask.None)
+			if (BotConfigurationDataStore.SpawnCategoryMask == ESpawnCategoryMask.None)
 			{
 				return;
 			}
-			bool flag = (this._spawnPoint.Categories & GClass728.SpawnCategoryMask) != ESpawnCategoryMask.None;
-			EPlayerSideMask eplayerSideMask = this._spawnPoint.Sides & GClass728.PlayerSideMask;
+			bool flag = (this._spawnPoint.Categories & BotConfigurationDataStore.SpawnCategoryMask) != ESpawnCategoryMask.None;
+			EPlayerSideMask eplayerSideMask = this._spawnPoint.Sides & BotConfigurationDataStore.PlayerSideMask;
 			if (flag && eplayerSideMask != EPlayerSideMask.None)
 			{
-				this.method_0();
+				this.DrawTall();
 			}
 		}
 
-		// Token: 0x0600BF09 RID: 48905 RVA: 0x0032C5B4 File Offset: 0x0032A7B4
 		public void OnDrawGizmosSelected()
 		{
-			if (GClass728.SpawnCategoryMask == ESpawnCategoryMask.None)
+			if (BotConfigurationDataStore.SpawnCategoryMask == ESpawnCategoryMask.None)
 			{
-				this.method_0();
+				this.DrawTall();
 			}
 			RaycastHit raycastHit;
 			if (Physics.Raycast(base.transform.position, Vector3.down, out raycastHit, 50f))
 			{
 				Gizmos.DrawLine(base.transform.position, raycastHit.point);
 			}
-			this.method_1();
+			this.DrawCollider();
 			Gizmos.matrix = base.transform.localToWorldMatrix;
 			Gizmos.DrawLine(Vector3.zero, Vector3.zero + Vector3.forward * 2f * 0.3f);
 			Gizmos.DrawLine(Vector3.zero + Vector3.forward * 2f * 0.3f, Vector3.zero + (Vector3.forward * 1.5f * 0.3f + Vector3.left * 0.5f * 0.3f));
@@ -85,8 +67,7 @@ namespace EFT.Game.Spawning
 			Gizmos.DrawLine(a4 + b, a4 + b2);
 		}
 
-		// Token: 0x0600BF0A RID: 48906 RVA: 0x0032C878 File Offset: 0x0032AA78
-		private void method_0()
+		private void DrawTall()
 		{
 			if (Application.isPlaying)
 			{
@@ -111,11 +92,10 @@ namespace EFT.Game.Spawning
 			}
 			Gizmos.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);
 			IL_DD:
-			GClass773.DrawCube(base.transform.position + Vector3.up * 120f * 0.5f, base.transform.rotation, new Vector3(1f, 120f, 1f));
+			GizmoUtils.DrawCube(base.transform.position + Vector3.up * 120f * 0.5f, base.transform.rotation, new Vector3(1f, 120f, 1f));
 		}
 
-		// Token: 0x0600BF0B RID: 48907 RVA: 0x0032C9B0 File Offset: 0x0032ABB0
-		private void method_1()
+		private void DrawCollider()
 		{
 			if (!(this._collider == null) && this._collider.enabled)
 			{
@@ -136,20 +116,23 @@ namespace EFT.Game.Spawning
 				return;
 			}
 		}
-		
-		// Token: 0x04008FA9 RID: 36777
+
 		public Color Color = global::UnityEngine.Color.green;
 
-		// Token: 0x04008FAA RID: 36778
 		[SerializeField]
 		private SpawnPoint _spawnPoint;
 
-		// Token: 0x04008FAB RID: 36779
 		[SerializeField]
 		private Collider _collider;
 
-		// Token: 0x04008FAC RID: 36780
-		private string string_0;
+		bool EFT.Game.Spawning.ISpawnPointCollider.Contains(global::UnityEngine.Vector3 point)
+		{
+			return default;
+		}
 
+		public string DebugInfo()
+		{
+			return default;
+		}
 	}
 }

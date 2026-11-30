@@ -1,5 +1,5 @@
 [global::System.Serializable]
-public class TurnAwayEffector
+public class TurnAwayEffector : global::EFT.Animations.IEffector
 {
 	public float OverlapValue;
 	[global::UnityEngine.SerializeField]

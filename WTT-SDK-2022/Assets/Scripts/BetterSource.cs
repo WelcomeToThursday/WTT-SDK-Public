@@ -7,10 +7,8 @@ using UnityEngine;
 using UnityEngine.Audio;
 
 // Token: 0x02000788 RID: 1928
-public abstract class BetterSource : MonoBehaviour
+public abstract class BetterSource : MonoBehaviour, global::Audio.SpatialSystem.ISpatialized, global::Audio.ReverbSubsystem.IReverberated, global::Audio.IAudioEngineResetListener, global::TimeQueue.ITimeQueueItem
 {
-	// Token: 0x04002D48 RID: 11592
-	private const float TOO_CLOSE_FOR_BINAURAL = 1.5f;
 
 
 	public enum EPlayBackState

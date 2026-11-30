@@ -1,7 +1,7 @@
 namespace Audio.Effects
 {
 	[global::System.Serializable]
-	public class TinnitusHearingPreset : global::Audio.Effects.HearingPreset
+	public sealed class TinnitusHearingPreset : global::Audio.Effects.HearingPreset
 	{
 		[global::UnityEngine.TooltipAttribute("Ringing loop played while the effect is active.")]
 		[global::UnityEngine.SerializeField]

@@ -25,10 +25,10 @@ namespace Systems.Effects
 		private global::Systems.Effects.FlareShotEffectAnimator _flareAnimator;
 		[global::UnityEngine.SpaceAttribute(10f)]
 		[global::UnityEngine.SerializeField]
-		private global::EFT.Airdrop.FlarePatronSound _flarePatronSound;
+		protected global::EFT.Airdrop.FlarePatronSound _flarePatronSound;
 
 		[global::System.Serializable]
-		public struct FlareParameters
+		private struct FlareParameters
 		{
 			public global::UnityEngine.Color32 Color;
 			public float LightIntensity;

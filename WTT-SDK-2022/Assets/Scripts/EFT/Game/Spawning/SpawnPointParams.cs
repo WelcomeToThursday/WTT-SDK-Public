@@ -3,6 +3,7 @@
 namespace EFT.Game.Spawning
 {
 	// Token: 0x02001BBD RID: 7101
+	[global::System.Reflection.ObfuscationAttribute(Exclude = true)]
 	public struct SpawnPointParams
 	{
 		// Token: 0x04008FB2 RID: 36786

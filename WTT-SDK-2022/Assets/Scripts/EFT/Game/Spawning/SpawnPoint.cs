@@ -5,7 +5,7 @@ namespace EFT.Game.Spawning
 {
 	// Token: 0x02001BB2 RID: 7090
 	[Serializable]
-	public class SpawnPoint : ISpawnPoint
+	public class SpawnPoint : ISpawnPoint, global::IPositionPoint
 	{
 		// (get) Token: 0x0600BED0 RID: 48848 RVA: 0x0032BB63 File Offset: 0x00329D63
 		public string BotZoneName
@@ -137,16 +137,6 @@ namespace EFT.Game.Spawning
 		// Token: 0x0600BEDF RID: 48863 RVA: 0x0032BC20 File Offset: 0x00329E20
 		public void Dispose()
 		{
-			if (this.BotZone != null)
-			{
-				this.BotZone.CoverPoints = null;
-				this.BotZone.AmbushPoints = null;
-				this.BotZone.BushPoints = null;
-				if (this.BotZone.ZoneManualInfo != null)
-				{
-					this.BotZone.ZoneManualInfo.Points = null;
-				}
-			}
 			this.BotZone = null;
 		}
 		

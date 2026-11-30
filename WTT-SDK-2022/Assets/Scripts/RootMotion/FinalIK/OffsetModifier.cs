@@ -6,6 +6,6 @@ namespace RootMotion.FinalIK
 		public float weight = 1f;
 		[global::UnityEngine.TooltipAttribute("Reference to the FBBIK component")]
 		[global::UnityEngine.SerializeField]
-		private global::RootMotion.FinalIK.FullBodyBipedIK ik;
+		protected global::RootMotion.FinalIK.FullBodyBipedIK ik;
 	}
 }

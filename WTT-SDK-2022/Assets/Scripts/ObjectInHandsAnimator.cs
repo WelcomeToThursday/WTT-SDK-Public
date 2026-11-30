@@ -4,11 +4,9 @@ using EFT;
 using JetBrains.Annotations;
 
 // Token: 0x020005DD RID: 1501
+[global::System.Reflection.ObfuscationAttribute(Exclude = true)]
 public abstract class ObjectInHandsAnimator
 {
-
-	[global::System.NonSerialized]
-	public int LACTIONS_LAYER_INDEX = -1;
 	public enum PlayerState
 	{
 		// Token: 0x040021E4 RID: 8676

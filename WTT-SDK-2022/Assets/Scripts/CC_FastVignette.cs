@@ -20,7 +20,4 @@ public class CC_FastVignette : CC_Base
 
 	// Token: 0x040001B1 RID: 433
 	public bool desaturate;
-
-	// Token: 0x040001B2 RID: 434
-	private static readonly int int_0 = Shader.PropertyToID("_Data");
 }

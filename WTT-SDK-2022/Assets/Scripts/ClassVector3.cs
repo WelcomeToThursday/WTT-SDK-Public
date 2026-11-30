@@ -3,23 +3,13 @@ using UnityEngine;
 
 // Token: 0x02000491 RID: 1169
 [Serializable]
+[global::EFT.BinarySerialization.GenerateBinarySerializationAttribute]
 public sealed class ClassVector3
 {
 	// Token: 0x06001FA5 RID: 8101 RVA: 0x0009A2AE File Offset: 0x000984AE
 	public Vector3 ToUnityVector3()
 	{
 		return new Vector3(this.x, this.y, this.z);
-	}
-
-	// Token: 0x06001FA6 RID: 8102 RVA: 0x0009A2C7 File Offset: 0x000984C7
-	public ClassVector3 Clone()
-	{
-		return new ClassVector3
-		{
-			x = this.x,
-			y = this.y,
-			z = this.z
-		};
 	}
 
 	// Token: 0x06001FA7 RID: 8103 RVA: 0x0009A2F2 File Offset: 0x000984F2

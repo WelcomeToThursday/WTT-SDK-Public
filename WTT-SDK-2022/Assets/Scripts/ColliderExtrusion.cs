@@ -13,19 +13,17 @@ public class ColliderExtrusion : MonoBehaviour
 	[SerializeField]
 	private LayerMask _castMask;
 
-	private const int int_0 = 16;
+	private Collider[] _neighboursColliders = new Collider[16];
 
-	private Collider[] collider_0 = new Collider[16];
+	private int _neighboursCount;
 
-	private int int_1;
+	private float _castRadius;
 
-	private float float_0;
+	private Vector3 _depenetration;
 
-	private Vector3 vector3_0;
+	private WaitForEndOfFrame _waitForEndOfFrame = new WaitForEndOfFrame();
 
-	private WaitForEndOfFrame waitForEndOfFrame_0 = new WaitForEndOfFrame();
-
-	private HashSet<Collider> hashSet_0 = new HashSet<Collider>();
+	private HashSet<int> _ignoredColliders = new HashSet<int>();
 
 	public Collider Collider => _collider;
 
@@ -42,27 +40,27 @@ public class ColliderExtrusion : MonoBehaviour
 		}
 	}
 
-	private void method_0()
+	private void CalculateCastRadius()
 	{
 		Bounds bounds = _collider.bounds;
-		float_0 = Mathf.Max(Mathf.Max(bounds.extents.x, bounds.extents.y), bounds.extents.z) + _castHalo;
+		_castRadius = Mathf.Max(Mathf.Max(bounds.extents.x, bounds.extents.y), bounds.extents.z) + _castHalo;
 	}
 
 	public void AddIgnoredCollider(Collider collider)
 	{
-		hashSet_0.Add(collider);
+		_ignoredColliders.Add(collider.GetHashCode());
 	}
 
 	public void RemoveIgnoredCollider(Collider collider)
 	{
-		hashSet_0.Remove(collider);
+		_ignoredColliders.Remove(collider.GetHashCode());
 	}
 
-	private bool method_1(Collider collider)
+	private bool IsColliderIgnored(Collider collider)
 	{
 		if (!(collider == _collider))
 		{
-			return hashSet_0.Contains(collider);
+			return _ignoredColliders.Contains(collider.GetHashCode());
 		}
 		return true;
 	}
@@ -84,49 +82,49 @@ public class ColliderExtrusion : MonoBehaviour
 		Vector3 vector = position;
 		RefreshNeighbours(vector, Vector3.zero);
 		int num = 0;
-		for (int i = 0; i < int_1; i++)
+		for (int i = 0; i < _neighboursCount; i++)
 		{
-			Collider collider = collider_0[i];
-			if (!method_1(collider))
+			Collider collider = _neighboursColliders[i];
+			if (!IsColliderIgnored(collider))
 			{
 				if (Physics.ComputePenetration(_collider, vector, _collider.transform.rotation, collider, collider.transform.position, collider.transform.rotation, out var direction, out var distance))
 				{
 					vector += direction * (distance + 0.001f);
 					num++;
 				}
-				yield return waitForEndOfFrame_0;
+				yield return _waitForEndOfFrame;
 			}
 		}
 		if (num > 0)
 		{
-			vector3_0 = vector - position;
+			_depenetration = vector - position;
 		}
 		else
 		{
-			vector3_0 = Vector3.zero;
+			_depenetration = Vector3.zero;
 		}
 	}
 
 	public void Calculate(Vector3 position, Quaternion rotation, float depenetrationModification = 0.001f)
 	{
 		RefreshNeighbours(position, Vector3.zero);
-		vector3_0 = CalculateDepenetration(position, rotation, depenetrationModification);
+		_depenetration = CalculateDepenetration(position, rotation, depenetrationModification);
 	}
 
 	public void RefreshNeighbours(Vector3 position, Vector3 motion)
 	{
-		method_0();
+		CalculateCastRadius();
 		Vector3 position2 = position + (_collider.bounds.center - _collider.transform.position) + motion / 2f;
-		int_1 = Physics.OverlapSphereNonAlloc(position2, float_0 + motion.magnitude / 2f, collider_0, _castMask, QueryTriggerInteraction.Ignore);
+		_neighboursCount = Physics.OverlapSphereNonAlloc(position2, _castRadius + motion.magnitude / 2f, _neighboursColliders, _castMask, QueryTriggerInteraction.Ignore);
 	}
 
 	public Vector3 CalculateDepenetration(Vector3 position, Quaternion rotation, float depenetrationModification = 0.001f)
 	{
 		Vector3 zero = Vector3.zero;
-		for (int i = 0; i < int_1; i++)
+		for (int i = 0; i < _neighboursCount; i++)
 		{
-			Collider collider = collider_0[i];
-			if (!method_1(collider) && Physics.ComputePenetration(_collider, position, rotation, collider, collider.transform.position, collider.transform.rotation, out var direction, out var distance))
+			Collider collider = _neighboursColliders[i];
+			if (!IsColliderIgnored(collider) && Physics.ComputePenetration(_collider, position, rotation, collider, collider.transform.position, collider.transform.rotation, out var direction, out var distance))
 			{
 				zero += direction * (distance + depenetrationModification);
 			}
@@ -136,6 +134,6 @@ public class ColliderExtrusion : MonoBehaviour
 
 	public Vector3 GetDepenetration()
 	{
-		return vector3_0;
+		return _depenetration;
 	}
 }

@@ -10,6 +10,7 @@ public class TOD_AmbientParameters
 	public TOD_AmbientType Mode = TOD_AmbientType.Color;
 
 	// Token: 0x040003B2 RID: 946
-	[Tooltip("Refresh interval of the ambient light probe in seconds.")]
+	[global::UnityEngine.TooltipAttribute("Refresh interval of the ambient light probe in seconds.")]
+	[global::TOD_MinAttribute(0f)]
 	public float UpdateInterval = 1f;
 }

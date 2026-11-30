@@ -31,12 +31,12 @@ namespace EFT.EnvironmentEffect
 
 		// Token: 0x0400A9FA RID: 43514
 		[SerializeField]
-		[GAttribute6(0f, 24f, -1f)]
+		[MinMaxVec2Attribute(0f, 24f, -1f)]
 		private Vector2 ShadowInterval1 = new Vector2(5f, 10f);
 
 		// Token: 0x0400A9FB RID: 43515
 		[SerializeField]
-		[GAttribute6(0f, 24f, -1f)]
+		[MinMaxVec2Attribute(0f, 24f, -1f)]
 		private Vector2 ShadowInterval2 = new Vector2(17f, 23f);
 
 		// Token: 0x0400A9FC RID: 43516

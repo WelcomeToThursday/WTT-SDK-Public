@@ -1,7 +1,11 @@
 namespace EFT
 {
-	public class Profile
+	public class Profile : global::EFT.IPlayerProfileDataContainer, global::EFT.IProfileDataContainer, global::EFT.InventoryLogic.IInventoryProfileInfo
 	{
+		public Profile(global::EFT.ProfileDescriptor descriptor)
+		{
+		}
+
 		public string Id;
 
 		public enum ETraderType

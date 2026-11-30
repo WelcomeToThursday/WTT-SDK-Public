@@ -53,9 +53,9 @@ public class NavMeshCutGroup : MonoBehaviour
 	// Token: 0x06001F15 RID: 7957 RVA: 0x00096BA4 File Offset: 0x00094DA4
 	public bool UnCutOldest()
 	{
-		if (this.list_0.Count > 0)
+		if (this._cutted.Count > 0)
 		{
-			NavMeshCutElement element = this.list_0[0];
+			NavMeshCutElement element = this._cutted[0];
 			this.UnCut(element);
 			return true;
 		}
@@ -65,7 +65,7 @@ public class NavMeshCutGroup : MonoBehaviour
 	// Token: 0x06001F16 RID: 7958 RVA: 0x00096BD6 File Offset: 0x00094DD6
 	public void Cut(NavMeshCutElement element)
 	{
-		this.list_0.Add(element);
+		this._cutted.Add(element);
 		element.Obstacle.carving = true;
 		element.SetUncutTime();
 	}
@@ -73,7 +73,7 @@ public class NavMeshCutGroup : MonoBehaviour
 	// Token: 0x06001F17 RID: 7959 RVA: 0x00096BF6 File Offset: 0x00094DF6
 	public void UnCut(NavMeshCutElement element)
 	{
-		this.list_0.Remove(element);
+		this._cutted.Remove(element);
 		element.Obstacle.carving = false;
 	}
 
@@ -81,5 +81,5 @@ public class NavMeshCutGroup : MonoBehaviour
 	public List<NavMeshCutElement> _elements = new List<NavMeshCutElement>();
 
 	// Token: 0x04001B53 RID: 6995
-	private List<NavMeshCutElement> list_0 = new List<NavMeshCutElement>();
+	private List<NavMeshCutElement> _cutted = new List<NavMeshCutElement>();
 }

@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 namespace EFT.Weather
 {
 	[Serializable]
-	public class ToDController
+	public class ToDController : global::EFT.Weather.IToDController
 	{
 
 		[Header("midnight(-1) sunrize/sunset(0) midday(1)")]
@@ -37,7 +37,7 @@ namespace EFT.Weather
 
 		public AnimationCurve Contrast;
 
-		[GAttribute6(0f, 1f, -1f)]
+		[MinMaxVec2Attribute(0f, 1f, -1f)]
 		[Space(16f)]
 		public Vector2 MoonLightMinMax;
 

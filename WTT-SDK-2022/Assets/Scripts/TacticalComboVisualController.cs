@@ -12,16 +12,10 @@ public class TacticalComboVisualController : MonoBehaviour
 
 	public const string LIGHT_BEAM_TRANSFORM_NAME = "mode_";
 
-	private readonly List<Transform> list_0 = new List<Transform>();
-
 	public LightComponent LightMod;
-
-	private Transform transform_0;
 
 	[SerializeField]
 	private float _shadowNearPlaneShift = 0.05f;
-
-	private Light[] light_0;
 
 	private void Awake()
 	{
@@ -29,16 +23,6 @@ public class TacticalComboVisualController : MonoBehaviour
 	}
 
 	public void Init()
-	{
-
-	}
-
-	private void OnEnable()
-	{
-
-	}
-
-	public void UpdateBeams()
 	{
 
 	}

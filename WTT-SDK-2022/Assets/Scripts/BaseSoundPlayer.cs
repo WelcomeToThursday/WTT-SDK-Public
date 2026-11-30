@@ -5,7 +5,8 @@ using EFT;
 using UnityEngine;
 
 // Token: 0x020007D4 RID: 2004
-public class BaseSoundPlayer : MonoBehaviour
+[global::System.Reflection.ObfuscationAttribute(Exclude = true)]
+public class BaseSoundPlayer : MonoBehaviour, global::IEventsConsumer
 {
 	// Token: 0x04002E93 RID: 11923
 	[SerializeField]

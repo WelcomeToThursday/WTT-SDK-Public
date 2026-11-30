@@ -7,29 +7,23 @@ using UnityEngine.Serialization;
 public class SingleFlareController : MonoBehaviour
 {
 	// Token: 0x0600489F RID: 18591 RVA: 0x0039AAB8 File Offset: 0x00398CB8
-	public void OnEnable()
+	private void OnEnable()
 	{
 	}
 
 	// Token: 0x060048A0 RID: 18592 RVA: 0x001A826E File Offset: 0x001A646E
-	public void OnDisable()
+	private void OnDisable()
 	{
 	}
 
 	// Token: 0x060048A1 RID: 18593 RVA: 0x0039AB0C File Offset: 0x00398D0C
-	public void Update()
+	private void Update()
 	{
-		this.method_0();
-	}
-
-	// Token: 0x060048A2 RID: 18594 RVA: 0x001A828E File Offset: 0x001A648E
-	public static float smethod_0(float value, float inMin, float inMax)
-	{
-		return (value - inMin) / (inMax - inMin);
+		this.GrabCamera();
 	}
 
 	// Token: 0x060048A3 RID: 18595 RVA: 0x001A8297 File Offset: 0x001A6497
-	public void method_0()
+	private void GrabCamera()
 	{
 	}
 

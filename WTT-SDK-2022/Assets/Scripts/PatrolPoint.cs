@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 // Token: 0x02000468 RID: 1128
-public class PatrolPoint : MonoBehaviour
+public class PatrolPoint : MonoBehaviour, global::IPositionPoint, global::IAICorePointLink
 {
 	public Vector3 position
 	{
@@ -25,13 +25,11 @@ public class PatrolPoint : MonoBehaviour
 		}
 	}
 	
-	[ContextMenu("CreateSubPoints")]
-	public void CreateSubPoints()
+	public void CreateSubPoints(PatrolWay way)
 	{
-		PatrolWay way = PatrolWay;
 		int num = 6;
-		this.method_1();
-		List<PatrolPoint> list = this.method_0();
+		this.CheckDeprecatedLookDirections();
+		List<PatrolPoint> list = this.RefreshData();
 		if (this.SubManual)
 		{
 			PointWithLookSides component = base.GetComponent<PointWithLookSides>();
@@ -116,14 +114,14 @@ public class PatrolPoint : MonoBehaviour
 			UnityEngine.Object.DestroyImmediate(patrolPoint.gameObject);
 		}
 		this.subPoints = new List<PatrolPoint>();
-		this.method_2(1.7f * way.CoefSubPoints, 0f);
-		this.method_2(2.5f * way.CoefSubPoints, 0f);
-		this.method_2(3.4f * way.CoefSubPoints, 0f);
+		this.CreatSubs(1.7f * way.CoefSubPoints, 0f);
+		this.CreatSubs(2.5f * way.CoefSubPoints, 0f);
+		this.CreatSubs(3.4f * way.CoefSubPoints, 0f);
 		if (this.subPoints.Count <= num)
 		{
 			Debug.LogWarning("not normal count of sub points at point. Try to fix it automaticly:" + base.gameObject.name);
-			this.method_2(1.7f * way.CoefSubPoints, 1f);
-			this.method_2(2.5f * way.CoefSubPoints, 1f);
+			this.CreatSubs(1.7f * way.CoefSubPoints, 1f);
+			this.CreatSubs(2.5f * way.CoefSubPoints, 1f);
 		}
 		IL_3A5:
 		if (this.subPoints.Count <= num)
@@ -138,7 +136,7 @@ public class PatrolPoint : MonoBehaviour
 		}
 	}
 	
-	private List<PatrolPoint> method_0()
+	private List<PatrolPoint> RefreshData()
 	{
 		this.PointWithLookSides = null;
 		this.ActionData = null;
@@ -206,7 +204,7 @@ public class PatrolPoint : MonoBehaviour
 					Debug.LogError("WRONG DIST " + gameObject2.gameObject.name);
 				}
 				vector.y = 0f;
-				vector = GClass777.NormalizeFastSelf(vector);
+				vector = Utils.NormalizeFastSelf(vector);
 				pointWithLookSides.Directions.Add(vector);
 			}
 			this.PointWithLookSides = pointWithLookSides;
@@ -215,7 +213,7 @@ public class PatrolPoint : MonoBehaviour
 	}
 
 	// Token: 0x06001F46 RID: 8006 RVA: 0x00097DA0 File Offset: 0x00095FA0
-	private void method_1()
+	private void CheckDeprecatedLookDirections()
 	{
 		foreach (LookDirections lookDirections in base.GetComponentsInChildren<LookDirections>())
 		{
@@ -277,13 +275,13 @@ public class PatrolPoint : MonoBehaviour
 		}
 	}
 	
-	private void method_2(float offset, float yOffset = 0f)
+	private void CreatSubs(float offset, float yOffset = 0f)
 	{
-		Vector3 vector = new Vector3(GClass778.Random(-1f, 1f), 0f, GClass778.Random(-1f, 1f));
-		vector = GClass777.NormalizeFastSelf(vector) * offset;
+		Vector3 vector = new Vector3(MyExtensions.Random(-1f, 1f), 0f, MyExtensions.Random(-1f, 1f));
+		vector = Utils.NormalizeFastSelf(vector) * offset;
 		for (int i = 0; i < 4; i++)
 		{
-			vector = GClass777.RotateOnAngUp(vector, GClass778.Random(70f, 110f));
+			vector = Utils.RotateOnAngUp(vector, MyExtensions.Random(70f, 110f));
 			NavMeshHit navMeshHit = default(NavMeshHit);
 			Vector3 vector2 = this.position + vector;
 			if (NavMesh.SamplePosition(vector2, out navMeshHit, 0.3f + yOffset, -1))
@@ -302,16 +300,16 @@ public class PatrolPoint : MonoBehaviour
 		}
 	}
 	
-	private void method_3()
+	private void DrawSelf()
 	{
 		Gizmos.color = new Color(0f, 1f, 1f, 0.9f);
-		GClass773.DrawCube(base.transform.position, base.transform.rotation, new Vector3(1f, 4f, 1f) * 0.2f);
+		GizmoUtils.DrawCube(base.transform.position, base.transform.rotation, new Vector3(1f, 4f, 1f) * 0.2f);
 	}
 
 	// Token: 0x06001F49 RID: 8009 RVA: 0x0009814C File Offset: 0x0009634C
-	private void method_4()
+	private void ShowSubPoints()
 	{
-		if (GClass728.NoDrawSatelites)
+		if (BotConfigurationDataStore.NoDrawSatelites)
 		{
 			return;
 		}
@@ -322,39 +320,39 @@ public class PatrolPoint : MonoBehaviour
 			{
 				if (patrolPoint != null)
 				{
-					GClass773.DrawCube(patrolPoint.transform.position, base.transform.rotation, new Vector3(1f, 4f, 1f) * 0.14f);
+					GizmoUtils.DrawCube(patrolPoint.transform.position, base.transform.rotation, new Vector3(1f, 4f, 1f) * 0.14f);
 				}
 			}
 		}
 	}
 
 	// Token: 0x06001F4A RID: 8010 RVA: 0x0009820C File Offset: 0x0009640C
-	private void OnDrawGizmos()
+	protected virtual void OnDrawGizmos()
 	{
-		if (GClass728.AlwaysDrawPatrolPoints)
+		if (BotConfigurationDataStore.AlwaysDrawPatrolPoints)
 		{
-			this.method_6();
+			this.InnerDraw();
 		}
 	}
 
 	// Token: 0x06001F4B RID: 8011 RVA: 0x0009821B File Offset: 0x0009641B
 	private void OnDrawGizmosSelected()
 	{
-		if (!GClass728.AlwaysDrawPatrolPoints)
+		if (!BotConfigurationDataStore.AlwaysDrawPatrolPoints)
 		{
-			this.method_6();
+			this.InnerDraw();
 		}
 	}
 
 	// Token: 0x06001F4D RID: 8013 RVA: 0x000982B4 File Offset: 0x000964B4
-	private void method_6()
+	private void InnerDraw()
 	{
 		if (this.ActionData != null)
 		{
 			this.ActionData.DrawGizmos();
 		}
-		this.method_3();
-		this.method_4();
+		this.DrawSelf();
+		this.ShowSubPoints();
 		RaycastHit raycastHit;
 		if (Physics.Raycast(base.transform.position, Vector3.down, out raycastHit, 50f))
 		{
@@ -389,5 +387,6 @@ public class PatrolPoint : MonoBehaviour
 	public bool SubManual;
 
 	// Token: 0x04001B78 RID: 7032
-	public List<PatrolPoint> subPoints;
+	[global::UnityEngine.SerializeField]
+	private List<PatrolPoint> subPoints;
 }

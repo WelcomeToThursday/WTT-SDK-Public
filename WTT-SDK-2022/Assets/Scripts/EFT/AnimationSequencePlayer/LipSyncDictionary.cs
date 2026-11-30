@@ -1,6 +1,6 @@
 namespace EFT.AnimationSequencePlayer
 {
-	public class LipSyncDictionary : global::EFT.AnimationSequencePlayer.SerializedDictionary<global::EFT.AnimationSequencePlayer.LipSyncElement>
+	public sealed class LipSyncDictionary : global::EFT.AnimationSequencePlayer.SerializedDictionary<global::EFT.AnimationSequencePlayer.LipSyncElement>
 	{
 	}
 }

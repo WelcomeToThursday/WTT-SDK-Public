@@ -1,7 +1,7 @@
 namespace EFT.Animations
 {
 	[global::System.Serializable]
-	public class OldRecoilShotEffect
+	public class OldRecoilShotEffect : global::EFT.Animations.Recoil.IRecoilShotEffect
 	{
 		[global::UnityEngine.TooltipAttribute("Влияние внешних пассивных еффектов смещения, напр Эффект Дыхания")]
 		public bool UseOffset;

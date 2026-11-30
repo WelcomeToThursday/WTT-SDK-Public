@@ -182,6 +182,7 @@ namespace Prism.Utils
 		[SerializeField]
 		public float aoDistanceCutoffStart = 500f;
 
+		[global::UnityEngine.SerializeField]
 		public global::Prism.Utils.SampleCount aoSampleCount = global::Prism.Utils.SampleCount.Medium;
 
 		// Token: 0x04004E12 RID: 19986

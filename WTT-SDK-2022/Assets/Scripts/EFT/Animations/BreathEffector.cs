@@ -1,7 +1,7 @@
 namespace EFT.Animations
 {
 	[global::System.Serializable]
-	public class BreathEffector
+	public class BreathEffector : global::EFT.Animations.IEffector
 	{
 		public bool IsAiming;
 		public float Intensity;

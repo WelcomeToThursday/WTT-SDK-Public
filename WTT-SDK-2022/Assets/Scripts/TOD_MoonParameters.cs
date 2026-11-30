@@ -9,15 +9,18 @@ public class TOD_MoonParameters
 	public global::UnityEngine.Gradient MeshColor;
 
 	// Token: 0x0400039D RID: 925
-	[Tooltip("Size of the moon mesh in degrees.")]
+	[global::UnityEngine.TooltipAttribute("Size of the moon mesh in degrees.")]
+	[global::TOD_MinAttribute(0f)]
 	public float MeshSize = 1f;
 
 	// Token: 0x0400039E RID: 926
-	[Tooltip("Brightness of the moon mesh.")]
+	[global::UnityEngine.TooltipAttribute("Brightness of the moon mesh.")]
+	[global::TOD_MinAttribute(0f)]
 	public float MeshBrightness = 2f;
 
 	// Token: 0x0400039F RID: 927
-	[Tooltip("Contrast of the moon mesh.")]
+	[global::UnityEngine.TooltipAttribute("Contrast of the moon mesh.")]
+	[global::TOD_MinAttribute(0f)]
 	public float MeshContrast = 1f;
 
 	// Token: 0x040003A0 RID: 928
@@ -37,7 +40,8 @@ public class TOD_MoonParameters
 	};
 
 	// Token: 0x040003A1 RID: 929
-	[Tooltip("Size of the moon halo.")]
+	[global::UnityEngine.TooltipAttribute("Size of the moon halo.")]
+	[global::TOD_MinAttribute(0f)]
 	public float HaloSize = 0.1f;
 
 	// Token: 0x040003A2 RID: 930

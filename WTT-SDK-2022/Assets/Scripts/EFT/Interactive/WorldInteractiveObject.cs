@@ -4,7 +4,7 @@ using UnityEngine.AI;
 namespace EFT.Interactive
 {
     // Token: 0x02002249 RID: 8777
-    public class WorldInteractiveObject : InteractableObject
+    public class WorldInteractiveObject : InteractableObject, global::EFT.Interactive.IMapEditable, global::EFT.GameTriggers.ITriggerEntity
     {
         public virtual float CurrentAngle
         {
@@ -97,8 +97,9 @@ namespace EFT.Interactive
     	private global::EFT.Interactive.WorldInteractiveObject.TriggerOnStatePair[] TriggersMap;
 
         // Token: 0x0400AE18 RID: 44568
-        [Header("States that take control of a player")]
-        public EDoorState Snap = EDoorState.Locked | EDoorState.Shut | EDoorState.Open | EDoorState.Interacting;
+    	[global::UnityEngine.HeaderAttribute("States that take control of a player")]
+    	[global::EnumBitMaskAttribute(typeof(global::EFT.Interactive.EDoorState))]
+    	public EDoorState Snap = EDoorState.Locked | EDoorState.Shut | EDoorState.Open | EDoorState.Interacting;
 
         // Token: 0x0400AE19 RID: 44569
     	[global::UnityEngine.SpaceAttribute]
@@ -130,6 +131,7 @@ namespace EFT.Interactive
         // Token: 0x0400AE1E RID: 44574
         public Vector3 viewTarget1;
 
+        [global::ClassStateStorageIgnoreAttribute]
         public DoorHandle LockHandle;
 
         // Token: 0x0400AE20 RID: 44576
@@ -159,12 +161,14 @@ namespace EFT.Interactive
         // Token: 0x0400AE2F RID: 44591
         [SerializeField] protected DoorHandle _handle;
 
+    	[global::UnityEngine.SerializeField]
     	public bool NoInteractionsAllowed;
 
     	[global::UnityEngine.SerializeField]
     	private float _maxAllowedDistance;
 
     	[global::UnityEngine.SerializeField]
+    	[global::ClassStateStorageIgnoreAttribute]
     	private global::EFT.Interactive.WorldInteractiveObject.MBOITRenderer[] _mboitRenderers;
 
     	public global::EInteraction DoorKeyOpenInteraction;
@@ -172,17 +176,20 @@ namespace EFT.Interactive
         [Space(10f)] [Header("Actions")] public bool Operatable = true;
     	[global::UnityEngine.HeaderAttribute("Sound")]
     	[global::UnityEngine.SpaceAttribute]
+    	[global::ClassStateStorageIgnoreAttribute]
     	public AudioClip[] ShutSound;
+        [global::ClassStateStorageIgnoreAttribute]
         public AudioClip[] SqueakSound;
 
+        [global::ClassStateStorageIgnoreAttribute]
         public AudioClip[] OpenSound;
 
     	[global::UnityEngine.SerializeField]
-    	private int _shutSoundRolloff;
+    	protected int _shutSoundRolloff;
     	[global::UnityEngine.SerializeField]
-    	private int _squeakSoundRolloff;
+    	protected int _squeakSoundRolloff;
     	[global::UnityEngine.SerializeField]
-    	private int _openSoundRolloff;
+    	protected int _openSoundRolloff;
     	[global::UnityEngine.SerializeField]
     	private global::UnityEngine.AnimationCurve _spreadSoundCurve;
 
@@ -228,7 +235,7 @@ namespace EFT.Interactive
     	}
 
     	[global::System.Serializable]
-    	public struct TriggerOnStatePair
+    	private struct TriggerOnStatePair
     	{
     		public global::EFT.Interactive.EDoorState State;
     		public string TriggerId;

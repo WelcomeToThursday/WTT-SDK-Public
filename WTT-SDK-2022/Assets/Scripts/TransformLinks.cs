@@ -14,8 +14,6 @@ public class TransformLinks : MonoBehaviour
 	// Token: 0x0400234A RID: 9034
 	public Transform Self;
 
-	public static Func<Transform, bool> func_0;
-
 	[SerializeField]
 	private TransformLinks.CachedTransform[] _cachedTransforms;
 

@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class RocketSettings : global::ThrowableSettings
+	public class RocketSettings : global::ThrowableSettings, global::EFT.IRocketSettings
 	{
 		[global::UnityEngine.SerializeField]
 		private global::UnityEngine.GameObject _ammoObject;

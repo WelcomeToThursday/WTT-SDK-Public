@@ -1,7 +1,7 @@
 namespace AnimationSystem.RootMotionTable
 {
 	[global::UnityEngine.CreateAssetMenuAttribute]
-	public class RootMotionBlendTable : global::UnityEngine.ScriptableObject
+	public class RootMotionBlendTable : global::UnityEngine.ScriptableObject, global::AnimationSystem.RootMotionTable.IBlendParametersKeeper
 	{
 		public global::UnityEngine.TextAsset GeneratedData;
 		public string AnimatorPath;

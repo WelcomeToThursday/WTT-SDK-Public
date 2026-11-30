@@ -25,25 +25,4 @@ public class ParticleSystemAdapter : Emitter
 
 	// Token: 0x04003EBB RID: 16059
 	public Color32 Color;
-
-	// Token: 0x04003EBC RID: 16060
-	private static readonly int int_0;
-
-	// Token: 0x04003EBD RID: 16061
-	private int int_1;
-
-	// Token: 0x04003EBE RID: 16062
-	private float[] float_0;
-
-	// Token: 0x04003EBF RID: 16063
-	private float[] float_1;
-
-	// Token: 0x04003EC0 RID: 16064
-	private float[] float_2;
-
-	// Token: 0x04003EC1 RID: 16065
-	private float[] float_3;
-
-	// Token: 0x04003EC2 RID: 16066
-	private uint[] uint_0;
 }

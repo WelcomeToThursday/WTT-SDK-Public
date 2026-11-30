@@ -1,3 +1,4 @@
+[global::System.Reflection.ObfuscationAttribute(Exclude = true)]
 public enum ESeason : byte
 {
 	Summer = 0,

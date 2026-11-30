@@ -1,4 +1,4 @@
-public class MenuPlayerPoser : global::UnityEngine.MonoBehaviour
+public class MenuPlayerPoser : global::UnityEngine.MonoBehaviour, global::IEventsConsumer
 {
 	public global::RootMotion.FinalIK.LimbIK[] Limbs;
 	public global::PlayerBones PBones;

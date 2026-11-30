@@ -59,60 +59,6 @@ namespace DeferredDecals
 		[SerializeField]
 		private Mesh _cube;
 
-		// Token: 0x0400489C RID: 18588
-		private readonly Dictionary<MaterialType, DeferredDecalRenderer.SingleDecal> dictionary_1;
-
-		// Token: 0x0400489D RID: 18589
-		private int int_0;
-
-		// Token: 0x0400489E RID: 18590
-		private int int_1;
-
-		// Token: 0x0400489F RID: 18591
-		private int int_2;
-
-		// Token: 0x040048A1 RID: 18593
-		private BoundingSphere[] boundingSphere_0;
-
-		// Token: 0x040048A2 RID: 18594
-		private int int_3;
-
-		// Token: 0x040048A3 RID: 18595
-		private List<DynamicDeferredDecalRenderer> list_0;
-
-		// Token: 0x040048A4 RID: 18596
-		private Vector4[] vector4_0;
-
-		// Token: 0x040048A5 RID: 18597
-		private Vector4[] vector4_1;
-
-		// Token: 0x040048A6 RID: 18598
-		private Vector4[] vector4_2;
-
-		// Token: 0x040048A7 RID: 18599
-		private Vector3[] vector3_0;
-
-		// Token: 0x040048A8 RID: 18600
-		private Vector3[] vector3_1;
-
-		// Token: 0x040048A9 RID: 18601
-		private Vector4[] vector4_3;
-
-		// Token: 0x040048AA RID: 18602
-		private Transform transform_0;
-
-		// Token: 0x040048AB RID: 18603
-		private const float float_0 = 0.4f;
-
-		// Token: 0x040048AC RID: 18604
-		private CommandBuffer commandBuffer_0;
-
-		// Token: 0x040048AD RID: 18605
-		private CommandBuffer commandBuffer_1;
-
-		// Token: 0x040048AE RID: 18606
-		private bool bool_0;
-
 		// Token: 0x02000B4C RID: 2892
 		[Serializable]
 		public class SingleDecal
@@ -121,7 +67,7 @@ namespace DeferredDecals
 			public bool RandomizeRotation;
 
 			// Token: 0x040048BB RID: 18619
-			[GAttribute6(0f, 2f, -1f)]
+			[MinMaxVec2Attribute(0f, 2f, -1f)]
 			public Vector2 DecalSize = new global::UnityEngine.Vector2(0.1f, 0.15f);
 
 			// Token: 0x040048BC RID: 18620

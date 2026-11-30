@@ -1,6 +1,6 @@
 namespace EFT.Hideout
 {
-	public class HideoutController : global::Sirenix.OdinInspector.SerializedMonoBehaviour
+	public sealed class HideoutController : global::Sirenix.OdinInspector.SerializedMonoBehaviour, global::EFT.Hideout.IHideoutMonoBehaviour, global::UnityEngine.EventSystems.IEventSystemHandler
 	{
 	}
 }

@@ -10,6 +10,7 @@ public class TOD_FogParameters
 	public TOD_FogType Mode = TOD_FogType.Color;
 
 	// Token: 0x040003B0 RID: 944
-	[Tooltip("Fog color sampling height.\n = 0 fog is atmosphere color at horizon.\n = 1 fog is atmosphere color at zenith.")]
+	[global::UnityEngine.TooltipAttribute("Fog color sampling height.\n = 0 fog is atmosphere color at horizon.\n = 1 fog is atmosphere color at zenith.")]
+	[global::TOD_RangeAttribute(0f, 1f)]
 	public float HeightBias;
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace EFT.PrefabSettings
 {
-  public class TripwireVisual : MonoBehaviour
+  public sealed class TripwireVisual : MonoBehaviour
   {
     [SerializeField]
     private Transform _pivotPosition;

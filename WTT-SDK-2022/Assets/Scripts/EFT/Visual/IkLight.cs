@@ -11,8 +11,9 @@ namespace EFT.Visual
 		[SerializeField]
 		public Light Light;
 
-		private float float_0;
+		private float _prevIntensity;
 
+		[global::UnityEngine.SerializeField]
 		public global::RenderStackStructure.FlaresStructure.FlareLight FlareLight;
 
 
@@ -29,21 +30,21 @@ namespace EFT.Visual
 			if (Light != null)
 			{
 				Light.color = Color.red;
-				float_0 = Light.intensity;
+				_prevIntensity = Light.intensity;
 			}
 		}
 
 		private void OnEnable()
 		{
-			Camera.onPreCull = (Camera.CameraCallback)Delegate.Combine(Camera.onPreCull, new Camera.CameraCallback(method_0));
+			Camera.onPreCull = (Camera.CameraCallback)Delegate.Combine(Camera.onPreCull, new Camera.CameraCallback(OnPreCullLight));
 		}
 
 		private void OnDisable()
 		{
-			Camera.onPreCull = (Camera.CameraCallback)Delegate.Remove(Camera.onPreCull, new Camera.CameraCallback(method_0));
+			Camera.onPreCull = (Camera.CameraCallback)Delegate.Remove(Camera.onPreCull, new Camera.CameraCallback(OnPreCullLight));
 		}
 
-		private void method_0(Camera cam)
+		private void OnPreCullLight(Camera cam)
 		{
 
 		}

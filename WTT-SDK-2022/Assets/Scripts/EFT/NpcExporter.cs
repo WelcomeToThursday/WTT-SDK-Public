@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class NpcExporter : global::UnityEngine.MonoBehaviour
+	public sealed class NpcExporter : global::UnityEngine.MonoBehaviour
 	{
 	}
 }

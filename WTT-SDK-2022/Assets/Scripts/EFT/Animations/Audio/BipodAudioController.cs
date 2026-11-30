@@ -7,10 +7,8 @@ using UnityEngine;
 namespace EFT.Animations.Audio
 {
 	// Token: 0x02002204 RID: 8708
-	public class BipodAudioController : MonoBehaviour
+	public class BipodAudioController : MonoBehaviour, global::Audio.Weapons.IWeaponModAudioController, global::IEventsConsumer
 	{
-		// Token: 0x0400BB4F RID: 47951
-		private const float float_0 = 1f;
 
 		// Token: 0x0400BB50 RID: 47952
 		[SerializeField]

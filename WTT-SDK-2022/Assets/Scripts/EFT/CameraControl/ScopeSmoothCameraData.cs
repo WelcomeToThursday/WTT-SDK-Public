@@ -7,11 +7,9 @@ namespace EFT.CameraControl
 {
 	// Token: 0x02002BCB RID: 11211
 	[RequireComponent(typeof(ScopeZoomHandler))]
-	public class ScopeSmoothCameraData : MonoBehaviour
+	public class ScopeSmoothCameraData : MonoBehaviour, global::EFT.CameraControl.IScopeCameraData, global::EFT.InventoryLogic.IAdjustableOpticData
 	{
 		public ScopeZoomHandler ScopeZoomHandler { get; set; }
-		[CompilerGenerated]
-		private ScopeZoomHandler scopeZoomHandler_0;
 		[Space]
 		public Vector3 MinMaxFieldOfView;
 		public AnimationCurve FieldOfViewCurve;
@@ -26,10 +24,45 @@ namespace EFT.CameraControl
 		public float OpticCullingMaskScale;
 		public bool CameraLodBiasController;
 		public float LodBiasFactor;
-		private bool bool_0;
-		private Vector3 vector3_0;
-		private float float_0;
-		private float float_1;
-		private float float_2;
+
+		bool EFT.InventoryLogic.IAdjustableOpticData.IsAdjustableOptic
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		global::UnityEngine.Vector3 EFT.InventoryLogic.IAdjustableOpticData.MinMaxFov
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.InventoryLogic.IAdjustableOpticData.ZoomSensitivity
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.InventoryLogic.IAdjustableOpticData.AdjustableOpticSensitivity
+		{
+			get
+			{
+				return default;
+			}
+		}
+
+		float EFT.InventoryLogic.IAdjustableOpticData.AdjustableOpticSensitivityMax
+		{
+			get
+			{
+				return default;
+			}
+		}
 	}
 }

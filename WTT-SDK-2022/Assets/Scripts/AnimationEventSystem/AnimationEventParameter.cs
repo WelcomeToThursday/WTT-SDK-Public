@@ -6,7 +6,7 @@ namespace AnimationEventSystem
 {
 	// Token: 0x02000E38 RID: 3640
 	[Serializable]
-	public class AnimationEventParameter
+	public sealed class AnimationEventParameter : global::System.ICloneable, global::AnimationEventSystem.IAnimatorEventParameter
 	{
 
 		// Token: 0x0400580F RID: 22543
@@ -23,5 +23,10 @@ namespace AnimationEventSystem
 
 		// Token: 0x04005813 RID: 22547
 		public EAnimationEventParamType ParamType;
+
+		public object Clone()
+		{
+			return default;
+		}
 	}
 }

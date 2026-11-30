@@ -6,11 +6,13 @@ using UnityEngine;
 public class TOD_StarParameters
 {
 	// Token: 0x040003A3 RID: 931
-	[Tooltip("Tiling of the stars texture.")]
+	[global::UnityEngine.TooltipAttribute("Tiling of the stars texture.")]
+	[global::TOD_MinAttribute(0f)]
 	public float Tiling = 6f;
 
 	// Token: 0x040003A4 RID: 932
-	[Tooltip("Brightness of the stars.")]
+	[global::UnityEngine.TooltipAttribute("Brightness of the stars.")]
+	[global::TOD_MinAttribute(0f)]
 	public float Brightness = 3f;
 
 	// Token: 0x040003A5 RID: 933

@@ -1,6 +1,6 @@
 namespace EFT
 {
-	public class PlayerSpiritBones : global::UnityEngine.MonoBehaviour
+	public class PlayerSpiritBones : global::UnityEngine.MonoBehaviour, global::EFT.MovingPlatforms.MovingPlatform.IPlatformTransportee
 	{
 		public global::System.Collections.Generic.List<global::PlayerBoneType> SimpleBones = new global::System.Collections.Generic.List<global::PlayerBoneType>();
 		[global::UnityEngine.SerializeField]

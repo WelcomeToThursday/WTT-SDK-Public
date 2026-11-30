@@ -4,7 +4,7 @@ using UnityEngine;
 namespace EFT.CameraControl
 {
 	// Token: 0x02002A54 RID: 10836
-	public class ScopeCameraData : MonoBehaviour
+	public class ScopeCameraData : MonoBehaviour, global::EFT.CameraControl.IScopeCameraData
 	{
 		
 		// Token: 0x0400D85E RID: 55390
