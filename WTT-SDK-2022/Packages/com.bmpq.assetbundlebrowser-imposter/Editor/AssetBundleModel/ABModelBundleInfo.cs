@@ -181,6 +181,10 @@ namespace AssetBundleBrowser.AssetBundleModel
         {
             get { return m_Name.shortName; }
         }
+        internal virtual string ChildKey(string name)
+        {
+            return name;
+        }
         internal virtual int nameHashCode
         {
             get { return m_Name.GetHashCode(); }
@@ -225,7 +229,7 @@ namespace AssetBundleBrowser.AssetBundleModel
         {
             if (reverseDepth == 0)
             {
-                if (!m_Parent.HandleChildRename(m_Name.shortName, newName))
+                if (!m_Parent.HandleChildRename(ChildKey(m_Name.shortName), ChildKey(newName)))
                     return false;
             }
             m_Name.PartialNameChange(newName, reverseDepth);
@@ -235,7 +239,7 @@ namespace AssetBundleBrowser.AssetBundleModel
         {
             if(isRootOfDelete)
             {
-                m_Parent.HandleChildRename(m_Name.shortName, string.Empty);
+                m_Parent.HandleChildRename(ChildKey(m_Name.shortName), string.Empty);
             }
         }
         abstract internal void RefreshAssetList();
@@ -772,6 +776,13 @@ namespace AssetBundleBrowser.AssetBundleModel
             m_Name.pathTokens = path.GetRange(0, depth);
         }
 
+        // A variant bundle and a folder may share a name because the bundle's file carries the variant as an extension,
+        // as the client's nightvision.bundle does next to its nightvision folder. Folders get their own key for that
+        internal static string FolderKey(string name)
+        {
+            return name + "/";
+        }
+
         internal BundleInfo GetChild(string name)
         {
             if (name == null)
@@ -936,9 +947,13 @@ namespace AssetBundleBrowser.AssetBundleModel
         {
         }
 
+        internal override string ChildKey(string name)
+        {
+            return FolderKey(name);
+        }
         internal override void AddChild(BundleInfo info)
         {
-            m_Children.Add(info.displayName, info);
+            m_Children.Add(info.ChildKey(info.displayName), info);
         }
         internal override BundleTreeItem CreateTreeView(int depth)
         {
@@ -957,7 +972,7 @@ namespace AssetBundleBrowser.AssetBundleModel
             if (newName == m_Name.bundleName)
                 return;
 
-            if (newParent != null && newParent.GetChild(newName) != null)
+            if (newParent != null && newParent.GetChild(ChildKey(displayName)) != null)
             {
                 Model.LogWarning("An item named '" + newName + "' already exists at this level in hierarchy.  If your desire is to merge bundles, drag one on top of the other.");
                 return;
@@ -970,7 +985,7 @@ namespace AssetBundleBrowser.AssetBundleModel
 
             if (newParent != null)
             {
-                m_Parent.HandleChildRename(m_Name.shortName, string.Empty);
+                m_Parent.HandleChildRename(ChildKey(m_Name.shortName), string.Empty);
                 m_Parent = newParent;
                 m_Parent.AddChild(this);
             }

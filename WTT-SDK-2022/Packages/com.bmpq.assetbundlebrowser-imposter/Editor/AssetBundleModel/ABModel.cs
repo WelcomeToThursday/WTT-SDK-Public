@@ -280,6 +280,8 @@ namespace AssetBundleBrowser.AssetBundleModel
             BundleNameData nameData = new BundleNameData(name);
 
             BundleFolderInfo folder = AddFoldersToBundle(s_RootLevelBundles, nameData);
+            if (folder == null)
+                return null;
             BundleInfo currInfo = AddBundleToFolder(folder, nameData);
 
             return currInfo;
@@ -294,9 +296,18 @@ namespace AssetBundleBrowser.AssetBundleModel
             {
                 if (folder != null)
                 {
-                    currInfo = folder.GetChild(nameData.pathTokens[index]);
+                    currInfo = folder.GetChild(BundleFolderInfo.FolderKey(nameData.pathTokens[index]));
                     if (currInfo == null)
                     {
+                        // A bundle without a variant is a file of the same name as the folder
+                        var sameName = folder.GetChild(nameData.pathTokens[index]) as BundleDataInfo;
+                        if (sameName != null)
+                        {
+                            s_InErrorState = true;
+                            LogFolderAndBundleNameConflict(sameName.m_Name.fullNativeName);
+                            return null;
+                        }
+
                         currInfo = new BundleFolderConcreteInfo(nameData.pathTokens, index + 1, folder);
                         folder.AddChild(currInfo);
                     }
@@ -358,6 +369,13 @@ namespace AssetBundleBrowser.AssetBundleModel
             {
                 if (currInfo == null)
                 {
+                    if (root.GetChild(BundleFolderInfo.FolderKey(nameData.shortName)) != null)
+                    {
+                        s_InErrorState = true;
+                        LogFolderAndBundleNameConflict(nameData.fullNativeName);
+                        return null;
+                    }
+
                     currInfo = new BundleDataInfo(nameData.fullNativeName, root);
                     root.AddChild(currInfo);
                 }
@@ -379,12 +397,12 @@ namespace AssetBundleBrowser.AssetBundleModel
             suggestedName = (suggestedName == null) ? k_NewBundleBaseName : suggestedName;
             string name = suggestedName;
             int index = 1;
-            bool foundExisting = (folder.GetChild(name) != null);
+            bool foundExisting = folder.GetChild(name) != null || folder.GetChild(BundleFolderInfo.FolderKey(name)) != null;
             while (foundExisting)
             {
                 name = suggestedName + index;
                 index++;
-                foundExisting = (folder.GetChild(name) != null);
+                foundExisting = folder.GetChild(name) != null || folder.GetChild(BundleFolderInfo.FolderKey(name)) != null;
             }
             return name;
         }
@@ -421,7 +439,7 @@ namespace AssetBundleBrowser.AssetBundleModel
 
             if (findDot > 0 || findSlash > 0 || findBSlash > 0)
             {
-                item.bundle.parent.HandleChildRename(newName, string.Empty);
+                item.bundle.parent.HandleChildRename(item.bundle.ChildKey(newName), string.Empty);
             }
 
             ExecuteAssetMove();
@@ -488,7 +506,7 @@ namespace AssetBundleBrowser.AssetBundleModel
             {
                 if(currNode is BundleFolderInfo)
                 {
-                    currNode = (currNode as BundleFolderInfo).GetChild(token);
+                    currNode = (currNode as BundleFolderInfo).GetChild(BundleFolderInfo.FolderKey(token));
                     if (currNode == null)
                         return null;
                 }
