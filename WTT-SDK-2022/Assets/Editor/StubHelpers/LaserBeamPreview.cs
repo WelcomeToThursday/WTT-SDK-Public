@@ -66,7 +66,7 @@ public static class LaserBeamPreview
 
     private static void Refresh()
     {
-        foreach (var beam in Object.FindObjectsByType<LaserBeam>(FindObjectsSortMode.None))
+        foreach (var beam in Object.FindObjectsByType<LaserBeam>())
         {
             if (!States.TryGetValue(beam, out var state))
             {
