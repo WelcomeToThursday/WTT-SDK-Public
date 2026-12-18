@@ -8,6 +8,86 @@ using UnityEngine;
 public class HotObject : MonoBehaviour
 {
 
+
+    // The serialized fields below intentionally retain the game's names and types.
+    // Methods and nonserialized caches do not add data to the bundle schema.
+    public const float MinimumWeaponOverheat = 0f;
+    public const float MaximumWeaponOverheat = 200f;
+
+    [NonSerialized] private Renderer heatRenderer;
+    [NonSerialized] private MaterialPropertyBlock heatProperties;
+
+    public static float ConvertHeat2Celsio(float heatTemp)
+    {
+        return 10f * heatTemp / 220f + 30f;
+    }
+
+    public float ConvertCelsioTemp(float celsio)
+    {
+        return 0.6f + (celsio - 30.54f) / 6.5999985f;
+    }
+
+    public void TryInit()
+    {
+        if (!heatRenderer) heatRenderer = GetComponent<Renderer>();
+        if (heatProperties == null) heatProperties = new MaterialPropertyBlock();
+    }
+
+    private void Awake()
+    {
+        SetTemperatureToRenderer();
+    }
+
+    [ContextMenu("SetTemperatureToRenderer")]
+    public void DebugSetTemperatureToRenderer()
+    {
+        SetTemperatureToRenderer();
+    }
+
+    public void SetTemperatureToRenderer()
+    {
+        SetTemperatureToRenderer(TemperatureCelsio, true);
+    }
+
+    public void SetTemperatureToRenderer(float temperatureCelsio, bool force = false)
+    {
+        if (!force && Math.Abs(temperatureCelsio - TemperatureCelsio) < Mathf.Epsilon) return;
+        TryInit();
+        ApplyHeatSettings(heatRenderer, temperatureCelsio, 1f, 1f);
+        TemperatureCelsio = temperatureCelsio;
+    }
+
+    // Used by the SDK preview without altering the saved starting temperature.
+    // The game supplies its own HotObject implementation when loading the bundle.
+    public void ApplyHeatSettings(Renderer destination, float temperatureCelsio,
+        float visibleFactor, float thermalFactor)
+    {
+        if (!destination) return;
+        if (heatProperties == null) heatProperties = new MaterialPropertyBlock();
+        int count = destination.sharedMaterials.Length;
+        Vector3 temperature = Temperature;
+        float multiplier = ConvertCelsioTemp(temperatureCelsio);
+        temperature.x *= multiplier;
+        temperature.z *= multiplier;
+        for (int slot = 0; slot < count; slot++)
+        {
+            if (!IsApplyAllMaterials && (materialsId == null || !materialsId.Contains(slot))) continue;
+            heatProperties.Clear();
+            // Preserve unrelated overrides, including renderer-wide overrides.
+            destination.GetPropertyBlock(heatProperties, slot);
+            if (heatProperties.isEmpty) destination.GetPropertyBlock(heatProperties);
+            heatProperties.SetVector("_Temperature", temperature);
+            heatProperties.SetVector("_Temperature2", temperature);
+            heatProperties.SetVector("_HeatCenter", HeatBounds.center);
+            heatProperties.SetVector("_HeatSize", HeatBounds.size);
+            heatProperties.SetFloat("_HeatTemp", temperatureCelsio);
+            heatProperties.SetFloat("_HeatVisible", VisibleHeatAlpha);
+            heatProperties.SetFloat("_HeatVisibleFactor", visibleFactor);
+            heatProperties.SetFloat("_HeatThermalFactor", thermalFactor);
+            destination.SetPropertyBlock(heatProperties, slot);
+        }
+    }
+
 #if UNITY_EDITOR	
     [ContextMenu("Fill Heat and Haze Bounds")]
     private void FillBounds()

@@ -1,4 +1,8 @@
-Shader "p0/Reflective/Bumped Specular SMap" {
+// Reconstructed from Reflect-BumpSpecSMap ShaderLab and YAML exports.
+// Unity 2022 built-in renderer. Keeps original property names and texture channels.
+// The game passes HotObject.HeatBounds.size directly to the heat ellipsoid denominator.
+Shader "p0/Reflective/Bumped Specular SMap"
+{
 	Properties {
 		[MaterialEnum(Static, 0, Characters, 1, Hands, 2)] _StencilType ("_StencilType", Float) = 0
 		_Color ("Main Color", Color) = (1,1,1,1)
@@ -36,1127 +40,134 @@ Shader "p0/Reflective/Bumped Specular SMap" {
 		_HeatSize ("_HeatSize", Vector) = (0.02,0.04,0.02,1)
 		_HeatTemp ("_HeatTemp", Float) = 0
 	}
-	SubShader {
-		Tags { "RenderType" = "Opaque" }
-		Pass {
-			Name "FORWARD"
-			Tags { "LIGHTMODE" = "FORWARDBASE" "RenderType" = "Opaque" "SHADOWSUPPORT" = "true" }
-			Stencil {
-				WriteMask 3
-				Comp Always
-				Pass Replace
-				Fail Keep
-				ZFail Keep
-			}
-			GpuProgramID 54048
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			
-			#include "UnityCG.cginc"
-			struct v2f
-			{
-				float4 position : SV_POSITION0;
-				float2 texcoord : TEXCOORD0;
-				float4 texcoord1 : TEXCOORD1;
-				float4 texcoord2 : TEXCOORD2;
-				float4 texcoord3 : TEXCOORD3;
-				float3 texcoord4 : TEXCOORD4;
-				float3 texcoord5 : TEXCOORD5;
-				float3 texcoord6 : TEXCOORD6;
-				float4 texcoord8 : TEXCOORD8;
-			};
-			struct fout
-			{
-				float4 sv_target : SV_Target0;
-			};
-			// $Globals ConstantBuffers for Vertex Shader
-			float4 _MainTex_ST;
-			// $Globals ConstantBuffers for Fragment Shader
-			float4 _LightColor0;
-			float4 _SpecColor;
-			float4 _Color;
-			float4 _ReflectColor;
-			float _Specularness;
-			float _Glossness;
-			float _NormalIntensity;
-			float _NormalUVMultiplier;
-			float3 _SpecVals;
-			float3 _DefVals;
-			float _BumpTiling;
-			float3 _Temperature;
-			float _ThermalVisionOn;
-			float _HeatThermalFactor;
-			// Custom ConstantBuffers for Vertex Shader
-			// Custom ConstantBuffers for Fragment Shader
-			// Texture params for Vertex Shader
-			// Texture params for Fragment Shader
-			sampler2D _MainTex;
-			sampler2D _SpecMap;
-			sampler2D _BumpMap;
-			samplerCUBE _Cube;
-			
-			// Keywords: DIRECTIONAL
-			v2f vert(appdata_full v)
-			{
-                v2f o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                tmp0 = v.vertex.yyyy * unity_ObjectToWorld._m01_m11_m21_m31;
-                tmp0 = unity_ObjectToWorld._m00_m10_m20_m30 * v.vertex.xxxx + tmp0;
-                tmp0 = unity_ObjectToWorld._m02_m12_m22_m32 * v.vertex.zzzz + tmp0;
-                tmp1 = tmp0 + unity_ObjectToWorld._m03_m13_m23_m33;
-                tmp0.xyz = unity_ObjectToWorld._m03_m13_m23 * v.vertex.www + tmp0.xyz;
-                tmp2 = tmp1.yyyy * unity_MatrixVP._m01_m11_m21_m31;
-                tmp2 = unity_MatrixVP._m00_m10_m20_m30 * tmp1.xxxx + tmp2;
-                tmp2 = unity_MatrixVP._m02_m12_m22_m32 * tmp1.zzzz + tmp2;
-                o.position = unity_MatrixVP._m03_m13_m23_m33 * tmp1.wwww + tmp2;
-                o.texcoord.xy = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
-                o.texcoord1.w = tmp0.x;
-                tmp1.xyz = v.tangent.yyy * unity_ObjectToWorld._m11_m21_m01;
-                tmp1.xyz = unity_ObjectToWorld._m10_m20_m00 * v.tangent.xxx + tmp1.xyz;
-                tmp1.xyz = unity_ObjectToWorld._m12_m22_m02 * v.tangent.zzz + tmp1.xyz;
-                tmp0.x = dot(tmp1.xyz, tmp1.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp1.xyz = tmp0.xxx * tmp1.xyz;
-                o.texcoord1.x = tmp1.z;
-                tmp2.x = dot(v.normal.xyz, unity_WorldToObject._m00_m10_m20);
-                tmp2.y = dot(v.normal.xyz, unity_WorldToObject._m01_m11_m21);
-                tmp2.z = dot(v.normal.xyz, unity_WorldToObject._m02_m12_m22);
-                tmp0.x = dot(tmp2.xyz, tmp2.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp2 = tmp0.xxxx * tmp2.xyzz;
-                tmp3.xyz = tmp1.xyz * tmp2.wxy;
-                tmp3.xyz = tmp2.ywx * tmp1.yzx + -tmp3.xyz;
-                tmp0.x = v.tangent.w * unity_WorldTransformParams.w;
-                tmp3.xyz = tmp0.xxx * tmp3.xyz;
-                o.texcoord1.y = tmp3.x;
-                o.texcoord1.z = tmp2.x;
-                o.texcoord2.x = tmp1.x;
-                o.texcoord3.x = tmp1.y;
-                o.texcoord2.w = tmp0.y;
-                o.texcoord3.w = tmp0.z;
-                o.texcoord2.y = tmp3.y;
-                o.texcoord3.y = tmp3.z;
-                o.texcoord2.z = tmp2.y;
-                o.texcoord3.z = tmp2.w;
-                o.texcoord4.xyz = v.normal.xyz;
-                o.texcoord5.xyz = v.vertex.xyz;
-                tmp0.x = tmp2.y * tmp2.y;
-                tmp0.x = tmp2.x * tmp2.x + -tmp0.x;
-                tmp1 = tmp2.ywzx * tmp2;
-                tmp2.x = dot(unity_SHBr, tmp1);
-                tmp2.y = dot(unity_SHBg, tmp1);
-                tmp2.z = dot(unity_SHBb, tmp1);
-                o.texcoord6.xyz = unity_SHC.xyz * tmp0.xxx + tmp2.xyz;
-                o.texcoord8 = float4(0.0, 0.0, 0.0, 0.0);
-                return o;
-			}
-			// Keywords: DIRECTIONAL
-			fout frag(v2f inp)
-			{
-                fout o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                float4 tmp4;
-                float4 tmp5;
-                float4 tmp6;
-                float4 tmp7;
-                float4 tmp8;
-                tmp0.y = inp.texcoord1.w;
-                tmp0.z = inp.texcoord2.w;
-                tmp0.w = inp.texcoord3.w;
-                tmp1.xyz = _WorldSpaceCameraPos - tmp0.yzw;
-                tmp0.x = dot(tmp1.xyz, tmp1.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp2.xyz = tmp0.xxx * tmp1.xyz;
-                tmp3.xyz = tmp2.yyy * inp.texcoord2.xyz;
-                tmp3.xyz = inp.texcoord1.xyz * tmp2.xxx + tmp3.xyz;
-                tmp3.xyz = inp.texcoord3.xyz * tmp2.zzz + tmp3.xyz;
-                tmp4 = tex2D(_MainTex, inp.texcoord.xy);
-                tmp5 = tex2D(_SpecMap, inp.texcoord.xy);
-                tmp1.w = tmp5.x * _Specularness;
-                tmp5.xy = inp.texcoord.xy * _BumpTiling.xx;
-                tmp5 = tex2D(_BumpMap, tmp5.xy);
-                tmp5.yzw = tmp5.xyw * _NormalUVMultiplier.xxx;
-                tmp5.x = tmp5.w * tmp5.y;
-                tmp5.xy = tmp5.xz * float2(2.0, 2.0) + float2(-1.0, -1.0);
-                tmp2.w = dot(tmp5.xy, tmp5.xy);
-                tmp2.w = min(tmp2.w, 1.0);
-                tmp2.w = 1.0 - tmp2.w;
-                tmp6.z = sqrt(tmp2.w);
-                tmp4.xyz = tmp4.xyz * _Color.xyz;
-                tmp2.w = tmp4.w * _Glossness;
-                tmp6.xy = tmp5.xy * _NormalIntensity.xx;
-                tmp5.x = dot(inp.texcoord1.xyz, tmp6.xyz);
-                tmp5.y = dot(inp.texcoord2.xyz, tmp6.xyz);
-                tmp5.z = dot(inp.texcoord3.xyz, tmp6.xyz);
-                tmp3.w = dot(-tmp2.xyz, tmp5.xyz);
-                tmp3.w = tmp3.w + tmp3.w;
-                tmp2.xyz = tmp5.xyz * -tmp3.www + -tmp2.xyz;
-                tmp7 = texCUBE(_Cube, tmp2.xyz);
-                tmp2.xyz = tmp4.www * tmp7.xyz;
-                tmp2.xyz = tmp2.xyz * _ReflectColor.xyz;
-                tmp3.w = dot(tmp3.xyz, tmp3.xyz);
-                tmp3.w = rsqrt(tmp3.w);
-                tmp3.xyz = tmp3.www * tmp3.xyz;
-                tmp3.x = dot(tmp3.xyz, tmp6.xyz);
-                tmp3.x = 1.0 - tmp3.x;
-                tmp3.x = tmp3.x * tmp3.x;
-                tmp3.x = tmp3.x * 0.5;
-                tmp3.y = _SpecVals.y * tmp3.x + _SpecVals.x;
-                tmp3.y = tmp3.y * 0.5;
-                tmp3.x = _DefVals.y * tmp3.x + _DefVals.x;
-                tmp3.xzw = tmp3.xxx * tmp4.xyz;
-                tmp2.w = tmp2.w * tmp3.y;
-                tmp4.x = tmp3.x * _Temperature.z;
-                tmp4.y = _ThermalVisionOn > 0.0;
-                tmp4.z = _Temperature.x * _HeatThermalFactor;
-                tmp4.x = max(tmp4.z, tmp4.x);
-                tmp4.x = min(tmp4.x, _Temperature.y);
-                tmp3.xzw = tmp4.yyy ? tmp4.xxx : tmp3.xzw;
-                tmp4.x = unity_ProbeVolumeParams.x == 1.0;
-                if (tmp4.x) {
-                    tmp4.y = unity_ProbeVolumeParams.y == 1.0;
-                    tmp6.xyz = inp.texcoord2.www * unity_ProbeVolumeWorldToObject._m01_m11_m21;
-                    tmp6.xyz = unity_ProbeVolumeWorldToObject._m00_m10_m20 * inp.texcoord1.www + tmp6.xyz;
-                    tmp6.xyz = unity_ProbeVolumeWorldToObject._m02_m12_m22 * inp.texcoord3.www + tmp6.xyz;
-                    tmp6.xyz = tmp6.xyz + unity_ProbeVolumeWorldToObject._m03_m13_m23;
-                    tmp4.yzw = tmp4.yyy ? tmp6.xyz : tmp0.yzw;
-                    tmp4.yzw = tmp4.yzw - unity_ProbeVolumeMin;
-                    tmp6.yzw = tmp4.yzw * unity_ProbeVolumeSizeInv;
-                    tmp4.y = tmp6.y * 0.25 + 0.75;
-                    tmp4.z = unity_ProbeVolumeParams.z * 0.5 + 0.75;
-                    tmp6.x = max(tmp4.z, tmp4.y);
-                    tmp6 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp6.xzw);
-                } else {
-                    tmp6 = float4(1.0, 1.0, 1.0, 1.0);
-                }
-                tmp4.y = saturate(dot(tmp6, unity_OcclusionMaskSelector));
-                tmp4.z = dot(tmp5.xyz, tmp5.xyz);
-                tmp4.z = rsqrt(tmp4.z);
-                tmp5.xyz = tmp4.zzz * tmp5.xyz;
-                tmp4.yzw = tmp4.yyy * _LightColor0.xyz;
-                if (tmp4.x) {
-                    tmp4.x = unity_ProbeVolumeParams.y == 1.0;
-                    tmp6.xyz = inp.texcoord2.www * unity_ProbeVolumeWorldToObject._m01_m11_m21;
-                    tmp6.xyz = unity_ProbeVolumeWorldToObject._m00_m10_m20 * inp.texcoord1.www + tmp6.xyz;
-                    tmp6.xyz = unity_ProbeVolumeWorldToObject._m02_m12_m22 * inp.texcoord3.www + tmp6.xyz;
-                    tmp6.xyz = tmp6.xyz + unity_ProbeVolumeWorldToObject._m03_m13_m23;
-                    tmp0.yzw = tmp4.xxx ? tmp6.xyz : tmp0.yzw;
-                    tmp0.yzw = tmp0.yzw - unity_ProbeVolumeMin;
-                    tmp6.yzw = tmp0.yzw * unity_ProbeVolumeSizeInv;
-                    tmp0.y = tmp6.y * 0.25;
-                    tmp0.z = unity_ProbeVolumeParams.z * 0.5;
-                    tmp0.w = -unity_ProbeVolumeParams.z * 0.5 + 0.25;
-                    tmp0.y = max(tmp0.z, tmp0.y);
-                    tmp6.x = min(tmp0.w, tmp0.y);
-                    tmp7 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp6.xzw);
-                    tmp0.yzw = tmp6.xzw + float3(0.25, 0.0, 0.0);
-                    tmp8 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp0.yzw);
-                    tmp0.yzw = tmp6.xzw + float3(0.5, 0.0, 0.0);
-                    tmp6 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp0.yzw);
-                    tmp5.w = 1.0;
-                    tmp7.x = dot(tmp7, tmp5);
-                    tmp7.y = dot(tmp8, tmp5);
-                    tmp7.z = dot(tmp6, tmp5);
-                } else {
-                    tmp5.w = 1.0;
-                    tmp7.x = dot(unity_SHAr, tmp5);
-                    tmp7.y = dot(unity_SHAg, tmp5);
-                    tmp7.z = dot(unity_SHAb, tmp5);
-                }
-                tmp0.yzw = tmp7.xyz + inp.texcoord6.xyz;
-                tmp0.yzw = max(tmp0.yzw, float3(0.0, 0.0, 0.0));
-                tmp0.yzw = log(tmp0.yzw);
-                tmp0.yzw = tmp0.yzw * float3(0.4166667, 0.4166667, 0.4166667);
-                tmp0.yzw = exp(tmp0.yzw);
-                tmp0.yzw = tmp0.yzw * float3(1.055, 1.055, 1.055) + float3(-0.055, -0.055, -0.055);
-                tmp0.yzw = max(tmp0.yzw, float3(0.0, 0.0, 0.0));
-                tmp1.xyz = tmp1.xyz * tmp0.xxx + _WorldSpaceLightPos0.xyz;
-                tmp0.x = dot(tmp1.xyz, tmp1.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp1.xyz = tmp0.xxx * tmp1.xyz;
-                tmp0.x = dot(tmp5.xyz, _WorldSpaceLightPos0.xyz);
-                tmp0.x = max(tmp0.x, 0.0);
-                tmp1.x = dot(tmp5.xyz, tmp1.xyz);
-                tmp1.x = max(tmp1.x, 0.0);
-                tmp1.y = tmp1.w * 128.0;
-                tmp1.x = log(tmp1.x);
-                tmp1.x = tmp1.x * tmp1.y;
-                tmp1.x = exp(tmp1.x);
-                tmp1.x = tmp2.w * tmp1.x;
-                tmp1.yzw = tmp3.xzw * tmp4.yzw;
-                tmp4.xyz = tmp4.yzw * _SpecColor.xyz;
-                tmp4.xyz = tmp1.xxx * tmp4.xyz;
-                tmp1.xyz = tmp1.yzw * tmp0.xxx + tmp4.xyz;
-                tmp0.xyz = tmp3.xzw * tmp0.yzw + tmp1.xyz;
-                o.sv_target.xyz = tmp2.xyz * tmp3.yyy + tmp0.xyz;
-                o.sv_target.w = 0.0;
-                return o;
-			}
-			ENDCG
-		}
-		Pass {
-			Name "FORWARD"
-			Tags { "LIGHTMODE" = "FORWARDADD" "RenderType" = "Opaque" }
-			Blend One One, One One
-			ZWrite Off
-			Stencil {
-				WriteMask 3
-				Comp Always
-				Pass Replace
-				Fail Keep
-				ZFail Keep
-			}
-			GpuProgramID 113182
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			
-			#include "UnityCG.cginc"
-			struct v2f
-			{
-				float4 position : SV_POSITION0;
-				float2 texcoord : TEXCOORD0;
-				float3 texcoord1 : TEXCOORD1;
-				float3 texcoord2 : TEXCOORD2;
-				float3 texcoord3 : TEXCOORD3;
-				float3 texcoord4 : TEXCOORD4;
-				float3 texcoord5 : TEXCOORD5;
-				float3 texcoord6 : TEXCOORD6;
-				float3 texcoord7 : TEXCOORD7;
-				float4 texcoord8 : TEXCOORD8;
-			};
-			struct fout
-			{
-				float4 sv_target : SV_Target0;
-			};
-			// $Globals ConstantBuffers for Vertex Shader
-			float4x4 unity_WorldToLight;
-			float4 _MainTex_ST;
-			// $Globals ConstantBuffers for Fragment Shader
-			float4 _LightColor0;
-			float4 _SpecColor;
-			float4 _Color;
-			float _Specularness;
-			float _Glossness;
-			float _NormalIntensity;
-			float _NormalUVMultiplier;
-			float3 _SpecVals;
-			float3 _DefVals;
-			float _BumpTiling;
-			float3 _Temperature;
-			float _ThermalVisionOn;
-			float _HeatThermalFactor;
-			// Custom ConstantBuffers for Vertex Shader
-			// Custom ConstantBuffers for Fragment Shader
-			// Texture params for Vertex Shader
-			// Texture params for Fragment Shader
-			sampler2D _MainTex;
-			sampler2D _SpecMap;
-			sampler2D _BumpMap;
-			sampler2D _LightTexture0;
-			
-			// Keywords: POINT
-			v2f vert(appdata_full v)
-			{
-                v2f o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                tmp0 = v.vertex.yyyy * unity_ObjectToWorld._m01_m11_m21_m31;
-                tmp0 = unity_ObjectToWorld._m00_m10_m20_m30 * v.vertex.xxxx + tmp0;
-                tmp0 = unity_ObjectToWorld._m02_m12_m22_m32 * v.vertex.zzzz + tmp0;
-                tmp1 = tmp0 + unity_ObjectToWorld._m03_m13_m23_m33;
-                tmp2 = tmp1.yyyy * unity_MatrixVP._m01_m11_m21_m31;
-                tmp2 = unity_MatrixVP._m00_m10_m20_m30 * tmp1.xxxx + tmp2;
-                tmp2 = unity_MatrixVP._m02_m12_m22_m32 * tmp1.zzzz + tmp2;
-                o.position = unity_MatrixVP._m03_m13_m23_m33 * tmp1.wwww + tmp2;
-                o.texcoord.xy = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
-                tmp1.y = dot(v.normal.xyz, unity_WorldToObject._m00_m10_m20);
-                tmp1.z = dot(v.normal.xyz, unity_WorldToObject._m01_m11_m21);
-                tmp1.x = dot(v.normal.xyz, unity_WorldToObject._m02_m12_m22);
-                tmp1.w = dot(tmp1.xyz, tmp1.xyz);
-                tmp1.w = rsqrt(tmp1.w);
-                tmp1.xyz = tmp1.www * tmp1.xyz;
-                tmp2.xyz = v.tangent.yyy * unity_ObjectToWorld._m11_m21_m01;
-                tmp2.xyz = unity_ObjectToWorld._m10_m20_m00 * v.tangent.xxx + tmp2.xyz;
-                tmp2.xyz = unity_ObjectToWorld._m12_m22_m02 * v.tangent.zzz + tmp2.xyz;
-                tmp1.w = dot(tmp2.xyz, tmp2.xyz);
-                tmp1.w = rsqrt(tmp1.w);
-                tmp2.xyz = tmp1.www * tmp2.xyz;
-                tmp3.xyz = tmp1.xyz * tmp2.xyz;
-                tmp3.xyz = tmp1.zxy * tmp2.yzx + -tmp3.xyz;
-                tmp1.w = v.tangent.w * unity_WorldTransformParams.w;
-                tmp3.xyz = tmp1.www * tmp3.xyz;
-                o.texcoord1.y = tmp3.x;
-                o.texcoord1.x = tmp2.z;
-                o.texcoord1.z = tmp1.y;
-                o.texcoord2.x = tmp2.x;
-                o.texcoord3.x = tmp2.y;
-                o.texcoord2.z = tmp1.z;
-                o.texcoord3.z = tmp1.x;
-                o.texcoord2.y = tmp3.y;
-                o.texcoord3.y = tmp3.z;
-                o.texcoord4.xyz = unity_ObjectToWorld._m03_m13_m23 * v.vertex.www + tmp0.xyz;
-                tmp0 = unity_ObjectToWorld._m03_m13_m23_m33 * v.vertex.wwww + tmp0;
-                o.texcoord5.xyz = v.normal.xyz;
-                o.texcoord6.xyz = v.vertex.xyz;
-                tmp1.xyz = tmp0.yyy * unity_WorldToLight._m01_m11_m21;
-                tmp1.xyz = unity_WorldToLight._m00_m10_m20 * tmp0.xxx + tmp1.xyz;
-                tmp0.xyz = unity_WorldToLight._m02_m12_m22 * tmp0.zzz + tmp1.xyz;
-                o.texcoord7.xyz = unity_WorldToLight._m03_m13_m23 * tmp0.www + tmp0.xyz;
-                o.texcoord8 = float4(0.0, 0.0, 0.0, 0.0);
-                return o;
-			}
-			// Keywords: POINT
-			fout frag(v2f inp)
-			{
-                fout o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                float4 tmp4;
-                float4 tmp5;
-                float4 tmp6;
-                tmp0.xyz = _WorldSpaceLightPos0.xyz - inp.texcoord4.xyz;
-                tmp0.w = dot(tmp0.xyz, tmp0.xyz);
-                tmp0.w = rsqrt(tmp0.w);
-                tmp1.xyz = tmp0.www * tmp0.xyz;
-                tmp2.xyz = _WorldSpaceCameraPos - inp.texcoord4.xyz;
-                tmp1.w = dot(tmp2.xyz, tmp2.xyz);
-                tmp1.w = rsqrt(tmp1.w);
-                tmp2.xyz = tmp1.www * tmp2.xyz;
-                tmp3.xyz = tmp2.yyy * inp.texcoord2.xyz;
-                tmp3.xyz = inp.texcoord1.xyz * tmp2.xxx + tmp3.xyz;
-                tmp3.xyz = inp.texcoord3.xyz * tmp2.zzz + tmp3.xyz;
-                tmp4 = tex2D(_MainTex, inp.texcoord.xy);
-                tmp5 = tex2D(_SpecMap, inp.texcoord.xy);
-                tmp1.w = tmp5.x * _Specularness;
-                tmp5.xy = inp.texcoord.xy * _BumpTiling.xx;
-                tmp5 = tex2D(_BumpMap, tmp5.xy);
-                tmp5.yzw = tmp5.xyw * _NormalUVMultiplier.xxx;
-                tmp5.x = tmp5.w * tmp5.y;
-                tmp5.xy = tmp5.xz * float2(2.0, 2.0) + float2(-1.0, -1.0);
-                tmp2.w = dot(tmp5.xy, tmp5.xy);
-                tmp2.w = min(tmp2.w, 1.0);
-                tmp2.w = 1.0 - tmp2.w;
-                tmp6.z = sqrt(tmp2.w);
-                tmp4.xyz = tmp4.xyz * _Color.xyz;
-                tmp2.w = tmp4.w * _Glossness;
-                tmp6.xy = tmp5.xy * _NormalIntensity.xx;
-                tmp3.w = dot(tmp3.xyz, tmp3.xyz);
-                tmp3.w = rsqrt(tmp3.w);
-                tmp3.xyz = tmp3.www * tmp3.xyz;
-                tmp3.x = dot(tmp3.xyz, tmp6.xyz);
-                tmp3.x = 1.0 - tmp3.x;
-                tmp3.x = tmp3.x * tmp3.x;
-                tmp3.x = tmp3.x * 0.5;
-                tmp3.y = _SpecVals.y * tmp3.x + _SpecVals.x;
-                tmp3.y = tmp3.y * 0.5;
-                tmp3.x = _DefVals.y * tmp3.x + _DefVals.x;
-                tmp3.xzw = tmp3.xxx * tmp4.xyz;
-                tmp2.w = tmp2.w * tmp3.y;
-                tmp3.y = tmp3.x * _Temperature.z;
-                tmp4.x = _ThermalVisionOn > 0.0;
-                tmp4.y = _Temperature.x * _HeatThermalFactor;
-                tmp3.y = max(tmp3.y, tmp4.y);
-                tmp3.y = min(tmp3.y, _Temperature.y);
-                tmp3.xyz = tmp4.xxx ? tmp3.yyy : tmp3.xzw;
-                tmp4.xyz = inp.texcoord4.yyy * unity_WorldToLight._m01_m11_m21;
-                tmp4.xyz = unity_WorldToLight._m00_m10_m20 * inp.texcoord4.xxx + tmp4.xyz;
-                tmp4.xyz = unity_WorldToLight._m02_m12_m22 * inp.texcoord4.zzz + tmp4.xyz;
-                tmp4.xyz = tmp4.xyz + unity_WorldToLight._m03_m13_m23;
-                tmp3.w = unity_ProbeVolumeParams.x == 1.0;
-                if (tmp3.w) {
-                    tmp3.w = unity_ProbeVolumeParams.y == 1.0;
-                    tmp5.xyz = inp.texcoord4.yyy * unity_ProbeVolumeWorldToObject._m01_m11_m21;
-                    tmp5.xyz = unity_ProbeVolumeWorldToObject._m00_m10_m20 * inp.texcoord4.xxx + tmp5.xyz;
-                    tmp5.xyz = unity_ProbeVolumeWorldToObject._m02_m12_m22 * inp.texcoord4.zzz + tmp5.xyz;
-                    tmp5.xyz = tmp5.xyz + unity_ProbeVolumeWorldToObject._m03_m13_m23;
-                    tmp5.xyz = tmp3.www ? tmp5.xyz : inp.texcoord4.xyz;
-                    tmp5.xyz = tmp5.xyz - unity_ProbeVolumeMin;
-                    tmp5.yzw = tmp5.xyz * unity_ProbeVolumeSizeInv;
-                    tmp3.w = tmp5.y * 0.25 + 0.75;
-                    tmp4.w = unity_ProbeVolumeParams.z * 0.5 + 0.75;
-                    tmp5.x = max(tmp3.w, tmp4.w);
-                    tmp5 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp5.xzw);
-                } else {
-                    tmp5 = float4(1.0, 1.0, 1.0, 1.0);
-                }
-                tmp3.w = saturate(dot(tmp5, unity_OcclusionMaskSelector));
-                tmp4.x = dot(tmp4.xyz, tmp4.xyz);
-                tmp4 = tex2D(_LightTexture0, tmp4.xx);
-                tmp3.w = tmp3.w * tmp4.x;
-                tmp4.x = dot(inp.texcoord1.xyz, tmp6.xyz);
-                tmp4.y = dot(inp.texcoord2.xyz, tmp6.xyz);
-                tmp4.z = dot(inp.texcoord3.xyz, tmp6.xyz);
-                tmp4.w = dot(tmp4.xyz, tmp4.xyz);
-                tmp4.w = rsqrt(tmp4.w);
-                tmp4.xyz = tmp4.www * tmp4.xyz;
-                tmp5.xyz = tmp3.www * _LightColor0.xyz;
-                tmp0.xyz = tmp0.xyz * tmp0.www + tmp2.xyz;
-                tmp0.w = dot(tmp0.xyz, tmp0.xyz);
-                tmp0.w = rsqrt(tmp0.w);
-                tmp0.xyz = tmp0.www * tmp0.xyz;
-                tmp0.w = dot(tmp4.xyz, tmp1.xyz);
-                tmp0.x = dot(tmp4.xyz, tmp0.xyz);
-                tmp0.xw = max(tmp0.xw, float2(0.0, 0.0));
-                tmp0.y = tmp1.w * 128.0;
-                tmp0.x = log(tmp0.x);
-                tmp0.x = tmp0.x * tmp0.y;
-                tmp0.x = exp(tmp0.x);
-                tmp0.x = tmp2.w * tmp0.x;
-                tmp1.xyz = tmp3.xyz * tmp5.xyz;
-                tmp2.xyz = tmp5.xyz * _SpecColor.xyz;
-                tmp0.xyz = tmp0.xxx * tmp2.xyz;
-                o.sv_target.xyz = tmp1.xyz * tmp0.www + tmp0.xyz;
-                o.sv_target.w = 0.0;
-                return o;
-			}
-			ENDCG
-		}
-		Pass {
-			Name "PREPASS"
-			Tags { "LIGHTMODE" = "PREPASSBASE" "RenderType" = "Opaque" }
-			Stencil {
-				WriteMask 3
-				Comp Always
-				Pass Replace
-				Fail Keep
-				ZFail Keep
-			}
-			GpuProgramID 138554
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			
-			#include "UnityCG.cginc"
-			struct v2f
-			{
-				float4 position : SV_POSITION0;
-				float2 texcoord : TEXCOORD0;
-				float4 texcoord1 : TEXCOORD1;
-				float4 texcoord2 : TEXCOORD2;
-				float4 texcoord3 : TEXCOORD3;
-				float3 texcoord4 : TEXCOORD4;
-				float3 texcoord5 : TEXCOORD5;
-			};
-			struct fout
-			{
-				float4 sv_target : SV_Target0;
-			};
-			// $Globals ConstantBuffers for Vertex Shader
-			float4 _MainTex_ST;
-			// $Globals ConstantBuffers for Fragment Shader
-			float _Specularness;
-			float _NormalIntensity;
-			float _NormalUVMultiplier;
-			float _BumpTiling;
-			// Custom ConstantBuffers for Vertex Shader
-			// Custom ConstantBuffers for Fragment Shader
-			// Texture params for Vertex Shader
-			// Texture params for Fragment Shader
-			sampler2D _SpecMap;
-			sampler2D _BumpMap;
-			
-			// Keywords: 
-			v2f vert(appdata_full v)
-			{
-                v2f o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                tmp0 = v.vertex.yyyy * unity_ObjectToWorld._m01_m11_m21_m31;
-                tmp0 = unity_ObjectToWorld._m00_m10_m20_m30 * v.vertex.xxxx + tmp0;
-                tmp0 = unity_ObjectToWorld._m02_m12_m22_m32 * v.vertex.zzzz + tmp0;
-                tmp1 = tmp0 + unity_ObjectToWorld._m03_m13_m23_m33;
-                tmp0.xyz = unity_ObjectToWorld._m03_m13_m23 * v.vertex.www + tmp0.xyz;
-                tmp2 = tmp1.yyyy * unity_MatrixVP._m01_m11_m21_m31;
-                tmp2 = unity_MatrixVP._m00_m10_m20_m30 * tmp1.xxxx + tmp2;
-                tmp2 = unity_MatrixVP._m02_m12_m22_m32 * tmp1.zzzz + tmp2;
-                o.position = unity_MatrixVP._m03_m13_m23_m33 * tmp1.wwww + tmp2;
-                o.texcoord.xy = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
-                o.texcoord1.w = tmp0.x;
-                tmp1.y = dot(v.normal.xyz, unity_WorldToObject._m00_m10_m20);
-                tmp1.z = dot(v.normal.xyz, unity_WorldToObject._m01_m11_m21);
-                tmp1.x = dot(v.normal.xyz, unity_WorldToObject._m02_m12_m22);
-                tmp0.x = dot(tmp1.xyz, tmp1.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp1.xyz = tmp0.xxx * tmp1.xyz;
-                tmp2.xyz = v.tangent.yyy * unity_ObjectToWorld._m11_m21_m01;
-                tmp2.xyz = unity_ObjectToWorld._m10_m20_m00 * v.tangent.xxx + tmp2.xyz;
-                tmp2.xyz = unity_ObjectToWorld._m12_m22_m02 * v.tangent.zzz + tmp2.xyz;
-                tmp0.x = dot(tmp2.xyz, tmp2.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp2.xyz = tmp0.xxx * tmp2.xyz;
-                tmp3.xyz = tmp1.xyz * tmp2.xyz;
-                tmp3.xyz = tmp1.zxy * tmp2.yzx + -tmp3.xyz;
-                tmp0.x = v.tangent.w * unity_WorldTransformParams.w;
-                tmp3.xyz = tmp0.xxx * tmp3.xyz;
-                o.texcoord1.y = tmp3.x;
-                o.texcoord1.x = tmp2.z;
-                o.texcoord1.z = tmp1.y;
-                o.texcoord2.x = tmp2.x;
-                o.texcoord3.x = tmp2.y;
-                o.texcoord2.z = tmp1.z;
-                o.texcoord3.z = tmp1.x;
-                o.texcoord2.w = tmp0.y;
-                o.texcoord3.w = tmp0.z;
-                o.texcoord2.y = tmp3.y;
-                o.texcoord3.y = tmp3.z;
-                o.texcoord4.xyz = v.normal.xyz;
-                o.texcoord5.xyz = v.vertex.xyz;
-                return o;
-			}
-			// Keywords: 
-			fout frag(v2f inp)
-			{
-                fout o;
-                float4 tmp0;
-                float4 tmp1;
-                tmp0.xy = inp.texcoord.xy * _BumpTiling.xx;
-                tmp0 = tex2D(_BumpMap, tmp0.xy);
-                tmp0.yzw = tmp0.xyw * _NormalUVMultiplier.xxx;
-                tmp0.x = tmp0.w * tmp0.y;
-                tmp0.xy = tmp0.xz * float2(2.0, 2.0) + float2(-1.0, -1.0);
-                tmp0.z = dot(tmp0.xy, tmp0.xy);
-                tmp1.xy = tmp0.xy * _NormalIntensity.xx;
-                tmp0.x = min(tmp0.z, 1.0);
-                tmp0.x = 1.0 - tmp0.x;
-                tmp1.z = sqrt(tmp0.x);
-                tmp0.x = dot(inp.texcoord1.xyz, tmp1.xyz);
-                tmp0.y = dot(inp.texcoord2.xyz, tmp1.xyz);
-                tmp0.z = dot(inp.texcoord3.xyz, tmp1.xyz);
-                tmp0.w = dot(tmp0.xyz, tmp0.xyz);
-                tmp0.w = rsqrt(tmp0.w);
-                tmp0.xyz = tmp0.www * tmp0.xyz;
-                o.sv_target.xyz = tmp0.xyz * float3(0.5, 0.5, 0.5) + float3(0.5, 0.5, 0.5);
-                tmp0 = tex2D(_SpecMap, inp.texcoord.xy);
-                o.sv_target.w = tmp0.x * _Specularness;
-                return o;
-			}
-			ENDCG
-		}
-		Pass {
-			Name "PREPASS"
-			Tags { "LIGHTMODE" = "PREPASSFINAL" "RenderType" = "Opaque" }
-			ZWrite Off
-			Stencil {
-				WriteMask 3
-				Comp Always
-				Pass Replace
-				Fail Keep
-				ZFail Keep
-			}
-			GpuProgramID 238452
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			
-			#include "UnityCG.cginc"
-			struct v2f
-			{
-				float4 position : SV_POSITION0;
-				float2 texcoord : TEXCOORD0;
-				float4 texcoord1 : TEXCOORD1;
-				float4 texcoord2 : TEXCOORD2;
-				float4 texcoord3 : TEXCOORD3;
-				float3 texcoord4 : TEXCOORD4;
-				float3 texcoord5 : TEXCOORD5;
-				float4 texcoord6 : TEXCOORD6;
-				float4 texcoord7 : TEXCOORD7;
-				float3 texcoord8 : TEXCOORD8;
-			};
-			struct fout
-			{
-				float4 sv_target : SV_Target0;
-			};
-			// $Globals ConstantBuffers for Vertex Shader
-			float4 _MainTex_ST;
-			// $Globals ConstantBuffers for Fragment Shader
-			float4 _SpecColor;
-			float4 _Color;
-			float4 _ReflectColor;
-			float _Glossness;
-			float _NormalIntensity;
-			float _NormalUVMultiplier;
-			float3 _SpecVals;
-			float3 _DefVals;
-			float _BumpTiling;
-			float3 _Temperature;
-			float _ThermalVisionOn;
-			float _HeatThermalFactor;
-			// Custom ConstantBuffers for Vertex Shader
-			// Custom ConstantBuffers for Fragment Shader
-			// Texture params for Vertex Shader
-			// Texture params for Fragment Shader
-			sampler2D _MainTex;
-			sampler2D _BumpMap;
-			samplerCUBE _Cube;
-			sampler2D _LightBuffer;
-			
-			// Keywords: 
-			v2f vert(appdata_full v)
-			{
-                v2f o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                float4 tmp4;
-                tmp0 = v.vertex.yyyy * unity_ObjectToWorld._m01_m11_m21_m31;
-                tmp0 = unity_ObjectToWorld._m00_m10_m20_m30 * v.vertex.xxxx + tmp0;
-                tmp0 = unity_ObjectToWorld._m02_m12_m22_m32 * v.vertex.zzzz + tmp0;
-                tmp1 = tmp0 + unity_ObjectToWorld._m03_m13_m23_m33;
-                tmp0.xyz = unity_ObjectToWorld._m03_m13_m23 * v.vertex.www + tmp0.xyz;
-                tmp2 = tmp1.yyyy * unity_MatrixVP._m01_m11_m21_m31;
-                tmp2 = unity_MatrixVP._m00_m10_m20_m30 * tmp1.xxxx + tmp2;
-                tmp2 = unity_MatrixVP._m02_m12_m22_m32 * tmp1.zzzz + tmp2;
-                tmp1 = unity_MatrixVP._m03_m13_m23_m33 * tmp1.wwww + tmp2;
-                o.position = tmp1;
-                o.texcoord.xy = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
-                o.texcoord1.w = tmp0.x;
-                tmp2.xyz = v.tangent.yyy * unity_ObjectToWorld._m11_m21_m01;
-                tmp2.xyz = unity_ObjectToWorld._m10_m20_m00 * v.tangent.xxx + tmp2.xyz;
-                tmp2.xyz = unity_ObjectToWorld._m12_m22_m02 * v.tangent.zzz + tmp2.xyz;
-                tmp0.x = dot(tmp2.xyz, tmp2.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp2.xyz = tmp0.xxx * tmp2.xyz;
-                o.texcoord1.x = tmp2.z;
-                tmp0.x = v.tangent.w * unity_WorldTransformParams.w;
-                tmp3.x = dot(v.normal.xyz, unity_WorldToObject._m00_m10_m20);
-                tmp3.y = dot(v.normal.xyz, unity_WorldToObject._m01_m11_m21);
-                tmp3.z = dot(v.normal.xyz, unity_WorldToObject._m02_m12_m22);
-                tmp0.w = dot(tmp3.xyz, tmp3.xyz);
-                tmp0.w = rsqrt(tmp0.w);
-                tmp3.xyz = tmp0.www * tmp3.xyz;
-                tmp4.xyz = tmp2.xyz * tmp3.zxy;
-                tmp4.xyz = tmp3.yzx * tmp2.yzx + -tmp4.xyz;
-                tmp4.xyz = tmp0.xxx * tmp4.xyz;
-                o.texcoord1.y = tmp4.x;
-                o.texcoord1.z = tmp3.x;
-                o.texcoord2.x = tmp2.x;
-                o.texcoord3.x = tmp2.y;
-                o.texcoord2.w = tmp0.y;
-                o.texcoord3.w = tmp0.z;
-                o.texcoord2.y = tmp4.y;
-                o.texcoord3.y = tmp4.z;
-                o.texcoord2.z = tmp3.y;
-                o.texcoord3.z = tmp3.z;
-                o.texcoord4.xyz = v.normal.xyz;
-                o.texcoord5.xyz = v.vertex.xyz;
-                tmp0.x = tmp1.y * _ProjectionParams.x;
-                tmp0.w = tmp0.x * 0.5;
-                tmp0.xz = tmp1.xw * float2(0.5, 0.5);
-                o.texcoord6.zw = tmp1.zw;
-                o.texcoord6.xy = tmp0.zz + tmp0.xw;
-                o.texcoord7 = float4(0.0, 0.0, 0.0, 0.0);
-                tmp0.x = tmp3.y * tmp3.y;
-                tmp0.x = tmp3.x * tmp3.x + -tmp0.x;
-                tmp1 = tmp3.yzzx * tmp3.xyzz;
-                tmp2.x = dot(unity_SHBr, tmp1);
-                tmp2.y = dot(unity_SHBg, tmp1);
-                tmp2.z = dot(unity_SHBb, tmp1);
-                tmp0.xyz = unity_SHC.xyz * tmp0.xxx + tmp2.xyz;
-                tmp3.w = 1.0;
-                tmp1.x = dot(unity_SHAr, tmp3);
-                tmp1.y = dot(unity_SHAg, tmp3);
-                tmp1.z = dot(unity_SHAb, tmp3);
-                tmp0.xyz = tmp0.xyz + tmp1.xyz;
-                tmp0.xyz = max(tmp0.xyz, float3(0.0, 0.0, 0.0));
-                tmp0.xyz = log(tmp0.xyz);
-                tmp0.xyz = tmp0.xyz * float3(0.4166667, 0.4166667, 0.4166667);
-                tmp0.xyz = exp(tmp0.xyz);
-                tmp0.xyz = tmp0.xyz * float3(1.055, 1.055, 1.055) + float3(-0.055, -0.055, -0.055);
-                o.texcoord8.xyz = max(tmp0.xyz, float3(0.0, 0.0, 0.0));
-                return o;
-			}
-			// Keywords: 
-			fout frag(v2f inp)
-			{
-                fout o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                float4 tmp4;
-                tmp0.x = inp.texcoord1.w;
-                tmp0.y = inp.texcoord2.w;
-                tmp0.z = inp.texcoord3.w;
-                tmp0.xyz = _WorldSpaceCameraPos - tmp0.xyz;
-                tmp0.w = dot(tmp0.xyz, tmp0.xyz);
-                tmp0.w = rsqrt(tmp0.w);
-                tmp0.xyz = tmp0.www * tmp0.xyz;
-                tmp1.xyz = tmp0.yyy * inp.texcoord2.xyz;
-                tmp1.xyz = inp.texcoord1.xyz * tmp0.xxx + tmp1.xyz;
-                tmp1.xyz = inp.texcoord3.xyz * tmp0.zzz + tmp1.xyz;
-                tmp0.w = dot(tmp1.xyz, tmp1.xyz);
-                tmp0.w = rsqrt(tmp0.w);
-                tmp1.xyz = tmp0.www * tmp1.xyz;
-                tmp2.xy = inp.texcoord.xy * _BumpTiling.xx;
-                tmp2 = tex2D(_BumpMap, tmp2.xy);
-                tmp2.yzw = tmp2.xyw * _NormalUVMultiplier.xxx;
-                tmp2.x = tmp2.w * tmp2.y;
-                tmp2.xy = tmp2.xz * float2(2.0, 2.0) + float2(-1.0, -1.0);
-                tmp0.w = dot(tmp2.xy, tmp2.xy);
-                tmp2.xy = tmp2.xy * _NormalIntensity.xx;
-                tmp0.w = min(tmp0.w, 1.0);
-                tmp0.w = 1.0 - tmp0.w;
-                tmp2.z = sqrt(tmp0.w);
-                tmp0.w = dot(tmp1.xyz, tmp2.xyz);
-                tmp0.w = 1.0 - tmp0.w;
-                tmp0.w = tmp0.w * tmp0.w;
-                tmp0.w = tmp0.w * 0.5;
-                tmp1.x = _DefVals.y * tmp0.w + _DefVals.x;
-                tmp0.w = _SpecVals.y * tmp0.w + _SpecVals.x;
-                tmp0.w = tmp0.w * 0.5;
-                tmp3 = tex2D(_MainTex, inp.texcoord.xy);
-                tmp1.yzw = tmp3.xyz * _Color.xyz;
-                tmp1.xyz = tmp1.xxx * tmp1.yzw;
-                tmp1.w = tmp1.x * _Temperature.z;
-                tmp2.w = _Temperature.x * _HeatThermalFactor;
-                tmp1.w = max(tmp1.w, tmp2.w);
-                tmp1.w = min(tmp1.w, _Temperature.y);
-                tmp2.w = _ThermalVisionOn > 0.0;
-                tmp1.xyz = tmp2.www ? tmp1.www : tmp1.xyz;
-                tmp1.w = tmp3.w * _Glossness;
-                tmp1.w = tmp0.w * tmp1.w;
-                tmp3.xy = inp.texcoord6.xy / inp.texcoord6.ww;
-                tmp4 = tex2D(_LightBuffer, tmp3.xy);
-                tmp4 = log(tmp4);
-                tmp1.w = tmp1.w * -tmp4.w;
-                tmp3.xyz = inp.texcoord8.xyz - tmp4.xyz;
-                tmp4.xyz = tmp3.xyz * _SpecColor.xyz;
-                tmp4.xyz = tmp1.www * tmp4.xyz;
-                tmp1.xyz = tmp1.xyz * tmp3.xyz + tmp4.xyz;
-                tmp3.x = dot(inp.texcoord1.xyz, tmp2.xyz);
-                tmp3.y = dot(inp.texcoord2.xyz, tmp2.xyz);
-                tmp3.z = dot(inp.texcoord3.xyz, tmp2.xyz);
-                tmp1.w = dot(-tmp0.xyz, tmp3.xyz);
-                tmp1.w = tmp1.w + tmp1.w;
-                tmp0.xyz = tmp3.xyz * -tmp1.www + -tmp0.xyz;
-                tmp2 = texCUBE(_Cube, tmp0.xyz);
-                tmp0.xyz = tmp3.www * tmp2.xyz;
-                tmp0.xyz = tmp0.xyz * _ReflectColor.xyz;
-                o.sv_target.xyz = tmp0.xyz * tmp0.www + tmp1.xyz;
-                o.sv_target.w = 0.0;
-                return o;
-			}
-			ENDCG
-		}
-		Pass {
-			Name "DEFERRED"
-			Tags { "LIGHTMODE" = "DEFERRED" "RenderType" = "Opaque" }
-			Stencil {
-				WriteMask 3
-				Comp Always
-				Pass Replace
-				Fail Keep
-				ZFail Keep
-			}
-			GpuProgramID 281220
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			
-			#include "UnityCG.cginc"
-			struct v2f
-			{
-				float4 position : SV_POSITION0;
-				float2 texcoord : TEXCOORD0;
-				float4 texcoord1 : TEXCOORD1;
-				float4 texcoord2 : TEXCOORD2;
-				float4 texcoord3 : TEXCOORD3;
-				float3 texcoord4 : TEXCOORD4;
-				float3 texcoord5 : TEXCOORD5;
-				float3 texcoord6 : TEXCOORD6;
-				float4 texcoord7 : TEXCOORD7;
-				float3 texcoord8 : TEXCOORD8;
-			};
-			struct fout
-			{
-				float4 sv_target : SV_Target0;
-				float4 sv_target1 : SV_Target1;
-				float4 sv_target2 : SV_Target2;
-				float4 sv_target3 : SV_Target3;
-			};
-			// $Globals ConstantBuffers for Vertex Shader
-			float4 _MainTex_ST;
-			// $Globals ConstantBuffers for Fragment Shader
-			float4 _SpecColor;
-			float4 _Color;
-			float4 _ReflectColor;
-			float _Specularness;
-			float _Glossness;
-			float _NormalIntensity;
-			float _NormalUVMultiplier;
-			float3 _SpecVals;
-			float3 _DefVals;
-			float _BumpTiling;
-			float3 _Temperature;
-			float _ThermalVisionOn;
-			float _HeatThermalFactor;
-			// Custom ConstantBuffers for Vertex Shader
-			// Custom ConstantBuffers for Fragment Shader
-			// Texture params for Vertex Shader
-			// Texture params for Fragment Shader
-			sampler2D _MainTex;
-			sampler2D _SpecMap;
-			sampler2D _BumpMap;
-			samplerCUBE _Cube;
-			
-			// Keywords: 
-			v2f vert(appdata_full v)
-			{
-                v2f o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                tmp0 = v.vertex.yyyy * unity_ObjectToWorld._m01_m11_m21_m31;
-                tmp0 = unity_ObjectToWorld._m00_m10_m20_m30 * v.vertex.xxxx + tmp0;
-                tmp0 = unity_ObjectToWorld._m02_m12_m22_m32 * v.vertex.zzzz + tmp0;
-                tmp1 = tmp0 + unity_ObjectToWorld._m03_m13_m23_m33;
-                tmp0.xyz = unity_ObjectToWorld._m03_m13_m23 * v.vertex.www + tmp0.xyz;
-                tmp2 = tmp1.yyyy * unity_MatrixVP._m01_m11_m21_m31;
-                tmp2 = unity_MatrixVP._m00_m10_m20_m30 * tmp1.xxxx + tmp2;
-                tmp2 = unity_MatrixVP._m02_m12_m22_m32 * tmp1.zzzz + tmp2;
-                o.position = unity_MatrixVP._m03_m13_m23_m33 * tmp1.wwww + tmp2;
-                o.texcoord.xy = v.texcoord.xy * _MainTex_ST.xy + _MainTex_ST.zw;
-                o.texcoord1.w = tmp0.x;
-                tmp1.xyz = v.tangent.yyy * unity_ObjectToWorld._m01_m11_m21;
-                tmp1.xyz = unity_ObjectToWorld._m00_m10_m20 * v.tangent.xxx + tmp1.xyz;
-                tmp1.xyz = unity_ObjectToWorld._m02_m12_m22 * v.tangent.zzz + tmp1.xyz;
-                tmp0.w = dot(tmp1.xyz, tmp1.xyz);
-                tmp0.w = rsqrt(tmp0.w);
-                tmp1.xyz = tmp0.www * tmp1.xyz;
-                o.texcoord1.x = tmp1.x;
-                tmp0.w = v.tangent.w * unity_WorldTransformParams.w;
-                tmp2.x = dot(v.normal.xyz, unity_WorldToObject._m00_m10_m20);
-                tmp2.y = dot(v.normal.xyz, unity_WorldToObject._m01_m11_m21);
-                tmp2.z = dot(v.normal.xyz, unity_WorldToObject._m02_m12_m22);
-                tmp1.w = dot(tmp2.xyz, tmp2.xyz);
-                tmp1.w = rsqrt(tmp1.w);
-                tmp2 = tmp1.wwww * tmp2.xyzz;
-                tmp3.xyz = tmp1.yzx * tmp2.wxy;
-                tmp3.xyz = tmp2.ywx * tmp1.zxy + -tmp3.xyz;
-                tmp3.xyz = tmp0.www * tmp3.xyz;
-                o.texcoord1.y = tmp3.x;
-                o.texcoord1.z = tmp2.x;
-                o.texcoord2.x = tmp1.y;
-                o.texcoord2.w = tmp0.y;
-                o.texcoord2.y = tmp3.y;
-                o.texcoord2.z = tmp2.y;
-                o.texcoord3.x = tmp1.z;
-                o.texcoord3.w = tmp0.z;
-                tmp0.xyz = _WorldSpaceCameraPos - tmp0.xyz;
-                o.texcoord3.y = tmp3.z;
-                o.texcoord6.y = dot(tmp0.xyz, tmp3.xyz);
-                o.texcoord3.z = tmp2.w;
-                o.texcoord4.xyz = v.normal.xyz;
-                o.texcoord5.xyz = v.vertex.xyz;
-                o.texcoord6.x = dot(tmp0.xyz, tmp1.xyz);
-                o.texcoord6.z = dot(tmp0.xyz, tmp2.xyz);
-                o.texcoord7 = float4(0.0, 0.0, 0.0, 0.0);
-                tmp0.x = tmp2.y * tmp2.y;
-                tmp0.x = tmp2.x * tmp2.x + -tmp0.x;
-                tmp1 = tmp2.ywzx * tmp2;
-                tmp2.x = dot(unity_SHBr, tmp1);
-                tmp2.y = dot(unity_SHBg, tmp1);
-                tmp2.z = dot(unity_SHBb, tmp1);
-                o.texcoord8.xyz = unity_SHC.xyz * tmp0.xxx + tmp2.xyz;
-                return o;
-			}
-			// Keywords: 
-			fout frag(v2f inp)
-			{
-                fout o;
-                float4 tmp0;
-                float4 tmp1;
-                float4 tmp2;
-                float4 tmp3;
-                float4 tmp4;
-                float4 tmp5;
-                float4 tmp6;
-                tmp0.y = inp.texcoord1.w;
-                tmp0.z = inp.texcoord2.w;
-                tmp0.w = inp.texcoord3.w;
-                tmp1.xyz = _WorldSpaceCameraPos - tmp0.yzw;
-                tmp0.x = dot(tmp1.xyz, tmp1.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp1.xyz = tmp0.xxx * tmp1.xyz;
-                tmp0.x = dot(inp.texcoord6.xyz, inp.texcoord6.xyz);
-                tmp0.x = rsqrt(tmp0.x);
-                tmp2.xyz = tmp0.xxx * inp.texcoord6.xyz;
-                tmp3 = tex2D(_MainTex, inp.texcoord.xy);
-                tmp4 = tex2D(_SpecMap, inp.texcoord.xy);
-                o.sv_target1.w = tmp4.x * _Specularness;
-                tmp4.xy = inp.texcoord.xy * _BumpTiling.xx;
-                tmp4 = tex2D(_BumpMap, tmp4.xy);
-                tmp4.yzw = tmp4.xyw * _NormalUVMultiplier.xxx;
-                tmp4.x = tmp4.w * tmp4.y;
-                tmp4.xy = tmp4.xz * float2(2.0, 2.0) + float2(-1.0, -1.0);
-                tmp0.x = dot(tmp4.xy, tmp4.xy);
-                tmp0.x = min(tmp0.x, 1.0);
-                tmp0.x = 1.0 - tmp0.x;
-                tmp5.z = sqrt(tmp0.x);
-                tmp3.xyz = tmp3.xyz * _Color.xyz;
-                tmp0.x = tmp3.w * _Glossness;
-                tmp5.xy = tmp4.xy * _NormalIntensity.xx;
-                tmp4.x = dot(inp.texcoord1.xyz, tmp5.xyz);
-                tmp4.y = dot(inp.texcoord2.xyz, tmp5.xyz);
-                tmp4.z = dot(inp.texcoord3.xyz, tmp5.xyz);
-                tmp1.w = dot(-tmp1.xyz, tmp4.xyz);
-                tmp1.w = tmp1.w + tmp1.w;
-                tmp1.xyz = tmp4.xyz * -tmp1.www + -tmp1.xyz;
-                tmp1 = texCUBE(_Cube, tmp1.xyz);
-                tmp1.xyz = tmp3.www * tmp1.xyz;
-                tmp1.xyz = tmp1.xyz * _ReflectColor.xyz;
-                tmp1.w = dot(tmp2.xyz, tmp5.xyz);
-                tmp1.w = 1.0 - tmp1.w;
-                tmp1.w = tmp1.w * tmp1.w;
-                tmp1.w = tmp1.w * 0.5;
-                tmp2.x = _SpecVals.y * tmp1.w + _SpecVals.x;
-                tmp2.x = tmp2.x * 0.5;
-                tmp1.w = _DefVals.y * tmp1.w + _DefVals.x;
-                tmp2.yzw = tmp1.www * tmp3.xyz;
-                tmp0.x = tmp0.x * tmp2.x;
-                tmp1.w = tmp2.y * _Temperature.z;
-                tmp3.x = _ThermalVisionOn > 0.0;
-                tmp3.y = _Temperature.x * _HeatThermalFactor;
-                tmp1.w = max(tmp1.w, tmp3.y);
-                tmp1.w = min(tmp1.w, _Temperature.y);
-                tmp2.yzw = tmp3.xxx ? tmp1.www : tmp2.yzw;
-                tmp1.w = dot(tmp4.xyz, tmp4.xyz);
-                tmp1.w = rsqrt(tmp1.w);
-                tmp3.xyz = tmp1.www * tmp4.xyz;
-                tmp1.w = unity_ProbeVolumeParams.x == 1.0;
-                if (tmp1.w) {
-                    tmp1.w = unity_ProbeVolumeParams.y == 1.0;
-                    tmp4.xyz = inp.texcoord2.www * unity_ProbeVolumeWorldToObject._m01_m11_m21;
-                    tmp4.xyz = unity_ProbeVolumeWorldToObject._m00_m10_m20 * inp.texcoord1.www + tmp4.xyz;
-                    tmp4.xyz = unity_ProbeVolumeWorldToObject._m02_m12_m22 * inp.texcoord3.www + tmp4.xyz;
-                    tmp4.xyz = tmp4.xyz + unity_ProbeVolumeWorldToObject._m03_m13_m23;
-                    tmp0.yzw = tmp1.www ? tmp4.xyz : tmp0.yzw;
-                    tmp0.yzw = tmp0.yzw - unity_ProbeVolumeMin;
-                    tmp4.yzw = tmp0.yzw * unity_ProbeVolumeSizeInv;
-                    tmp0.y = tmp4.y * 0.25;
-                    tmp0.z = unity_ProbeVolumeParams.z * 0.5;
-                    tmp0.w = -unity_ProbeVolumeParams.z * 0.5 + 0.25;
-                    tmp0.y = max(tmp0.z, tmp0.y);
-                    tmp4.x = min(tmp0.w, tmp0.y);
-                    tmp5 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp4.xzw);
-                    tmp0.yzw = tmp4.xzw + float3(0.25, 0.0, 0.0);
-                    tmp6 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp0.yzw);
-                    tmp0.yzw = tmp4.xzw + float3(0.5, 0.0, 0.0);
-                    tmp4 = UNITY_SAMPLE_TEX3D_SAMPLER(unity_ProbeVolumeSH, unity_ProbeVolumeSH, tmp0.yzw);
-                    tmp3.w = 1.0;
-                    tmp5.x = dot(tmp5, tmp3);
-                    tmp5.y = dot(tmp6, tmp3);
-                    tmp5.z = dot(tmp4, tmp3);
-                } else {
-                    tmp3.w = 1.0;
-                    tmp5.x = dot(unity_SHAr, tmp3);
-                    tmp5.y = dot(unity_SHAg, tmp3);
-                    tmp5.z = dot(unity_SHAb, tmp3);
-                }
-                tmp0.yzw = tmp5.xyz + inp.texcoord8.xyz;
-                tmp0.yzw = max(tmp0.yzw, float3(0.0, 0.0, 0.0));
-                tmp0.yzw = log(tmp0.yzw);
-                tmp0.yzw = tmp0.yzw * float3(0.4166667, 0.4166667, 0.4166667);
-                tmp0.yzw = exp(tmp0.yzw);
-                tmp0.yzw = tmp0.yzw * float3(1.055, 1.055, 1.055) + float3(-0.055, -0.055, -0.055);
-                tmp0.yzw = max(tmp0.yzw, float3(0.0, 0.0, 0.0));
-                o.sv_target1.xyz = tmp0.xxx * _SpecColor.xyz;
-                o.sv_target2.xyz = tmp3.xyz * float3(0.5, 0.5, 0.5) + float3(0.5, 0.5, 0.5);
-                tmp0.xyz = tmp0.yzw * tmp2.yzw;
-                tmp0.xyz = tmp1.xyz * tmp2.xxx + tmp0.xyz;
-                o.sv_target3.xyz = exp(-tmp0.xyz);
-                o.sv_target.xyz = tmp2.yzw;
-                o.sv_target.w = 1.0;
-                o.sv_target2.w = 1.0;
-                o.sv_target3.w = 1.0;
-                return o;
-			}
-			ENDCG
-		}
-		Pass {
-			Name "ShadowCaster"
-			Tags { "LIGHTMODE" = "SHADOWCASTER" "RenderType" = "Opaque" "SHADOWSUPPORT" = "true" }
-			ColorMask 0 -1
-			ZClip Off
-			Cull Front
-			Stencil {
-				WriteMask 3
-				Comp Always
-				Pass Replace
-				Fail Keep
-				ZFail Keep
-			}
-			GpuProgramID 378005
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-			
-			#include "UnityCG.cginc"
-			struct v2f
-			{
-				float4 position : SV_POSITION0;
-			};
-			struct fout
-			{
-				float4 sv_target : SV_Target0;
-			};
-			// $Globals ConstantBuffers for Vertex Shader
-			// $Globals ConstantBuffers for Fragment Shader
-			// Custom ConstantBuffers for Vertex Shader
-			// Custom ConstantBuffers for Fragment Shader
-			// Texture params for Vertex Shader
-			// Texture params for Fragment Shader
-			
-			// Keywords: SHADOWS_DEPTH
-			v2f vert(appdata_full v)
-			{
-                v2f o;
-                float4 tmp0;
-                float4 tmp1;
-                tmp0 = v.vertex.yyyy * unity_ObjectToWorld._m01_m11_m21_m31;
-                tmp0 = unity_ObjectToWorld._m00_m10_m20_m30 * v.vertex.xxxx + tmp0;
-                tmp0 = unity_ObjectToWorld._m02_m12_m22_m32 * v.vertex.zzzz + tmp0;
-                tmp0 = tmp0 + unity_ObjectToWorld._m03_m13_m23_m33;
-                tmp1 = tmp0.yyyy * unity_MatrixVP._m01_m11_m21_m31;
-                tmp1 = unity_MatrixVP._m00_m10_m20_m30 * tmp0.xxxx + tmp1;
-                tmp1 = unity_MatrixVP._m02_m12_m22_m32 * tmp0.zzzz + tmp1;
-                tmp0 = unity_MatrixVP._m03_m13_m23_m33 * tmp0.wwww + tmp1;
-                tmp1.x = unity_LightShadowBias.x / tmp0.w;
-                tmp1.x = min(tmp1.x, 0.0);
-                tmp1.x = max(tmp1.x, -1.0);
-                tmp0.z = tmp0.z + tmp1.x;
-                tmp1.x = min(tmp0.w, tmp0.z);
-                o.position.xyw = tmp0.xyw;
-                tmp0.x = tmp1.x - tmp0.z;
-                o.position.z = unity_LightShadowBias.y * tmp0.x + tmp0.z;
-                return o;
-			}
-			// Keywords: SHADOWS_DEPTH
-			fout frag(v2f inp)
-			{
-                fout o;
-                o.sv_target = float4(0.0, 0.0, 0.0, 0.0);
-                return o;
-			}
-			ENDCG
-		}
-	}
-	Fallback "Reflective/Bumped Diffuse"
-	CustomEditor "FresnelMaterialEditor"
+
+SubShader
+{
+ Tags { "RenderType"="Opaque" }
+ Offset [_Factor], [_Units]
+ Stencil { Ref [_StencilType] ReadMask 3 WriteMask 3 Comp Always Pass Replace }
+ CGPROGRAM
+ #pragma target 3.0
+ #pragma surface surf Restored fullforwardshadows addshadow vertex:vert
+ #pragma multi_compile_instancing
+ #pragma multi_compile __ USEHEAT
+ #pragma multi_compile __ USERAIN
+ #pragma multi_compile __ Rain
+ #pragma shader_feature __ TINTMASK
+ #pragma multi_compile __ LOD_FADE_CROSSFADE
+ #include "UnityCG.cginc"
+ #include "Lighting.cginc"
+ sampler2D _MainTex, _SpecMap, _BumpMap, _TintMask, _RippleTexture;
+ samplerCUBE _Cube;
+ float4 _Color, _BaseTintColor, _ReflectColor, _Temperature;
+ float _Glossness, _Specularness, _NormalIntensity, _NormalUVMultiplier, _BumpTiling;
+ float3 _SpecVals, _DefVals;
+ float3 _HeatCenter, _HeatSize, _HeatColor1, _HeatColor2;
+ float _HeatTemp, _HeatVisible, _ThermalVisionOn;
+ // These are game globals. Do not put them in Properties: that masks global values.
+ float _HeatVisibleFactor, _HeatThermalFactor;
+ float3 _LocalRain, _LocalRainAverage, _EnvironmentRippleCycle;
+ float _RainIntensity, _RainIntensityRippleScale, _RippleTexScale, _SkinnedMeshMaterial;
+ float _WetDropGlossness, _WetDropSpecular, _WetDropAlbedo, _WetDropNormal;
+ struct Input
+ {
+  float2 uv_MainTex;
+  float3 worldPos;
+  float3 worldNormal;
+  float3 viewDir;
+  float3 localPosition;
+  INTERNAL_DATA
+ };
+ void vert(inout appdata_full v, out Input o)
+ {
+  UNITY_INITIALIZE_OUTPUT(Input,o);
+  o.localPosition=v.vertex.xyz;
+ }
+ inline half4 LightingRestored(SurfaceOutput s, half3 viewDir, UnityGI gi)
+ {
+  return LightingBlinnPhong(s,viewDir,gi);
+ }
+ inline void LightingRestored_GI(SurfaceOutput s, UnityGIInput data, inout UnityGI gi)
+ {
+  LightingBlinnPhong_GI(s,data,gi);
+ }
+ inline half4 LightingRestored_Deferred(SurfaceOutput s, half3 viewDir, UnityGI gi,
+ out half4 g0,out half4 g1,out half4 g2)
+ {
+  // Game deferred lighting expects legacy Blinn-Phong gloss, without Standard's /PI.
+  g0=half4(s.Albedo,1);
+  g1=half4(_SpecColor.rgb*s.Gloss,s.Specular);
+  g2=half4(s.Normal*0.5+0.5,1);
+  return half4(s.Emission+s.Albedo*gi.indirect.diffuse,1);
+ }
+ void surf(Input IN, inout SurfaceOutput o)
+ {
+  float4 baseSample=tex2D(_MainTex,IN.uv_MainTex);
+  float3 albedo=baseSample.rgb*_Color.rgb;
+  #if defined(TINTMASK)
+   albedo=lerp(albedo,_BaseTintColor.rgb,tex2D(_TintMask,IN.uv_MainTex).rgb);
+  #endif
+  float gloss=baseSample.a*_Glossness;
+  float spec=tex2D(_SpecMap,IN.uv_MainTex).r*_Specularness;
+  // Preserve the decompiled normal unpacking, including the legacy UV multiplier.
+  float4 packed=tex2D(_BumpMap,IN.uv_MainTex*_BumpTiling);
+  packed.xyw*=_NormalUVMultiplier;
+  float2 xy=float2(packed.x*packed.a,packed.y)*2-1;
+  float3 n=float3(xy*_NormalIntensity,sqrt(1-min(dot(xy,xy),1)));
+  #if defined(Rain) && defined(USERAIN)
+   float3 geometricNormal=normalize(WorldNormalVector(IN,float3(0,0,1)));
+   float exposure=saturate(max(dot(geometricNormal,_LocalRain),0)+max(dot(geometricNormal,_LocalRainAverage),0));
+   float amount=exposure*saturate(_RainIntensity*_RainIntensityRippleScale);
+   float4 ripple=tex2D(_RippleTexture,IN.uv_MainTex/max(abs(_RippleTexScale),0.00001));
+   float cycleLength=max(abs(_EnvironmentRippleCycle.y),0.00001);
+   float phase=ripple.a+_EnvironmentRippleCycle.x/cycleLength;
+   // HLSL fmod preserves the sign used by the decompiled abs/frac sequence.
+   float pulse=ripple.r*saturate(1-fmod(phase,1)*cycleLength);
+   float strength=pulse*_EnvironmentRippleCycle.z;
+   float2 rippleXY=saturate(strength-0.5)*(ripple.gb*2-1)*7;
+   float3 rippleNormal=normalize(float3(rippleXY,1));
+   float weight=amount*strength*(_SkinnedMeshMaterial>0 ? 0.35 : 1);
+   albedo*=1-weight*_WetDropAlbedo;
+   gloss=lerp(gloss,1,weight*_WetDropGlossness);
+   spec=lerp(spec,1,weight*_WetDropSpecular);
+   n=lerp(n,rippleNormal,weight*_WetDropNormal);
+  #endif
+  float3 V=normalize(IN.viewDir);
+  float angle=pow(1-dot(V,n),2)*0.5;
+  float specResponse=(_SpecVals.x+_SpecVals.y*angle)*0.5;
+  albedo*=(_DefVals.x+_DefVals.y*angle);
+  gloss*=specResponse;
+  o.Normal=n;
+  float3 worldN=WorldNormalVector(IN,n);
+  float3 worldV=normalize(_WorldSpaceCameraPos-IN.worldPos);
+  float3 radiance=texCUBE(_Cube,reflect(-worldV,worldN)).rgb*baseSample.a*_ReflectColor.rgb;
+  #if defined(USEHEAT)
+   float3 radius=max(abs(_HeatSize),float3(0.000001,0.000001,0.000001));
+   float temperature=max((_HeatTemp-30)*0.1,0);
+   float heat=max(1-length((IN.localPosition-_HeatCenter)/radius),0)*temperature*temperature;
+   // Original interpolation deliberately extrapolates for heat above one.
+   radiance+=lerp(_HeatColor1,_HeatColor2,heat)*heat*_HeatVisibleFactor;
+  #endif
+  radiance*=specResponse;
+  if(_ThermalVisionOn>0)
+  {
+   #if defined(USEHEAT)
+    albedo=min(max(albedo+radiance*10,_Temperature.x*_HeatThermalFactor),_Temperature.y)+_Temperature.w;
+   #else
+    albedo=min(max(albedo*_Temperature.z,_Temperature.x*_HeatThermalFactor),_Temperature.y)+_Temperature.w;
+   #endif
+  }
+  o.Albedo=albedo;
+  o.Specular=spec;
+  o.Gloss=gloss;
+  #if defined(USEHEAT)
+   o.Emission=radiance*_HeatVisible;
+  #else
+   o.Emission=radiance;
+  #endif
+  o.Alpha=1;
+ }
+ ENDCG
+}
+Fallback "Reflective/Bumped Specular"
 }
