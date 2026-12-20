@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -8,14 +9,31 @@ namespace Sdk.Inspection
 {
     public sealed class InspectionScreenWindow : EditorWindow
     {
-        private const string StageGuid = "5a77aa7614e04428ae042fe217730e7a";
+        // Unity 2022 exposes isolated scene-file loading internally; normal additive
+        // loading would affect the user's open scene setup.
+        private static readonly MethodInfo OpenPreviewSceneMethod = typeof(EditorSceneManager).GetMethod(
+            "OpenPreviewScene", BindingFlags.Static | BindingFlags.NonPublic,
+            null, new[] { typeof(string) }, null);
+
+        private string environmentId = InspectionSceneRegistry.DefaultId;
+        private string loadedEnvironmentId;
+        internal string EnvironmentId => environmentId;
+        private InspectionSceneRegistry.Definition Environment => InspectionSceneRegistry.Instance.Get(environmentId);
         private const float MinimumDistance = 0.45f;
         private const float MaximumDistance = 2.7f;
 
         [SerializeField] private GameObject item;
         private Scene scene;
         private Camera previewCamera;
+        private Light[] previewLights = Array.Empty<Light>();
+        private bool[] previewLightStates = Array.Empty<bool>();
         private Transform orbit;
+        private InspectionEnvironmentOrbit environmentOrbit;
+        private Vector2 environmentAngles;
+        private int dragButton = -1;
+        private int dragControl;
+        private bool hasFramedView;
+        private bool IsInspectionScene => environmentId == InspectionSceneRegistry.DefaultId;
         private RenderTexture target;
         private Bounds bounds;
         private Vector2 angles;
@@ -32,6 +50,7 @@ namespace Sdk.Inspection
             var window = GetWindow<InspectionScreenWindow>();
             window.titleContent = new GUIContent("Tarkov Inspection Screen");
             window.minSize = new Vector2(420, 300);
+            window.SetEnvironment(InspectionSceneRegistry.DefaultId);
         }
 
         [MenuItem("GameObject/Preview in Inspection Screen", false, 35)]
@@ -46,6 +65,7 @@ namespace Sdk.Inspection
 
         private void OnEnable()
         {
+            environmentId = InspectionSceneRegistry.DefaultId;
             Undo.undoRedoPerformed += Reload;
             Undo.postprocessModifications += OnItemModified;
             EditorApplication.playModeStateChanged += OnPlayModeChange;
@@ -57,6 +77,10 @@ namespace Sdk.Inspection
             Undo.undoRedoPerformed -= Reload;
             Undo.postprocessModifications -= OnItemModified;
             EditorApplication.playModeStateChanged -= OnPlayModeChange;
+            EndDrag();
+            SetPreviewLightsEnabled(false);
+            environmentOrbit?.Dispose();
+            environmentOrbit = null;
             ReleaseTarget();
             if (scene.IsValid())
                 EditorSceneManager.ClosePreviewScene(scene);
@@ -87,9 +111,39 @@ namespace Sdk.Inspection
 
         public void SetItem(GameObject source)
         {
+            if (item != source)
+                environmentId = InspectionSceneRegistry.DefaultId;
             item = source;
             Reload();
             Repaint();
+        }
+
+        internal void SetEnvironment(string id)
+        {
+            string next = InspectionSceneRegistry.Instance.Get(id).id;
+            if (environmentId == next)
+                return;
+            environmentId = next;
+            Reload();
+        }
+
+        internal void DrawEnvironmentSelector()
+        {
+            var registry = InspectionSceneRegistry.Instance;
+            var labels = Array.ConvertAll(registry.scenes, entry => new GUIContent(entry.displayName));
+            float labelWidth = EditorGUIUtility.labelWidth;
+            try
+            {
+                EditorGUIUtility.labelWidth = 45;
+                EditorGUI.BeginChangeCheck();
+                int next = EditorGUILayout.Popup(new GUIContent("Scene"), registry.IndexOf(environmentId), labels);
+                if (EditorGUI.EndChangeCheck())
+                    SetEnvironment(registry.scenes[next].id);
+            }
+            finally
+            {
+                EditorGUIUtility.labelWidth = labelWidth;
+            }
         }
 
         private void OnGUI()
@@ -115,6 +169,9 @@ namespace Sdk.Inspection
                         ResetView();
                 }
             }
+
+            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+                DrawEnvironmentSelector();
 
             if (!string.IsNullOrEmpty(error))
                 EditorGUILayout.HelpBox(error, MessageType.Warning);
@@ -173,22 +230,57 @@ namespace Sdk.Inspection
 
         private void EnsureScene()
         {
-            if (scene.IsValid() && previewCamera != null)
+            var definition = Environment;
+            if (scene.IsValid() && previewCamera != null && loadedEnvironmentId == definition.id)
                 return;
+            string path = AssetDatabase.GetAssetPath(definition.scene);
+            if (string.IsNullOrEmpty(path))
+                throw new InvalidOperationException("The registered inspection scene could not be found: " + definition.displayName);
 
-            var template = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(StageGuid));
-            if (template == null)
-                throw new InvalidOperationException("The Inspection Stage prefab could not be loaded.");
-
+            EndDrag();
+            SetPreviewLightsEnabled(false);
+            environmentOrbit?.Dispose();
+            environmentOrbit = null;
+            ReleaseTarget();
+            previewCamera = null;
+            orbit = null;
             if (scene.IsValid())
                 EditorSceneManager.ClosePreviewScene(scene);
-            scene = EditorSceneManager.NewPreviewScene();
-            var stage = (GameObject)PrefabUtility.InstantiatePrefab(template, scene);
-            previewCamera = stage.GetComponentInChildren<Camera>(true);
+            if (OpenPreviewSceneMethod == null)
+                throw new NotSupportedException("This Unity version cannot load an isolated inspection scene.");
+            scene = (Scene)OpenPreviewSceneMethod.Invoke(null, new object[] { path });
+            var lights = new System.Collections.Generic.List<Light>();
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                lights.AddRange(root.GetComponentsInChildren<Light>(true));
+                // Reflection probes register spatial influences globally. Never keep
+                // a preview probe active; the preview lighting scope supplies its IBL.
+                foreach (var probe in root.GetComponentsInChildren<UnityEngine.ReflectionProbe>(true))
+                    probe.enabled = false;
+            }
+            previewLights = lights.ToArray();
+            previewLightStates = Array.ConvertAll(previewLights, light => light.enabled);
+            SetPreviewLightsEnabled(false);
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                previewCamera = root.GetComponentInChildren<Camera>(true);
+                if (previewCamera != null)
+                    break;
+            }
             if (previewCamera == null)
-                throw new InvalidOperationException("The Inspection Stage prefab has no camera.");
+                throw new InvalidOperationException("The registered inspection scene has no camera: " + definition.displayName);
             previewCamera.enabled = false;
             previewCamera.scene = scene;
+            if (!IsInspectionScene)
+                environmentOrbit = new InspectionEnvironmentOrbit(scene, previewCamera, definition);
+            loadedEnvironmentId = definition.id;
+        }
+
+        private void SetPreviewLightsEnabled(bool rendering)
+        {
+            for (int i = 0; i < previewLights.Length; i++)
+                if (previewLights[i] != null)
+                    previewLights[i].enabled = rendering && previewLightStates[i];
         }
 
         private void PrepareItem()
@@ -210,7 +302,8 @@ namespace Sdk.Inspection
             foreach (var renderer in clone.GetComponentsInChildren<Renderer>(true))
             {
                 renderer.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
-                renderer.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+                renderer.reflectionProbeUsage = Environment.reflection != null
+                    ? UnityEngine.Rendering.ReflectionProbeUsage.Simple : UnityEngine.Rendering.ReflectionProbeUsage.Off;
             }
 
             clone.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -250,10 +343,56 @@ namespace Sdk.Inspection
 
         private void ResetView()
         {
+            EndDrag();
             angles = Vector2.zero;
+            environmentAngles = Vector2.zero;
+            environmentOrbit?.SetRotation(Quaternion.identity);
+            hasFramedView = false;
             if (orbit != null)
                 orbit.localRotation = Quaternion.identity;
             fitOnRender = true;
+            renderPending = true;
+            Repaint();
+        }
+
+        private void EndDrag()
+        {
+            if (dragButton >= 0 && GUIUtility.hotControl == dragControl)
+                GUIUtility.hotControl = 0;
+            dragButton = -1;
+        }
+
+        private void RotateItem(Vector2 delta)
+        {
+            if (orbit == null)
+                return;
+            angles.y = Mathf.Repeat(angles.y - delta.x * 0.3f + 180f, 360f) - 180f;
+            float direction = Mathf.Cos(angles.y * Mathf.Deg2Rad) < 0f ? -1f : 1f;
+            angles.x -= delta.y * 0.3f * direction;
+            orbit.localRotation = Quaternion.Euler(angles.x, angles.y, 0f);
+            renderPending = true;
+            Repaint();
+        }
+
+        private void RotateEnvironment(Vector2 delta)
+        {
+            if (IsInspectionScene || environmentOrbit == null)
+                return;
+            environmentAngles.y = Mathf.Repeat(environmentAngles.y - delta.x * 0.3f + 180f, 360f) - 180f;
+            environmentOrbit.SetRotation(Quaternion.Euler(0f, environmentAngles.y, 0f));
+            renderPending = true;
+            Repaint();
+        }
+
+        private void Zoom(float delta)
+        {
+            double next = distance * Math.Exp(delta * 0.055);
+            if (IsInspectionScene)
+                distance = Mathf.Clamp((float)next, MinimumDistance, MaximumDistance);
+            else if (!double.IsNaN(next) && !double.IsInfinity(next) && next < float.MaxValue / 4)
+                distance = Mathf.Max(0.0001f, (float)next); // Numerical safety only; no inspect-distance limits.
+            fitOnRender = false;
+            hasFramedView = true;
             renderPending = true;
             Repaint();
         }
@@ -264,33 +403,34 @@ namespace Sdk.Inspection
             Event input = Event.current;
             switch (input.GetTypeForControl(control))
             {
-                case EventType.MouseDown when orbit != null && input.button == 0 && area.Contains(input.mousePosition):
+                case EventType.MouseDown when area.Contains(input.mousePosition) &&
+                    ((input.button == 0 && orbit != null) || (input.button == 1 && !IsInspectionScene)):
                     if (input.clickCount == 2)
                         ResetView();
                     else
-                        GUIUtility.hotControl = control;
-                    input.Use();
-                    break;
-                case EventType.MouseDrag when GUIUtility.hotControl == control:
-                    if (orbit != null)
                     {
-                        angles.y = Mathf.Repeat(angles.y - input.delta.x * 0.3f + 180f, 360f) - 180f;
-                        float direction = Mathf.Cos(angles.y * Mathf.Deg2Rad) >= 0f ? 1f : -1f;
-                        angles.x -= input.delta.y * 0.3f * direction;
-                        orbit.localRotation = Quaternion.Euler(angles.x, angles.y, 0f);
-                        renderPending = true;
-                        Repaint();
+                        GUIUtility.hotControl = control;
+                        dragControl = control;
+                        dragButton = input.button;
                     }
                     input.Use();
                     break;
-                case EventType.MouseUp when GUIUtility.hotControl == control:
-                    GUIUtility.hotControl = 0;
+                case EventType.MouseDrag when GUIUtility.hotControl == control && dragButton >= 0:
+                    if (dragButton == 0)
+                        RotateItem(input.delta);
+                    else
+                        RotateEnvironment(input.delta);
+                    input.Use();
+                    break;
+                case EventType.MouseUp when GUIUtility.hotControl == control && input.button == dragButton:
+                    EndDrag();
+                    input.Use();
+                    break;
+                case EventType.ContextClick when !IsInspectionScene && area.Contains(input.mousePosition):
                     input.Use();
                     break;
                 case EventType.ScrollWheel when orbit != null && area.Contains(input.mousePosition):
-                    distance = Mathf.Clamp(distance * Mathf.Exp(input.delta.y * 0.055f), MinimumDistance, MaximumDistance);
-                    renderPending = true;
-                    Repaint();
+                    Zoom(input.delta.y);
                     input.Use();
                     break;
             }
@@ -317,7 +457,8 @@ namespace Sdk.Inspection
                 previewCamera.targetTexture = target;
                 aspect = (float)width / height;
                 previewCamera.aspect = aspect;
-                fitOnRender = true;
+                if (IsInspectionScene || !hasFramedView)
+                    fitOnRender = true;
                 renderPending = true;
             }
 
@@ -325,29 +466,47 @@ namespace Sdk.Inspection
             {
                 distance = FitDistance();
                 fitOnRender = false;
+                hasFramedView = true;
             }
             if (!renderPending)
                 return true;
 
             previewCamera.transform.localPosition = new Vector3(0f, 0f, -distance);
+            if (!IsInspectionScene)
+            {
+                previewCamera.nearClipPlane = Mathf.Max(0.00001f, Mathf.Min(0.01f, distance * 0.05f));
+                previewCamera.farClipPlane = Mathf.Max(1000f, distance + bounds.extents.magnitude * 4f);
+            }
             const string keyword = "WeaponPreview";
             bool keywordWasEnabled = Shader.IsKeywordEnabled(keyword);
             var previous = RenderTexture.active;
-            var ambientMode = RenderSettings.ambientMode;
-            var ambientLight = RenderSettings.ambientLight;
-            var ambientSky = RenderSettings.ambientSkyColor;
-            float ambientIntensity = RenderSettings.ambientIntensity;
-            float reflectionIntensity = RenderSettings.reflectionIntensity;
-            bool fog = RenderSettings.fog;
+            var definition = Environment;
+            // Use Unity's preview lighting override before changing any RenderSettings.
+            // Saving/restoring active-scene values still invalidates its reflection cache.
+            if (EditorApplication.isUpdating || !Unsupported.SetOverrideLightingSettings(scene))
+                return false;
             try
             {
-                Shader.EnableKeyword(keyword);
-                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+                SetPreviewLightsEnabled(true);
+                if (definition.weaponPreview)
+                    Shader.EnableKeyword(keyword);
+                else
+                    Shader.DisableKeyword(keyword);
+                RenderSettings.ambientMode = definition.reflection != null
+                    ? UnityEngine.Rendering.AmbientMode.Skybox : UnityEngine.Rendering.AmbientMode.Flat;
                 RenderSettings.ambientLight = Color.black;
                 RenderSettings.ambientSkyColor = Color.black;
-                RenderSettings.ambientIntensity = 1f;
-                RenderSettings.reflectionIntensity = 0f;
-                RenderSettings.fog = false;
+                RenderSettings.ambientIntensity = definition.ambientIntensity;
+                RenderSettings.ambientProbe = environmentOrbit != null ? environmentOrbit.Probe : definition.Probe;
+                RenderSettings.skybox = environmentOrbit != null ? environmentOrbit.Skybox : definition.skybox;
+                RenderSettings.defaultReflectionMode = UnityEngine.Rendering.DefaultReflectionMode.Custom;
+                RenderSettings.customReflectionTexture = environmentOrbit != null
+                    ? environmentOrbit.UpdateReflection() : definition.reflection;
+                RenderSettings.reflectionIntensity = definition.reflectionIntensity;
+                RenderSettings.fog = definition.fog;
+                RenderSettings.fogMode = definition.fogMode;
+                RenderSettings.fogColor = definition.fogColor;
+                RenderSettings.fogDensity = definition.fogDensity;
                 previewCamera.Render();
                 renderPending = false;
                 return true;
@@ -361,14 +520,12 @@ namespace Sdk.Inspection
             }
             finally
             {
-                if (!keywordWasEnabled)
+                SetPreviewLightsEnabled(false);
+                if (keywordWasEnabled)
+                    Shader.EnableKeyword(keyword);
+                else
                     Shader.DisableKeyword(keyword);
-                RenderSettings.ambientLight = ambientLight;
-                RenderSettings.ambientSkyColor = ambientSky;
-                RenderSettings.ambientIntensity = ambientIntensity;
-                RenderSettings.ambientMode = ambientMode;
-                RenderSettings.reflectionIntensity = reflectionIntensity;
-                RenderSettings.fog = fog;
+                Unsupported.RestoreOverrideLightingSettings();
                 RenderTexture.active = previous;
             }
         }
@@ -383,7 +540,7 @@ namespace Sdk.Inspection
             float halfHeight = Mathf.Max(Mathf.Abs(bounds.min.y), Mathf.Abs(bounds.max.y));
             float fit = Mathf.Max(halfWidth / horizontal, halfHeight / vertical, previewCamera.nearClipPlane)
                 - bounds.min.z;
-            return Mathf.Clamp(fit, MinimumDistance, MaximumDistance);
+            return IsInspectionScene ? Mathf.Clamp(fit, MinimumDistance, MaximumDistance) : Mathf.Max(0.0001f, fit);
         }
 
         private void ReleaseTarget()

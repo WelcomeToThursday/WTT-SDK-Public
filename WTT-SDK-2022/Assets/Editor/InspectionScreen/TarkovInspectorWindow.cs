@@ -46,6 +46,7 @@ namespace Sdk.EditorTools
             var window = GetWindow<TarkovInspectorWindow>();
             window.titleContent = new GUIContent("Tarkov Inspector");
             window.minSize = new Vector2(300, 350);
+            window.prefabPreview?.SetEnvironment(InspectionSceneRegistry.DefaultId);
         }
 
         private void OnEnable()
@@ -130,7 +131,7 @@ namespace Sdk.EditorTools
             if (float.IsNaN(footerHeight))
                 footerHeight = 0;
             float available = rootVisualElement.contentRect.height;
-            float maximum = available > 0 ? Mathf.Max(80, available - footerHeight - 110) : 600;
+            float maximum = available > 0 ? Mathf.Max(80, available - footerHeight - 130) : 600;
             previewHeight = Mathf.Clamp(height, 80, maximum);
             if (previewArea != null)
                 previewArea.style.height = previewHeight;
@@ -231,6 +232,8 @@ namespace Sdk.EditorTools
 
         private void Rebuild()
         {
+            Object previousItem = prefabPreview != null && inspected.Length == 1 ? inspected[0] : null;
+            string previousEnvironment = prefabPreview != null ? prefabPreview.EnvironmentId : InspectionSceneRegistry.DefaultId;
             inspectorBody.Clear();
             tracker.ForceRebuild();
             editors = tracker.activeEditors.Where(editor => editor != null && editor.target != null).ToArray();
@@ -246,6 +249,8 @@ namespace Sdk.EditorTools
                 prefabPreview = CreateInstance<InspectionScreenWindow>();
                 prefabPreview.hideFlags = HideFlags.HideAndDontSave;
                 prefabPreview.SetItem(prefab);
+                if (previousItem == prefab)
+                    prefabPreview.SetEnvironment(previousEnvironment);
             }
 
             int visibleEditors = 0;
@@ -337,6 +342,16 @@ namespace Sdk.EditorTools
                 {
                     NativePreview()?.OnPreviewSettings();
                 }
+            }
+            if (prefabPreview != null && showPreview)
+                DrawSceneSelector();
+        }
+
+        private void DrawSceneSelector()
+        {
+            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+            {
+                prefabPreview.DrawEnvironmentSelector();
             }
         }
 

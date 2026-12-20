@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 106971456a464ec892295397355c2b83, type: 3}
+  m_Name: Inspection Scenes
+  m_EditorClassIdentifier: 
+  scenes:
+  - id: inspection
+    displayName: Inspection Window
+    scene: {fileID: 102900000, guid: 91f8770563b04ce7a07b0d65692d5cc8, type: 3}
+    weaponPreview: 1
+    skybox: {fileID: 2100000, guid: 105e2a397e7e4c078eac201fc6e33f72, type: 2}
+    reflection: {fileID: 0}
+    reflectionIntensity: 0
+    ambientIntensity: 1
+    ambientProbe:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    fog: 0
+    fogMode: 3
+    fogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    fogDensity: 0.01
+  - id: customs-bridge
+    displayName: Customs Bridge
+    scene: {fileID: 102900000, guid: ec58c8f7f67da1c45a75ddba61ea2e20, type: 3}
+    weaponPreview: 0
+    skybox: {fileID: 2100000, guid: c88bfb3bdb17b7b4d9f760a6fec05b99, type: 2}
+    reflection: {fileID: 8900000, guid: f326341592785824a8ac8ea821375f98, type: 2}
+    reflectionIntensity: 0.65
+    ambientIntensity: 0.35
+    ambientProbe:
+    - 1.4252194
+    - -0.87927395
+    - 0.047824737
+    - -0.022590488
+    - 0.12717378
+    - 0.004666909
+    - 0.00093371904
+    - 0.02316068
+    - 0.01161681
+    - 1.4484574
+    - -0.46251792
+    - 0.07817955
+    - 0.05059044
+    - 0.1552208
+    - 0.02166818
+    - 0.003675283
+    - 0.012397909
+    - 0.06280817
+    - 1.6154393
+    - 0.32797134
+    - 0.13180602
+    - 0.19773766
+    - 0.22600591
+    - 0.055843085
+    - 0.006736421
+    - -0.0008293353
+    - 0.13680188
+    fog: 0
+    fogMode: 3
+    fogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    fogDensity: 0.01

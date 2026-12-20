@@ -1,0 +1,211 @@
+{
+  "utc": "2026-12-20T17:01:52.8102442Z",
+  "sourceCamera": "FPS Camera",
+  "colorSpace": "Gamma",
+  "renderingPath": "DeferredShading",
+  "panoramaCenter": "Original camera heading projected onto the horizontal plane",
+  "ambientMode": "Flat",
+  "fogMode": "ExponentialSquared",
+  "notes": "Scene-linear rendered environment, not calibrated radiance. Camera post-effects, UI and temporal reconstruction are omitted. Nearby lights are geometric candidates; occlusion and surface BRDF are not evaluated. Light probe is sampled at capture position. Lighting state is recorded before hiding player renderers; attached light components remain enabled.",
+  "position": {
+    "x": -83.20498,
+    "y": 1.973495,
+    "z": 6.44336
+  },
+  "sourceCameraEuler": {
+    "x": 359.8134,
+    "y": 92.16192,
+    "z": 5.702971e-06
+  },
+  "width": 2048,
+  "height": 1024,
+  "hiddenRenderers": 107,
+  "headingDegrees": 92.16193,
+  "appliedHeadingDegrees": 92.10938,
+  "outputPitchDegrees": 0,
+  "outputRollDegrees": 0,
+  "ambientIntensity": 0,
+  "reflectionIntensity": 0,
+  "fogDensity": 0.01,
+  "maxLinearRgb": 2.718304,
+  "nonfinitePixels": 0,
+  "playerVisibilityRestored": true,
+  "fog": true,
+  "ambientSky": {
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "a": 0
+  },
+  "ambientEquator": {
+    "r": 0.6039216,
+    "g": 0.6352941,
+    "b": 0.6509804,
+    "a": 1
+  },
+  "ambientGround": {
+    "r": 0.6039216,
+    "g": 0.6352941,
+    "b": 0.6509804,
+    "a": 1
+  },
+  "fogColor": {
+    "r": 0.108887,
+    "g": 0.1303041,
+    "b": 0.1394808,
+    "a": 1
+  },
+  "todAmbient": {
+    "r": 1,
+    "g": 0.945098,
+    "b": 0.9254902,
+    "a": 1
+  },
+  "todSunColor": {
+    "r": 1,
+    "g": 0.9529412,
+    "b": 0.9176471,
+    "a": 1
+  },
+  "todSunDirection": {
+    "x": 0.1028756,
+    "y": 0.8790967,
+    "z": -0.465409,
+    "w": 0
+  },
+  "lights": [
+    {
+      "name": "Muzzle Light",
+      "path": "weapon_radian_ar15_model1_fa_556x45_container(Clone)/M4A1(Clone)/Muzzle Light",
+      "type": "Point",
+      "shadows": "None",
+      "position": {
+        "x": -83.26668,
+        "y": 1.875497,
+        "z": 6.403003
+      },
+      "euler": {
+        "x": 359.8134,
+        "y": 92.1618,
+        "z": 0
+      },
+      "rayDirection": {
+        "x": 0.9992831,
+        "y": 0.003256027,
+        "z": -0.03772156
+      },
+      "color": {
+        "r": 1,
+        "g": 0.65,
+        "b": 0.45,
+        "a": 1
+      },
+      "intensity": 0,
+      "bounceIntensity": 1,
+      "range": 10,
+      "spotAngle": 30,
+      "distance": 0.1226341,
+      "cullingMask": -1,
+      "affectsPlayerRendererLayers": true
+    },
+    {
+      "name": "Light",
+      "path": "Weather/Sky Dome/Light",
+      "type": "Directional",
+      "shadows": "Soft",
+      "position": {
+        "x": -22.2395,
+        "y": 43.4798,
+        "z": -50.73729
+      },
+      "euler": {
+        "x": 61.5336,
+        "y": 347.5356,
+        "z": 0
+      },
+      "rayDirection": {
+        "x": -0.1028756,
+        "y": -0.8790968,
+        "z": 0.4654089
+      },
+      "color": {
+        "r": 0.6669453,
+        "g": 0.5401025,
+        "b": 0.331101,
+        "a": 1
+      },
+      "intensity": 0.8,
+      "bounceIntensity": 0,
+      "range": 10,
+      "spotAngle": 30,
+      "distance": 93.32304,
+      "cullingMask": -2621441,
+      "affectsPlayerRendererLayers": true
+    }
+  ],
+  "interpolatedProbe": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "ambientProbe": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "map": "Customs",
+  "captureLimitations": [
+    "Base environment render only; live camera post-processing is omitted.",
+    "Full game snow appearance and camera-specific custom ambient rendering are not faithfully reproduced in this EXR. Use in_game_reference.png for the displayed appearance.",
+    "The later live-camera validation caused the game client to exit. This EXR was captured earlier, with player visibility restored afterward.",
+    "Standard Unity ambient probes were zero at this point; TOD shader ambient/sun values and directional light settings are included separately."
+  ]
+}
