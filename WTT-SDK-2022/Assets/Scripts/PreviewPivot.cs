@@ -24,11 +24,13 @@ public class PreviewPivot : MonoBehaviour
 
 	public void Awake()
 	{
+		Icon ??= new IconSettings();
 		_oldRotation = Icon.rotation;
 	}
 
 	public void OnValidate()
 	{
+		Icon ??= new IconSettings();
 		if (!_oldRotation.Equals(Icon.rotation))
 		{
 			_oldRotation = Icon.rotation;
@@ -52,7 +54,7 @@ public class PreviewPivot : MonoBehaviour
 	public Vector3 SpawnPosition = Vector3.zero;
 
 	// Token: 0x0400240A RID: 9226
-	public IconSettings Icon;
+	public IconSettings Icon = new IconSettings();
 
 	private Quaternion _oldRotation;
 
