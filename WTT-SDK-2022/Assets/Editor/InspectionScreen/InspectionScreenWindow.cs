@@ -8,7 +8,7 @@ namespace Sdk.Inspection
 {
     public sealed class InspectionScreenWindow : EditorWindow
     {
-        private const string StagePath = "Assets/Editor/InspectionScreen/InspectionStage.prefab";
+        private const string StageGuid = "5a77aa7614e04428ae042fe217730e7a";
         private const float MinimumDistance = 0.45f;
         private const float MaximumDistance = 2.7f;
 
@@ -176,7 +176,7 @@ namespace Sdk.Inspection
             if (scene.IsValid() && previewCamera != null)
                 return;
 
-            var template = AssetDatabase.LoadAssetAtPath<GameObject>(StagePath);
+            var template = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(StageGuid));
             if (template == null)
                 throw new InvalidOperationException("The Inspection Stage prefab could not be loaded.");
 
